@@ -24,11 +24,7 @@ public class CatalogiServiceAgent : ZGWServiceAgent<CatalogiServiceAgent>, ICata
         IServiceAgentResponseBuilder responseBuilder,
         IConfiguration configuration
     )
-        : base(client, logger, serviceDiscovery, configuration, responseBuilder, ServiceRoleName.ZTC, "v1")
-    {
-        // TODO: Remove this when the Catalogi service is upgraded to v1.4 / See default in Startup class (working in progress)
-        Client.DefaultRequestHeaders.Add("Api-Version", "1.4");
-    }
+        : base(client, logger, serviceDiscovery, configuration, responseBuilder, ServiceRoleName.ZTC, "v1") { }
 
     public Task<ServiceAgentResponse<CatalogusResponseDto>> GetCatalogusAsync(Guid catalogusId)
     {

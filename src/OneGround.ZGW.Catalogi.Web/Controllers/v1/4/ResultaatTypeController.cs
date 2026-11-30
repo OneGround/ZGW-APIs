@@ -8,15 +8,14 @@ using Microsoft.AspNetCore.Mvc;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.Logging;
 using Newtonsoft.Json.Linq;
-using OneGround.ZGW.Catalogi.Contracts.v1._3.Requests;
 using OneGround.ZGW.Catalogi.Contracts.v1._4.Queries;
+using OneGround.ZGW.Catalogi.Contracts.v1._4.Requests;
 using OneGround.ZGW.Catalogi.Contracts.v1._4.Responses;
 using OneGround.ZGW.Catalogi.DataModel;
 using OneGround.ZGW.Catalogi.Web.Authorization;
 using OneGround.ZGW.Catalogi.Web.Configuration;
 using OneGround.ZGW.Catalogi.Web.Contracts.v1._4;
-using OneGround.ZGW.Catalogi.Web.Handlers.v1._3;
-using OneGround.ZGW.Catalogi.Web.Models.v1._3;
+using OneGround.ZGW.Catalogi.Web.Handlers.v1._4;
 using OneGround.ZGW.Common.Contracts.v1;
 using OneGround.ZGW.Common.Handlers;
 using OneGround.ZGW.Common.Web.Authorization;
@@ -164,7 +163,7 @@ public class ResultaatTypeController : ZGWControllerBase
         }
 
         var pagination = _mapper.Map<PaginationFilter>(new PaginationQuery(page, _applicationConfiguration.ResultaatTypenPageSize));
-        var filter = _mapper.Map<GetAllResultaatTypenFilter>(queryParameters);
+        var filter = _mapper.Map<Models.v1._3.GetAllResultaatTypenFilter>(queryParameters);
 
         var result = await _mediator.Send(new GetAllResultaatTypenQuery { GetAllResultaatTypenFilter = filter, Pagination = pagination });
 
@@ -219,6 +218,7 @@ public class ResultaatTypeController : ZGWControllerBase
                 ResultaatType = resultType,
                 ZaakType = resultTypeRequest.ZaakType,
                 BesluitTypen = resultTypeRequest.BesluitTypen,
+                InformatieObjectTypen = resultTypeRequest.InformatieObjectTypen,
             }
         );
 
@@ -265,6 +265,7 @@ public class ResultaatTypeController : ZGWControllerBase
                 Id = id,
                 ZaakType = resultTypeRequest.ZaakType,
                 BesluitTypen = resultTypeRequest.BesluitTypen,
+                InformatieObjectTypen = resultTypeRequest.InformatieObjectTypen,
                 IsPartialUpdate = false,
             }
         );
@@ -334,6 +335,7 @@ public class ResultaatTypeController : ZGWControllerBase
                 Id = id,
                 ZaakType = mergedResultTypeRequest.ZaakType,
                 BesluitTypen = mergedResultTypeRequest.BesluitTypen,
+                InformatieObjectTypen = mergedResultTypeRequest.InformatieObjectTypen,
                 IsPartialUpdate = true,
             }
         );

@@ -662,6 +662,35 @@ namespace OneGround.ZGW.Catalogi.DataModel.Migrations
                     b.ToTable("resultaattypebesluittypen");
                 });
 
+            modelBuilder.Entity("OneGround.ZGW.Catalogi.DataModel.ResultaatTypeInformatieObjectType", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uuid")
+                        .HasColumnName("id");
+
+                    b.Property<string>("InformatieObjectTypeOmschrijving")
+                        .HasMaxLength(80)
+                        .HasColumnType("character varying(80)")
+                        .HasColumnName("informatieobjecttype_omschrijving");
+
+                    b.Property<string>("Owner")
+                        .IsRequired()
+                        .HasMaxLength(9)
+                        .HasColumnType("character varying(9)")
+                        .HasColumnName("owner");
+
+                    b.Property<Guid>("ResultaatTypeId")
+                        .HasColumnType("uuid")
+                        .HasColumnName("resultaattype_id");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("ResultaatTypeId");
+
+                    b.ToTable("resultaattypeinformatieobjecttypen");
+                });
+
             modelBuilder.Entity("OneGround.ZGW.Catalogi.DataModel.RolType", b =>
                 {
                     b.Property<Guid>("Id")
@@ -1658,6 +1687,17 @@ namespace OneGround.ZGW.Catalogi.DataModel.Migrations
                     b.Navigation("ResultaatType");
                 });
 
+            modelBuilder.Entity("OneGround.ZGW.Catalogi.DataModel.ResultaatTypeInformatieObjectType", b =>
+                {
+                    b.HasOne("OneGround.ZGW.Catalogi.DataModel.ResultaatType", "ResultaatType")
+                        .WithMany("ResultaatTypeInformatieObjectTypen")
+                        .HasForeignKey("ResultaatTypeId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("ResultaatType");
+                });
+
             modelBuilder.Entity("OneGround.ZGW.Catalogi.DataModel.RolType", b =>
                 {
                     b.HasOne("OneGround.ZGW.Catalogi.DataModel.ZaakType", "ZaakType")
@@ -1797,6 +1837,8 @@ namespace OneGround.ZGW.Catalogi.DataModel.Migrations
                     b.Navigation("BronDatumArchiefProcedure");
 
                     b.Navigation("ResultaatTypeBesluitTypen");
+
+                    b.Navigation("ResultaatTypeInformatieObjectTypen");
                 });
 
             modelBuilder.Entity("OneGround.ZGW.Catalogi.DataModel.StatusType", b =>

@@ -6,7 +6,9 @@ using OneGround.ZGW.Catalogi.DataModel;
 using OneGround.ZGW.Common.Web.Mapping.Mapster;
 using OneGround.ZGW.Common.Web.Services.UriServices;
 using V3 = OneGround.ZGW.Catalogi.Contracts.v1._3.Responses;
+using V3Request = OneGround.ZGW.Catalogi.Contracts.v1._3.Requests;
 using V4 = OneGround.ZGW.Catalogi.Contracts.v1._4.Responses;
+using V4Request = OneGround.ZGW.Catalogi.Contracts.v1._4.Requests;
 
 namespace OneGround.ZGW.Catalogi.Web.MappingProfiles.v1._4;
 
@@ -119,10 +121,35 @@ internal static class DomainToResponseMappings
 
         config.NewConfig<Eigenschap, V4.EigenschapResponseDto>().Inherits<Eigenschap, V3.EigenschapResponseDto>().Ignore(dest => dest.Expand);
 
+        // Besluittypen: as in v1.3 (url and omschrijving of the resolved besluittypen). Informatieobjecttypen: v1.3 always gave empty lists; v1.4 gives the
+        // urls of the resolved informatieobjecttypen and the omschrijvingen of all of them, so also those that are only a soft reference (omschrijving) as
+        // yet.
         config
             .NewConfig<ResultaatType, V4.ResultaatTypeResponseDto>()
             .Inherits<ResultaatType, V3.ResultaatTypeResponseDto>()
-            .Ignore(dest => dest.Expand);
+            .Ignore(dest => dest.Expand)
+            .Ignore(dest => dest.InformatieObjectTypen)
+            .Ignore(dest => dest.InformatieObjectTypeOmschrijvingen)
+            .AfterMapping(
+                (src, dest) =>
+                {
+                    var resolved = src
+                        .ResultaatTypeInformatieObjectTypen?.Where(i => i.InformatieObjectType != null)
+                        .Select(i => i.InformatieObjectType);
+                    dest.InformatieObjectTypen = resolved == null ? [] : MapsterUrlResolver.ResolveUrls(resolved);
+                    dest.InformatieObjectTypeOmschrijvingen = InformatieObjectTypeOmschrijvingen(src);
+                }
+            );
+
+        // Note: for PATCH operation. All omschrijvingen go back into the request (also of the soft references), so a partial update does not drop them.
+        config
+            .NewConfig<ResultaatType, V4Request.ResultaatTypeRequestDto>()
+            .Inherits<ResultaatType, V3Request.ResultaatTypeRequestDto>()
+            .Ignore(dest => dest.InformatieObjectTypen)
+            .AfterMapping(
+                (src, dest) =>
+                    dest.InformatieObjectTypen = src.ResultaatTypeInformatieObjectTypen == null ? null : InformatieObjectTypeOmschrijvingen(src)
+            );
 
         config.NewConfig<RolType, V4.RolTypeResponseDto>().Inherits<RolType, V3.RolTypeResponseDto>().Ignore(dest => dest.Expand);
 
@@ -144,6 +171,12 @@ internal static class DomainToResponseMappings
 
     // The lists below are distinct (the response schema says uniqueItems), materialized (see the remarks of the v1.3 mapping) and never null. A null
     // source list (navigation not loaded) gives an empty list; null join entries and entries without a value are left out.
+    private static List<string> InformatieObjectTypeOmschrijvingen(ResultaatType resultaatType) =>
+        Distinct(
+            resultaatType.ResultaatTypeInformatieObjectTypen,
+            i => Resolve(i.InformatieObjectType?.Omschrijving, i.InformatieObjectTypeOmschrijving)
+        );
+
     private static List<string> Distinct(IEnumerable<string> values) => values?.Where(v => !string.IsNullOrEmpty(v)).Distinct().ToList() ?? [];
 
     private static List<string> Distinct<T>(IEnumerable<T> items, Func<T, string> select)

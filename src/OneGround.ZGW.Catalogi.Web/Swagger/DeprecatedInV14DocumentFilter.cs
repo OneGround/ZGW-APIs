@@ -22,6 +22,9 @@ public class DeprecatedInV14DocumentFilter : IDocumentFilter
     // The v1.4 endpoints use the v1.3 request DTOs (these have no catalogus: it is taken from the zaaktype)
     private const string Requests = "OneGround.ZGW.Catalogi.Contracts.v1._3.Requests.";
 
+    // ... except the resources that got a request of their own in v1.4
+    private const string RequestsV14 = "OneGround.ZGW.Catalogi.Contracts.v1._4.Requests.";
+
     private static readonly string[] Geldigheid = ["beginGeldigheid", "eindeGeldigheid"];
     private static readonly string[] Object = ["beginObject", "eindeObject"];
 
@@ -40,7 +43,7 @@ public class DeprecatedInV14DocumentFilter : IDocumentFilter
         [Requests + "BesluitTypeRequestDto"] = [.. Object],
         [Requests + "EigenschapRequestDto"] = [.. Geldigheid, .. Object],
         [Requests + "InformatieObjectTypeRequestDto"] = [.. Object],
-        [Requests + "ResultaatTypeRequestDto"] = [.. Geldigheid, .. Object, "indicatieSpecifiek"],
+        [RequestsV14 + "ResultaatTypeRequestDto"] = [.. Geldigheid, .. Object, "indicatieSpecifiek"],
         [Requests + "RolTypeRequestDto"] = [.. Geldigheid, .. Object],
         [Requests + "StatusTypeRequestDto"] = [.. Geldigheid, .. Object],
         [Requests + "ZaakObjectTypeRequestDto"] = [.. Geldigheid, .. Object],
