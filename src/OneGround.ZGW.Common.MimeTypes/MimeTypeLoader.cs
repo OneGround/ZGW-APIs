@@ -37,7 +37,10 @@ public static class MimeTypeLoader
         if (string.IsNullOrWhiteSpace(mimetype))
             return false;
 
-        var cleanType = mimetype.Split(';', 2, StringSplitOptions.TrimEntries)[0];
+        if (!Microsoft.Net.Http.Headers.MediaTypeHeaderValue.TryParse(mimetype, out var parsedType))
+            return false;
+
+        var cleanType = parsedType.MediaType.Value;
 
         return !string.IsNullOrEmpty(cleanType) && _lazyLoader.Value.Contains(cleanType);
     }
