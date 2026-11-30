@@ -21,5 +21,6 @@
   <ItemGroup>
     <ProjectReference Include="..\..\OneGround.ZGW.Common\ZGW.Common.csproj" />
     <ProjectReference Include="..\..\OneGround.ZGW.DataAccess\ZGW.DataAccess.csproj" />
+    <ProjectReference Include="..\..\OneGround.ZGW.Common.MimeTypes\ZGW.Common.MimeTypes.csproj" />
   </ItemGroup>
 </Project>

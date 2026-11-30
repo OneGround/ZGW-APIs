@@ -34,7 +34,12 @@ public static class MimeTypeLoader
 
     public static bool Contains(string mimetype)
     {
-        return _lazyLoader.Value.Contains(mimetype);
+        if (string.IsNullOrWhiteSpace(mimetype))
+            return false;
+
+        var cleanType = mimetype.Split(';', 2, StringSplitOptions.TrimEntries)[0];
+
+        return !string.IsNullOrEmpty(cleanType) && _lazyLoader.Value.Contains(cleanType);
     }
 
     private static IEnumerable<string> Load(string fileName)

@@ -136,3 +136,8 @@ Name,Template,Reference
 ,image/x-xpixmap,
 ,image/x-xwindowdump,
 ,audio/x-m4a,
+,application/gpx,
+,application/gpx+xml,
+,application/vnd.ms-outlook,
+,application/x-msg,
+,application/msg,
