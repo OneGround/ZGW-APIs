@@ -1,5 +1,3 @@
-using System;
-using System.Xml.Linq;
 using MassTransit;
 using Microsoft.AspNetCore.Builder;
 using Microsoft.AspNetCore.Hosting;
@@ -34,7 +32,6 @@ using OneGround.ZGW.Common.Web.Swagger;
 using OneGround.ZGW.DataAccess;
 using OneGround.ZGW.Notificaties.ServiceAgent.Extensions;
 using OneGround.ZGW.Referentielijsten.ServiceAgent.Extensions;
-using static MassTransit.Util.ChartTable;
 
 namespace OneGround.ZGW.Catalogi.Web;
 
