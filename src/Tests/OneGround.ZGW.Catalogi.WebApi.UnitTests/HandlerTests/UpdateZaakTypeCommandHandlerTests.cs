@@ -259,4 +259,150 @@ public class UpdateZaakTypeCommandHandlerTests
         var relation = Assert.Single(persistedRelations);
         Assert.Equal("MatchMe", relation.BesluitTypeOmschrijving);
     }
+
+    [Fact]
+    public async Task Handle_InvalidatesOnlyTheCachedBesluitTypenOfThisCatalogusThatWereLinkedBefore()
+    {
+        // Arrange
+        var catalogusId = Guid.NewGuid();
+        var zaakTypeId = Guid.NewGuid();
+
+        var dbContext = new UnitTestZtcDbContext(
+            new DbContextOptionsBuilder<ZtcDbContext>().UseInMemoryDatabase(databaseName: $"ztc-{Guid.NewGuid()}").Options
+        );
+
+        var catalogus = new Catalogus
+        {
+            Id = catalogusId,
+            Owner = TestOwner,
+            Domein = "TST",
+            Rsin = TestOwner,
+            ContactpersoonBeheerNaam = "Test",
+        };
+        var otherCatalogus = new Catalogus
+        {
+            Id = Guid.NewGuid(),
+            Owner = TestOwner,
+            Domein = "OTH",
+            Rsin = TestOwner,
+            ContactpersoonBeheerNaam = "Test",
+        };
+
+        var zaakType = new ZaakType
+        {
+            Id = zaakTypeId,
+            Owner = TestOwner,
+            CatalogusId = catalogusId,
+            Catalogus = catalogus,
+            Doel = "Test",
+            Aanleiding = "Test",
+            HandelingInitiator = "Test",
+            Onderwerp = "Test",
+            HandelingBehandelaar = "Test",
+            Concept = true,
+            SelectielijstProcestype = null,
+            ZaakTypeBesluitTypen =
+            [
+                new ZaakTypeBesluitType
+                {
+                    Id = Guid.NewGuid(),
+                    Owner = TestOwner,
+                    ZaakTypeId = zaakTypeId,
+                    BesluitTypeOmschrijving = "Old",
+                },
+            ],
+            ZaakTypeDeelZaakTypen = [],
+            ZaakTypeGerelateerdeZaakTypen = [],
+        };
+
+        BesluitType CreateBesluitType(Catalogus c, string omschrijving) =>
+            new()
+            {
+                Id = Guid.NewGuid(),
+                Owner = TestOwner,
+                CatalogusId = c.Id,
+                Catalogus = c,
+                Omschrijving = omschrijving,
+                BeginGeldigheid = new DateOnly(2020, 1, 1),
+                EindeGeldigheid = null,
+                Concept = false,
+            };
+
+        var linkedBefore = CreateBesluitType(catalogus, "Old");
+        dbContext.Catalogussen.AddRange(catalogus, otherCatalogus);
+        dbContext.ZaakTypen.Add(zaakType);
+        dbContext.BesluitTypen.AddRange(
+            linkedBefore,
+            CreateBesluitType(otherCatalogus, "Old"), // same omschrijving, other catalogus: not touched
+            CreateBesluitType(catalogus, "Unrelated") // same catalogus, never linked: not touched
+        );
+        await dbContext.SaveChangesAsync();
+
+        var uriServiceMock = new Mock<IEntityUriService>();
+        uriServiceMock.Setup(m => m.GetId(TestCatalogusUrl)).Returns(catalogusId);
+
+        var authorizationContextAccessorMock = new Mock<IAuthorizationContextAccessor>();
+        authorizationContextAccessorMock
+            .Setup(m => m.AuthorizationContext)
+            .Returns(new AuthorizationContext(new AuthorizedApplication { HasAllAuthorizations = true, Rsin = TestOwner }, []));
+
+        var conceptBusinessRuleMock = new Mock<IConceptBusinessRule>();
+        conceptBusinessRuleMock
+            .Setup(m => m.ValidateGeldigheid(It.IsAny<List<IConceptEntity>>(), It.IsAny<IConceptEntity>(), It.IsAny<List<ValidationError>>()))
+            .Returns(true);
+
+        var zaakTypeDataServiceMock = new Mock<IZaakTypeDataService>();
+        zaakTypeDataServiceMock
+            .Setup(m => m.GetAsync(It.IsAny<Guid>(), It.IsAny<bool>(), It.IsAny<bool>(), It.IsAny<CancellationToken>()))
+            .ReturnsAsync(zaakType);
+
+        var auditTrailFactoryMock = new Mock<IAuditTrailFactory>();
+        auditTrailFactoryMock.Setup(m => m.Create(It.IsAny<AuditTrailOptions>(), It.IsAny<bool>())).Returns(new Mock<IAuditTrailService>().Object);
+
+        var cacheInvalidatorMock = new Mock<ICacheInvalidator>();
+
+        var configuration = new ConfigurationBuilder()
+            .AddInMemoryCollection(new Dictionary<string, string> { { "Application:DontSendNotificaties", "true" } }!)
+            .Build();
+
+        var sut = new UpdateZaakTypeCommandHandler(
+            NullLogger<UpdateZaakTypeCommandHandler>.Instance,
+            configuration,
+            dbContext,
+            Mock.Of<INotificatieService>(),
+            uriServiceMock.Object,
+            Mock.Of<IEntityUpdater<ZaakType>>(),
+            conceptBusinessRuleMock.Object,
+            Mock.Of<IReferentielijstenServiceAgent>(),
+            authorizationContextAccessorMock.Object,
+            cacheInvalidatorMock.Object,
+            auditTrailFactoryMock.Object,
+            zaakTypeDataServiceMock.Object
+        );
+
+        var command = new UpdateZaakTypeCommand
+        {
+            Id = zaakTypeId,
+            Catalogus = TestCatalogusUrl,
+            IsPartialUpdate = true,
+            DeelZaakTypen = [],
+            BesluitTypen = [], // the relation to 'Old' is removed
+            ZaakType = new ZaakType
+            {
+                Concept = true,
+                SelectielijstProcestype = null,
+                ZaakTypeGerelateerdeZaakTypen = [],
+            },
+        };
+
+        // Act
+        var result = await sut.Handle(command, CancellationToken.None);
+
+        // Assert
+        Assert.Equal(CommandStatus.OK, result.Status);
+        cacheInvalidatorMock.Verify(
+            c => c.InvalidateAsync(CacheEntity.BesluitType, It.Is<IList<Guid>>(ids => ids.Count == 1 && ids[0] == linkedBefore.Id), TestOwner),
+            Times.Once
+        );
+    }
 }

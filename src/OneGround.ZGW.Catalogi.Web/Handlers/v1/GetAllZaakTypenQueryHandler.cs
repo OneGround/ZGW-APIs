@@ -91,10 +91,13 @@ class GetAllZaakTypenQueryHandler
     )
     {
         // Build lookup zaaktype-informatieobjecttypen [M:N] soft JOIN between informatiebject.omschrijving within informatieobjecttype.geldigheid
+        var pageIds = pagedResult.Select(z => z.Id).ToList();
+
         var zaaktypeInformatieObjectTypenLookup = (
             await _context
                 .ZaakTypen.AsNoTracking()
                 .Where(rsinFilter)
+                .Where(z => pageIds.Contains(z.Id))
                 .Join(
                     _context.ZaakTypeInformatieObjectTypen,
                     o => o.Id,
@@ -148,10 +151,13 @@ class GetAllZaakTypenQueryHandler
     )
     {
         // Build lookup zaaktype-besluittypen [M:N] soft JOIN between beluittype.omschrijving within besluittype.geldigheid
+        var pageIds = pagedResult.Select(z => z.Id).ToList();
+
         var zaaktypeBesluitTypenLookup = (
             await _context
                 .ZaakTypen.AsNoTracking()
                 .Where(rsinFilter)
+                .Where(z => pageIds.Contains(z.Id))
                 .Join(_context.ZaakTypeBesluitTypen, o => o.Id, i => i.ZaakTypeId, (z, a) => new { ZaakType = z, a.BesluitTypeOmschrijving })
                 .Join(
                     _context.BesluitTypen.Where(b => !b.Concept),
@@ -201,10 +207,13 @@ class GetAllZaakTypenQueryHandler
     {
         // Build lookup zaaktype-deelzaaktypen [M:N] soft JOIN between deelzaaktype.identificatie within zaaktype.geldigheid
 
+        var pageIds = pagedResult.Select(z => z.Id).ToList();
+
         var zaaktypeGerelateerdeZaaktypenLookup = (
             await _context
                 .ZaakTypen.AsNoTracking()
                 .Where(rsinFilter)
+                .Where(z => pageIds.Contains(z.Id))
                 .Join(
                     _context.ZaakTypeGerelateerdeZaakTypen,
                     o => o.Id,
@@ -264,10 +273,13 @@ class GetAllZaakTypenQueryHandler
     {
         // Build lookup zaaktype-deelzaaktypen [M:N] soft JOIN between deelzaaktype.identificatie within zaaktype.geldigheid
 
+        var pageIds = pagedResult.Select(z => z.Id).ToList();
+
         var zaaktypeDeelZaaktypenLookup = (
             await _context
                 .ZaakTypen.AsNoTracking()
                 .Where(rsinFilter)
+                .Where(z => pageIds.Contains(z.Id))
                 .Join(_context.ZaakTypeDeelZaakTypen, o => o.Id, i => i.ZaakTypeId, (z, a) => new { ZaakType = z, a.DeelZaakTypeIdentificatie })
                 .Join(
                     _context.ZaakTypen.Where(z => !z.Concept),
