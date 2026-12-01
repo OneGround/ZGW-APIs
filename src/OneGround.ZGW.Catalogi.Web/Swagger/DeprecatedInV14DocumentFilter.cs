@@ -46,7 +46,7 @@ public class DeprecatedInV14DocumentFilter : IDocumentFilter
         [RequestsV14 + "ResultaatTypeRequestDto"] = [.. Geldigheid, .. Object, "indicatieSpecifiek"],
         [Requests + "RolTypeRequestDto"] = [.. Geldigheid, .. Object],
         [Requests + "StatusTypeRequestDto"] = [.. Geldigheid, .. Object],
-        [Requests + "ZaakObjectTypeRequestDto"] = [.. Geldigheid, .. Object],
+        [RequestsV14 + "ZaakObjectTypeRequestDto"] = [.. Geldigheid, .. Object],
         [RequestsV14 + "ZaakTypeRequestDto"] = [.. Object, "versiedatum"],
     };
 

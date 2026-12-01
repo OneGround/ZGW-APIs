@@ -208,7 +208,7 @@ public class ZaakTypeController : ZGWControllerBase
     {
         _logger.LogDebug("{ControllerMethod} called with {@FromBody}", nameof(AddAsync), zaakTypeRequest);
 
-        ZaakType zaakType = _mapper.Map<ZaakType>(zaakTypeRequest);
+        ZaakType zaakType = _mapper.Map<ZaakType>(zaakTypeRequest.ApplyDefaults());
 
         var result = await _mediator.Send(
             new CreateZaakTypeCommand
@@ -254,7 +254,7 @@ public class ZaakTypeController : ZGWControllerBase
     {
         _logger.LogDebug("{ControllerMethod} called with {@FromBody}, {Uuid}", nameof(UpdateAsync), zaakTypeRequest, id);
 
-        ZaakType zaaktype = _mapper.Map<ZaakType>(zaakTypeRequest);
+        ZaakType zaaktype = _mapper.Map<ZaakType>(zaakTypeRequest.ApplyDefaults());
 
         var result = await _mediator.Send(
             new UpdateZaakTypeCommand
@@ -324,7 +324,7 @@ public class ZaakTypeController : ZGWControllerBase
             return _errorResponseBuilder.BadRequest(validationResult);
         }
 
-        ZaakType mergedZaakType = _mapper.Map<ZaakType>(mergedZaakTypeRequest);
+        ZaakType mergedZaakType = _mapper.Map<ZaakType>(mergedZaakTypeRequest.ApplyDefaults());
 
         var resultUpd = await _mediator.Send(
             new UpdateZaakTypeCommand

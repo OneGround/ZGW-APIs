@@ -14,7 +14,7 @@ namespace OneGround.ZGW.Catalogi.WebApi.UnitTests.SwaggerTests;
 public class DeprecatedInV14DocumentFilterTests
 {
     private const string ZaakObjectTypeResponse = "OneGround.ZGW.Catalogi.Contracts.v1._4.Responses.ZaakObjectTypeResponseDto";
-    private const string ZaakObjectTypeRequest = "OneGround.ZGW.Catalogi.Contracts.v1._3.Requests.ZaakObjectTypeRequestDto";
+    private const string ZaakObjectTypeRequest = "OneGround.ZGW.Catalogi.Contracts.v1._4.Requests.ZaakObjectTypeRequestDto";
 
     private static OpenApiDocument CreateDocument()
     {

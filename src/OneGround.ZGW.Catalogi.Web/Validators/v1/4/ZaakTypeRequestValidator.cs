@@ -51,7 +51,7 @@ public class ZaakTypeRequestValidator : ZGWValidator<ZaakTypeRequestDto>
             });
         CascadeRuleFor(z => z.BeginGeldigheid).IsDate(true);
         CascadeRuleFor(z => z.EindeGeldigheid).IsDate(false);
-        CascadeRuleFor(z => z.VersieDatum).IsDate(true);
+        CascadeRuleFor(z => z.VersieDatum).IsDate(false); // Note: optional in v1.4 (deprecated); the beginGeldigheid when it is not given
         CascadeRuleFor(z => z.Verantwoordelijke).MaximumLength(50);
         CascadeRuleFor(z => z.BeginObject).IsDate(false);
         CascadeRuleFor(z => z.EindeObject).IsDate(false);
