@@ -121,6 +121,9 @@ internal static class DomainToResponseMappings
 
         config.NewConfig<Eigenschap, V4.EigenschapResponseDto>().Inherits<Eigenschap, V3.EigenschapResponseDto>().Ignore(dest => dest.Expand);
 
+        // Note: for PATCH operation. The v1.4 request is the v1.3 request, so the entity maps to it the way it maps to the v1.3 request.
+        config.NewConfig<Eigenschap, V4Request.EigenschapRequestDto>().Inherits<Eigenschap, V3Request.EigenschapRequestDto>();
+
         // Besluittypen: as in v1.3 (url and omschrijving of the resolved besluittypen). Informatieobjecttypen: v1.3 always gave empty lists; v1.4 gives the
         // urls of the resolved informatieobjecttypen and the omschrijvingen of all of them, so also those that are only a soft reference (omschrijving) as
         // yet.
