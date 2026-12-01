@@ -295,7 +295,7 @@ class UpdateZaakTypeCommandHandler
         }
 
         // Be sure only additions in collection deelzaaktypen is allowed
-        if (!zaakType.ZaakTypeDeelZaakTypen.Select(t => t.DeelZaakTypeIdentificatie).All(t => request.DeelZaakTypen.Contains(t)))
+        if (!zaakType.ZaakTypeDeelZaakTypen.Select(t => t.DeelZaakTypeIdentificatie).All(t => (request.DeelZaakTypen ?? []).Contains(t)))
         {
             var error = new ValidationError(
                 "deelzaaktypen",
@@ -427,7 +427,7 @@ class UpdateZaakTypeCommandHandler
         var zaakTypeRsinFilter = GetRsinFilterPredicate<ZaakType>(b => b.Catalogus.Owner == _rsin);
         var deelZaakTypen = new List<ZaakTypeDeelZaakType>();
 
-        foreach (var (deelZaakType, index) in request.DeelZaakTypen.WithIndex())
+        foreach (var (deelZaakType, index) in (request.DeelZaakTypen ?? []).WithIndex())
         {
             var deelZaakTypenWithinGeldigheid = await _context
                 .ZaakTypen.Include(z => z.Catalogus)

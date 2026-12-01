@@ -119,6 +119,9 @@ internal static class DomainToResponseMappings
                 }
             );
 
+        // Note: for PATCH operation. The v1.4 request is the v1.3 request (with an optional deelzaaktypen), so the entity maps to it the way it maps to the v1.3 request.
+        config.NewConfig<ZaakType, V4Request.ZaakTypeRequestDto>().Inherits<ZaakType, V3Request.ZaakTypeRequestDto>();
+
         config.NewConfig<Eigenschap, V4.EigenschapResponseDto>().Inherits<Eigenschap, V3.EigenschapResponseDto>().Ignore(dest => dest.Expand);
 
         // Note: for PATCH operation. The v1.4 request is the v1.3 request, so the entity maps to it the way it maps to the v1.3 request.
