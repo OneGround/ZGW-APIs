@@ -112,7 +112,7 @@ static class ZaakEigenschapValidator
         if (required && input == null)
             return false;
 
-        if (!DateOnly.TryParseExact(input, "yyyyMMdd", out output))
+        if (!DateOnly.TryParseExact(input, "yyyyMMdd", CultureInfo.InvariantCulture, DateTimeStyles.None, out output))
             return false;
         return true;
     }
