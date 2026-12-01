@@ -77,11 +77,14 @@ class GetAllResultaatTypenQueryHandler
         CancellationToken cancellationToken
     )
     {
+        var pageIds = pagedResult.Select(r => r.Id).ToList();
+
         // Build lookup resultaattype-besluittypen [M:N] soft JOIN between besluittype.omschrijving within besluittype.geldigheid
         var resultaattypeBesluitTypenLookup = (
             await _context
                 .ResultaatTypen.AsNoTracking()
                 .Where(rsinFilter)
+                .Where(r => pageIds.Contains(r.Id))
                 .Join(
                     _context.ResultaatTypeBesluitTypen,
                     o => o.Id,

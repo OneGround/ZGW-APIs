@@ -13,6 +13,8 @@ namespace OneGround.ZGW.Catalogi.Web.Services;
 public interface ICatalogEventService
 {
     Task OnCatalogCreatedAsync(Catalogus catalogus, CancellationToken cancellationToken);
-    Task OnCatalogUpdatedAsync(string oldDomein, Catalogus catalogus, CancellationToken cancellationToken);
-    Task OnCatalogDeletedAsync(Catalogus catalogus, CancellationToken cancellationToken);
+
+    // Note: the update and delete events were added later; a default implementation keeps existing implementations of this interface compiling
+    Task OnCatalogUpdatedAsync(string oldDomein, Catalogus catalogus, CancellationToken cancellationToken) => Task.CompletedTask;
+    Task OnCatalogDeletedAsync(Catalogus catalogus, CancellationToken cancellationToken) => Task.CompletedTask;
 }

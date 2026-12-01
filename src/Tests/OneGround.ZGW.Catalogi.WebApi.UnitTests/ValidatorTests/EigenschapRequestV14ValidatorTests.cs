@@ -65,6 +65,18 @@ public class EigenschapRequestV14ValidatorTests
         Assert.Equal("invalid", error.ErrorCode);
     }
 
+    [Theory]
+    [InlineData("datum", null)]
+    [InlineData("datum", "")]
+    [InlineData("datum_tijd", null)]
+    public void Lengte_GivesOnlyTheRequiredErrorWhenItIsMissing(string formaat, string lengte)
+    {
+        var result = _validator.TestValidate(Request(formaat, lengte));
+
+        var error = Assert.Single(result.Errors, e => e.PropertyName.EndsWith("Lengte"));
+        Assert.DoesNotContain("moet de lengte", error.ErrorMessage);
+    }
+
     [Fact]
     public void Waardenverzameling_StillHasToMatchTheFormaat()
     {

@@ -18,9 +18,9 @@ public class EigenschapRequestDtoValidator : ZGWValidator<EigenschapRequestDto>
                 validator.CascadeRuleFor(s => s.Groep).MaximumLength(32);
                 validator.CascadeRuleFor(s => s.Formaat).NotNull().IsEnumName(typeof(Formaat));
                 validator.CascadeRuleFor(s => s.Lengte).NotNull().NotEmpty().MaximumLength(14);
-                // Business rule ztc-015: the lengte of a date is 8 (YYYYMMDD) and of a date-time 14 (YYYYMMDDhhmmss)
+                // Business rule ztc-015: the lengte of a date is 8 (YYYYMMDD) and of a date-time 14 (YYYYMMDDhhmmss). A missing lengte is already reported above.
                 validator.When(
-                    s => s.Formaat == $"{Formaat.datum}",
+                    s => s.Formaat == $"{Formaat.datum}" && !string.IsNullOrEmpty(s.Lengte),
                     () =>
                         validator
                             .RuleFor(s => s.Lengte)
@@ -29,7 +29,7 @@ public class EigenschapRequestDtoValidator : ZGWValidator<EigenschapRequestDto>
                             .WithErrorCode(ErrorCode.Invalid)
                 );
                 validator.When(
-                    s => s.Formaat == $"{Formaat.datum_tijd}",
+                    s => s.Formaat == $"{Formaat.datum_tijd}" && !string.IsNullOrEmpty(s.Lengte),
                     () =>
                         validator
                             .RuleFor(s => s.Lengte)
