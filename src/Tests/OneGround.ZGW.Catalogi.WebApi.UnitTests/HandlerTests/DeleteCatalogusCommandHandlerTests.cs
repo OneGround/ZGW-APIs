@@ -228,10 +228,12 @@ public class DeleteCatalogusCommandHandlerTests
     {
         var result = await handler.Handle(new DeleteCatalogusCommand { Id = id }, CancellationToken.None);
 
-        Assert.Equal(CommandStatus.ValidationError, result.Status);
+        // ztc-017: a catalogus that still has types gives a 409 Conflict with the code CATALOG_NOT_EMPTY
+        Assert.Equal(CommandStatus.Conflict, result.Status);
         var error = Assert.Single(result.Errors);
         Assert.Equal("nonFieldErrors", error.Name);
-        Assert.Equal(ErrorCode.PendingRelations, error.Code);
+        Assert.Equal("CATALOG_NOT_EMPTY", error.Code);
+        Assert.Equal("De catalogus kan niet worden verwijderd omdat deze nog items bevat.", error.Reason);
         Assert.Single(await context.Catalogussen.ToListAsync());
         eventService.Verify(e => e.OnCatalogDeletedAsync(It.IsAny<Catalogus>(), It.IsAny<CancellationToken>()), Times.Never);
     }

@@ -304,6 +304,25 @@ public class ErrorResponseBuilder : IErrorResponseBuilder
         };
     }
 
+    public JsonResult Conflict(string code, string title, string detail)
+    {
+        var statusCode = (int)HttpStatusCode.Conflict;
+
+        return new JsonResult(
+            new ErrorResponse
+            {
+                Type = $"{BaseUrl}{ErrorCategory.ValidationError}",
+                Code = code,
+                Title = title,
+                Status = statusCode,
+                Detail = detail,
+            }
+        )
+        {
+            StatusCode = statusCode,
+        };
+    }
+
     public JsonResult BadGateway(string code, string title, string detail)
     {
         var statusCode = (int)HttpStatusCode.BadGateway;

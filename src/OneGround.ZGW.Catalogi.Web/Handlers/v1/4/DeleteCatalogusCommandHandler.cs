@@ -66,11 +66,11 @@ class DeleteCatalogusCommandHandler : CatalogiBaseHandler<DeleteCatalogusCommand
         if (hasTypes)
         {
             return new CommandResult(
-                CommandStatus.ValidationError,
+                CommandStatus.Conflict,
                 new ValidationError(
                     "nonFieldErrors",
-                    ErrorCode.PendingRelations,
-                    "De catalogus kan niet worden verwijderd zolang er zaaktypen, besluittypen of informatieobjecttypen in zitten."
+                    ErrorCode.CatalogNotEmpty,
+                    "De catalogus kan niet worden verwijderd omdat deze nog items bevat."
                 )
             );
         }

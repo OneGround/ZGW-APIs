@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using System.Threading.Tasks;
 using MapsterMapper;
 using MediatR;
@@ -322,7 +323,7 @@ public class CatalogusController : ZGWControllerBase
     /// </summary>
     /// <remarks>De CATALOGUS mag alleen verwijderd worden als er geen ZAAKTYPEN, INFORMATIEOBJECTTYPEN en BESLUITTYPEN in zitten.</remarks>
     /// <response code="204">No content</response>
-    /// <response code="400">Bad request: the CATALOGUS still contains ZAAKTYPEN, BESLUITTYPEN or INFORMATIEOBJECTTYPEN</response>
+    /// <response code="409">Conflict: the CATALOGUS still contains ZAAKTYPEN, BESLUITTYPEN or INFORMATIEOBJECTTYPEN (code CATALOG_NOT_EMPTY)</response>
     /// <response code="401">Unauthorized</response>
     /// <response code="403">Forbidden</response>
     /// <response code="404">Not found</response>
@@ -330,7 +331,7 @@ public class CatalogusController : ZGWControllerBase
     /// <response code="500">Internal Server Error</response>
     [HttpDelete(ApiRoutes.Catalogussen.Delete, Name = Operations.Catalogussen.Delete)]
     [Scope(AuthorizationScopes.Catalogi.Write, AuthorizationScopes.Catalogi.ForcedDelete)]
-    [SwaggerResponse(StatusCodes.Status400BadRequest, Type = typeof(ErrorResponse))]
+    [SwaggerResponse(StatusCodes.Status409Conflict, Type = typeof(ErrorResponse))]
     [SwaggerResponse(StatusCodes.Status204NoContent)]
     public async Task<IActionResult> DeleteAsync(Guid id)
     {
@@ -341,6 +342,13 @@ public class CatalogusController : ZGWControllerBase
         if (result.Status == CommandStatus.NotFound)
         {
             return _errorResponseBuilder.NotFound();
+        }
+
+        // ztc-017: a CATALOGUS that still has types cannot be deleted: 409 Conflict (code CATALOG_NOT_EMPTY)
+        if (result.Status == CommandStatus.Conflict)
+        {
+            var error = result.Errors.First();
+            return _errorResponseBuilder.Conflict(error.Code, "Conflict", error.Reason);
         }
 
         if (result.Status == CommandStatus.ValidationError)
