@@ -1,0 +1,48 @@
+name: CI PR Description Skill
+
+# Path-filtered, so do not make this a required status check: a skipped required check blocks PRs.
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - '.claude/skills/pr-description/**'
+      - '.github/pull_request_template.md'
+      - '.github/workflows/ci-pr-description-skill.yml'
+  pull_request:
+    branches:
+      - main
+    paths:
+      - '.claude/skills/pr-description/**'
+      - '.github/pull_request_template.md'
+      - '.github/workflows/ci-pr-description-skill.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  pester:
+    name: Test pr-description script
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+
+      - name: Install PowerShell
+        uses: PSModule/install-powershell@159c2929fac34e3c7fc55d75e8997fb27fc7f75a # v1.2.0
+        with:
+          Version: 7.6.6
+
+      - name: Install Pester
+        shell: pwsh
+        run: Install-PSResource -Name Pester -Version 6.2.0 -Repository PSGallery -TrustRepository -Scope CurrentUser
+
+      - name: Run Pester tests
+        shell: pwsh
+        run: |
+          Import-Module Pester -RequiredVersion 6.2.0
+          Invoke-Pester -Path ./.claude/skills/pr-description/scripts -CI
