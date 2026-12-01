@@ -32,9 +32,7 @@ public class ApplicatieRequestValidatorTests
         var result = _validator.TestValidate(model);
 
         Assert.False(result.IsValid);
-        result.ShouldHaveValidationErrorFor(
-            $"{nameof(ApplicatieRequestDto.Autorisaties)}.{model.Autorisaties.Count - 1}.{nameof(AutorisatieRequestDto.Component)}"
-        );
+        result.ShouldHaveValidationErrorFor("autorisaties.0.component");
     }
 
     [Fact]
@@ -50,9 +48,7 @@ public class ApplicatieRequestValidatorTests
         var result = _validator.TestValidate(model);
 
         Assert.False(result.IsValid);
-        result.ShouldHaveValidationErrorFor(
-            $"{nameof(ApplicatieRequestDto.Autorisaties)}.{model.Autorisaties.Count - 1}.{nameof(AutorisatieRequestDto.Scopes)}"
-        );
+        result.ShouldHaveValidationErrorFor("autorisaties.0.scopes");
     }
 
     [Fact]
@@ -81,9 +77,7 @@ public class ApplicatieRequestValidatorTests
         var result = _validator.TestValidate(model);
 
         Assert.False(result.IsValid);
-        result.ShouldHaveValidationErrorFor(
-            $"{nameof(ApplicatieRequestDto.Autorisaties)}.{model.Autorisaties.Count - 1}.{nameof(AutorisatieRequestDto.ZaakType)}"
-        );
+        result.ShouldHaveValidationErrorFor("autorisaties.0.zaaktype");
     }
 
     [Fact]
