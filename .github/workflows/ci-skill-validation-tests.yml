@@ -1,21 +1,22 @@
-name: CI PR Description Skill
+name: CI Skill Validation Tests
 
+# Runs every *.Tests.ps1 under .claude/skills, so a new skill's script tests need no workflow change.
 # Path-filtered, so do not make this a required status check: a skipped required check blocks PRs.
 on:
   push:
     branches:
       - main
     paths:
-      - '.claude/skills/pr-description/**'
+      - '.claude/skills/**'
       - '.github/pull_request_template.md'
-      - '.github/workflows/ci-pr-description-skill.yml'
+      - '.github/workflows/ci-skill-validation-tests.yml'
   pull_request:
     branches:
       - main
     paths:
-      - '.claude/skills/pr-description/**'
+      - '.claude/skills/**'
       - '.github/pull_request_template.md'
-      - '.github/workflows/ci-pr-description-skill.yml'
+      - '.github/workflows/ci-skill-validation-tests.yml'
   workflow_dispatch:
 
 permissions:
@@ -23,7 +24,7 @@ permissions:
 
 jobs:
   pester:
-    name: Test pr-description script
+    name: Pester tests for skill scripts
     runs-on: ubuntu-latest
 
     steps:
@@ -45,4 +46,4 @@ jobs:
         shell: pwsh
         run: |
           Import-Module Pester -RequiredVersion 6.2.0
-          Invoke-Pester -Path ./.claude/skills/pr-description/scripts -CI
+          Invoke-Pester -Path ./.claude/skills -CI
