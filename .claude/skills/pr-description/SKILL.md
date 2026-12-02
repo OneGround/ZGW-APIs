@@ -1,12 +1,14 @@
 ---
 name: pr-description
-description: Write a pull request description for this repository from its GitHub pull request template. Use whenever creating a pull request, drafting or updating a PR description or body, or running `gh pr create` / `gh pr edit` here.
+description: Write a pull request description for this GitHub repository (the ZGW APIs) from its pull request template. Use when creating a pull request, drafting or updating a PR description or body, or running `gh pr create` / `gh pr edit` for this repository. Do not use it for pull requests to any other repository, including one that includes this repository as a submodule.
 ---
 
 # PR description
 
 Pull request bodies in this repository follow `.github/pull_request_template.md`.
 `scripts/New-PrDescription.ps1` fills that template; do not hand-write the body or drop its sections.
+This skill applies only to pull requests to this repository; another repository that includes it
+as a submodule follows its own conventions.
 
 ## Steps
 
