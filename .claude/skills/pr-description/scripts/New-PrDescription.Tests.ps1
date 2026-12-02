@@ -81,6 +81,17 @@ Describe 'New-PrDescription' {
         $body | Should -Match '(?m)^- \[ \] Documentation updated'
     }
 
+    It 'ticks only template boxes, never a box line inside the description' {
+        $template = Join-Path $TestDrive 'docs-box.md'
+        "## Description`n`n<!-- d -->`n`n## Checklist`n`n- [ ] Documentation updated (if needed)" |
+            Set-Content -LiteralPath $template -NoNewline
+
+        $body = & $script:Script -Description "Follow-ups:`n- [ ] Documentation updated" -Check 'Documentation updated' -TemplatePath $template
+
+        $body | Should -Match '(?m)^- \[ \] Documentation updated$'
+        $body | Should -Match '(?m)^- \[x\] Documentation updated \(if needed\)$'
+    }
+
     It 'fails when a -Check label matches no box' {
         { & $script:Script -Description 'x' -Check 'Refactoring' -TemplatePath $script:Template } |
             Should -Throw '*Refactoring*'

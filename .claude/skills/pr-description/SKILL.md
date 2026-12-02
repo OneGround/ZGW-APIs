@@ -21,17 +21,20 @@ as a submodule follows its own conventions.
 3. Run the script (PowerShell 7) from the repository root:
 
    ```powershell
+   $out = Join-Path ([IO.Path]::GetTempPath()) 'pr-body.md'
    ./.claude/skills/pr-description/scripts/New-PrDescription.ps1 `
        -Description "Adds X so that Y." `
        -RelatedIssues "Fixes #123" `
        -Check 'New feature', 'Tests pass', 'Self-review completed' `
-       -OutFile pr-body.md
+       -OutFile $out
    ```
+
+   Write the body to the temp folder, never inside the checkout, so it cannot be committed.
 
    `-Check` takes the start of a box label, ignoring case; an exact label wins over longer ones.
    The script fails if a label matches no box or several — fix the label, never edit the template.
-4. Show the body to the user. Create or update the PR with `gh pr create --body-file pr-body.md`
-   (or `gh pr edit --body-file`) only when they ask, then delete `pr-body.md`.
+4. Show the body to the user. Create or update the PR with `gh pr create --body-file $out`
+   (or `gh pr edit --body-file $out`) only when they ask, then delete `$out`.
 
 ## Public repository
 

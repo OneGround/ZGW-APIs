@@ -3,11 +3,6 @@
 .SYNOPSIS
     Build a pull request body from the repository's GitHub pull request template.
 
-.DESCRIPTION
-    Reads .github/pull_request_template.md, puts -Description and -RelatedIssues in place of the
-    placeholder comments of their sections, and ticks every checkbox named in -Check. Fails rather
-    than guess when a section is missing or a -Check label matches no box or more than one.
-
 .PARAMETER Description
     Text for the Description section. May span several lines.
 
@@ -22,9 +17,6 @@
 
 .PARAMETER OutFile
     Also write the body to this file as UTF-8 without BOM, for `gh pr create --body-file`.
-
-.EXAMPLE
-    ./New-PrDescription.ps1 -Description 'Adds X.' -Check 'New feature', 'Tests pass' -OutFile pr-body.md
 #>
 [CmdletBinding()]
 param(
@@ -71,11 +63,6 @@ function Set-SectionText([string]$Heading, [string]$Value) {
     $lines.InsertRange($placeholder, [string[]](($Value -replace "`r`n", "`n").TrimEnd() -split "`n"))
 }
 
-Set-SectionText 'Description' $Description
-if (-not [string]::IsNullOrWhiteSpace($RelatedIssues)) {
-    Set-SectionText 'Related Issues' $RelatedIssues
-}
-
 foreach ($label in $Check) {
     $wanted = $label.Trim()
     $exact = @()
@@ -99,6 +86,11 @@ foreach ($label in $Check) {
         throw "'$label' matches more than one checkbox; use a longer part of the label."
     }
     $lines[$hits[0]] = $lines[$hits[0]] -replace '^(\s*[-*]\s+)\[[ xX]\]', '$1[x]'
+}
+
+Set-SectionText 'Description' $Description
+if (-not [string]::IsNullOrWhiteSpace($RelatedIssues)) {
+    Set-SectionText 'Related Issues' $RelatedIssues
 }
 
 $body = $lines -join "`n"
