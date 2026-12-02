@@ -33,10 +33,19 @@ Pull request bodies in this repository follow `.github/pull_request_template.md`
 
 ## Public repository
 
-This repository is public. The description, title and related issues must not contain
-organization or customer names, internal project names, internal ticket IDs, hostnames, URLs
-of internal systems, people's names or email addresses, or credentials. Link only to issues in
-this GitHub repository.
+This repository is public: the title, description and related issues are published as soon as
+the PR is opened. Describe *what* changes, not *who* asked for it or *where* it runs.
+
+- A ticket ID (e.g. `ABC-123 Fixed a typo in the expand functionality`) is fine; a link to an
+  internal tracker, wiki or other internal URL is not. Link only to issues in this GitHub repository.
+- Never include organization or customer names (or their registration numbers), internal project
+  or product code names, client IDs or customer data.
+- Never include hostnames, IP addresses, internal URLs, test-environment names or
+  product-specific database or table names.
+- Never include people's names or email addresses, quotes from internal chat, or local file paths.
+- Never mention past vulnerabilities or incidents, or call the change a temporary workaround or hack.
+- Never include passwords, keys, tokens, connection strings or default-password patterns.
+- When unsure whether something is safe to publish, ask before opening the PR.
 
 ## Tests
 
