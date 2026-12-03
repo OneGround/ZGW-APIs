@@ -4,6 +4,7 @@ using OneGround.ZGW.Autorisaties.Contracts.v1.Requests;
 using OneGround.ZGW.Autorisaties.DataModel;
 using OneGround.ZGW.Autorisaties.Web.Validators.v1;
 using OneGround.ZGW.Common.DataModel;
+using OneGround.ZGW.Common.Web.Validations;
 using Xunit;
 
 namespace OneGround.ZGW.Autorisaties.WebApi.UnitTests.ValidationTests;
@@ -11,6 +12,11 @@ namespace OneGround.ZGW.Autorisaties.WebApi.UnitTests.ValidationTests;
 public class ApplicatieRequestValidatorTests
 {
     private readonly ApplicatieRequestValidator _validator = new();
+
+    private static string AutorisatieErrorName(int index, string property) =>
+        $"{ErrorName<ApplicatieRequestDto>(nameof(ApplicatieRequestDto.Autorisaties))}.{index}.{ErrorName<AutorisatieRequestDto>(property)}";
+
+    private static string ErrorName<T>(string property) => PropertyNameResolver.Default(typeof(T), typeof(T).GetProperty(property), null);
 
     [Fact]
     public void Should_Have_Error_When_Label_Is_Null_Or_Empty()
@@ -32,9 +38,7 @@ public class ApplicatieRequestValidatorTests
         var result = _validator.TestValidate(model);
 
         Assert.False(result.IsValid);
-        result.ShouldHaveValidationErrorFor(
-            $"{nameof(ApplicatieRequestDto.Autorisaties)}.{model.Autorisaties.Count - 1}.{nameof(AutorisatieRequestDto.Component)}"
-        );
+        result.ShouldHaveValidationErrorFor(AutorisatieErrorName(model.Autorisaties.Count - 1, nameof(AutorisatieRequestDto.Component)));
     }
 
     [Fact]
@@ -50,9 +54,7 @@ public class ApplicatieRequestValidatorTests
         var result = _validator.TestValidate(model);
 
         Assert.False(result.IsValid);
-        result.ShouldHaveValidationErrorFor(
-            $"{nameof(ApplicatieRequestDto.Autorisaties)}.{model.Autorisaties.Count - 1}.{nameof(AutorisatieRequestDto.Scopes)}"
-        );
+        result.ShouldHaveValidationErrorFor(AutorisatieErrorName(model.Autorisaties.Count - 1, nameof(AutorisatieRequestDto.Scopes)));
     }
 
     [Fact]
@@ -81,9 +83,7 @@ public class ApplicatieRequestValidatorTests
         var result = _validator.TestValidate(model);
 
         Assert.False(result.IsValid);
-        result.ShouldHaveValidationErrorFor(
-            $"{nameof(ApplicatieRequestDto.Autorisaties)}.{model.Autorisaties.Count - 1}.{nameof(AutorisatieRequestDto.ZaakType)}"
-        );
+        result.ShouldHaveValidationErrorFor(AutorisatieErrorName(model.Autorisaties.Count - 1, nameof(AutorisatieRequestDto.ZaakType)));
     }
 
     [Fact]
