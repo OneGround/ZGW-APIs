@@ -235,20 +235,18 @@ class UpdateZaakTypeCommandHandler
         // Get the old gerelateerdezaaktype id's to invalidate cache later
         var now = DateOnly.FromDateTime(DateTime.Now.Date);
 
-        var invalidateGerelateerdeZaakTypeIds = zaakType
-            .ZaakTypeGerelateerdeZaakTypen.Join(
-                _context.ZaakTypen,
-                k => k.GerelateerdeZaakTypeIdentificatie,
-                i => i.Identificatie,
-                (z, d) => new { ZaakType = z, GerelateerdeZaakType = d }
-            )
-            .Where(d => d.ZaakType.ZaakType.CatalogusId == d.GerelateerdeZaakType.CatalogusId)
-            .Where(b =>
-                now >= b.GerelateerdeZaakType.BeginGeldigheid
-                && (b.GerelateerdeZaakType.EindeGeldigheid == null || now <= b.GerelateerdeZaakType.EindeGeldigheid)
-            )
-            .Select(k => k.GerelateerdeZaakType.Id)
-            .ToList();
+        // Note: runs in the database (restricted to the catalogus and the relations of this zaakType), not over the whole table
+        var oldKeys = zaakType.ZaakTypeGerelateerdeZaakTypen.Select(k => k.GerelateerdeZaakTypeIdentificatie).Distinct().ToList();
+        var currentCatalogusId = zaakType.CatalogusId;
+
+        var invalidateGerelateerdeZaakTypeIds = await _context
+            .ZaakTypen.Where(i => i.CatalogusId == currentCatalogusId)
+            .Where(i => oldKeys.Contains(i.Identificatie))
+            .Where(i => now >= i.BeginGeldigheid)
+            .Where(i => i.EindeGeldigheid == null || now <= i.EindeGeldigheid)
+            .Select(i => i.Id)
+            .Distinct()
+            .ToListAsync(cancellationToken);
 
         var zaakTypeRsinFilter = GetRsinFilterPredicate<ZaakType>(b => b.Catalogus.Owner == _rsin);
         var gerelateerdeZaakTypen = new List<ZaakTypeGerelateerdeZaakType>();
@@ -312,17 +310,18 @@ class UpdateZaakTypeCommandHandler
         // Get the old deelzaaktype id's to invalidate cache later
         var now = DateOnly.FromDateTime(DateTime.Now.Date);
 
-        var invalidateDeelZaakTypeIds = zaakType
-            .ZaakTypeDeelZaakTypen.Join(
-                _context.ZaakTypen,
-                k => k.DeelZaakTypeIdentificatie,
-                i => i.Identificatie,
-                (z, d) => new { ZaakType = z, DeelZaakType = d }
-            )
-            .Where(d => d.ZaakType.ZaakType.CatalogusId == d.DeelZaakType.CatalogusId)
-            .Where(b => now >= b.DeelZaakType.BeginGeldigheid && (b.DeelZaakType.EindeGeldigheid == null || now <= b.DeelZaakType.EindeGeldigheid))
-            .Select(k => k.DeelZaakType.Id)
-            .ToList();
+        // Note: runs in the database (restricted to the catalogus and the relations of this zaakType), not over the whole table
+        var oldKeys = zaakType.ZaakTypeDeelZaakTypen.Select(k => k.DeelZaakTypeIdentificatie).Distinct().ToList();
+        var currentCatalogusId = zaakType.CatalogusId;
+
+        var invalidateDeelZaakTypeIds = await _context
+            .ZaakTypen.Where(i => i.CatalogusId == currentCatalogusId)
+            .Where(i => oldKeys.Contains(i.Identificatie))
+            .Where(i => now >= i.BeginGeldigheid)
+            .Where(i => i.EindeGeldigheid == null || now <= i.EindeGeldigheid)
+            .Select(i => i.Id)
+            .Distinct()
+            .ToListAsync(cancellationToken);
 
         var zaakTypeRsinFilter = GetRsinFilterPredicate<ZaakType>(b => b.Catalogus.Owner == _rsin);
         var deelZaakTypen = new List<ZaakTypeDeelZaakType>();
@@ -383,17 +382,18 @@ class UpdateZaakTypeCommandHandler
         // Get the old besluittype id's to invalidate cache later
         var now = DateOnly.FromDateTime(DateTime.Now.Date);
 
-        var invalidateBesluitTypeIds = zaakType
-            .ZaakTypeBesluitTypen.Join(
-                _context.BesluitTypen,
-                k => k.BesluitTypeOmschrijving,
-                i => i.Omschrijving,
-                (z, b) => new { ZaakType = z, BesluitType = b }
-            )
-            .Where(b => b.ZaakType.ZaakType.CatalogusId == b.BesluitType.CatalogusId)
-            .Where(b => now >= b.BesluitType.BeginGeldigheid && (b.BesluitType.EindeGeldigheid == null || now <= b.BesluitType.EindeGeldigheid))
-            .Select(k => k.BesluitType.Id)
-            .ToList();
+        // Note: runs in the database (restricted to the catalogus and the relations of this zaakType), not over the whole table
+        var oldKeys = zaakType.ZaakTypeBesluitTypen.Select(k => k.BesluitTypeOmschrijving).Distinct().ToList();
+        var currentCatalogusId = zaakType.CatalogusId;
+
+        var invalidateBesluitTypeIds = await _context
+            .BesluitTypen.Where(i => i.CatalogusId == currentCatalogusId)
+            .Where(i => oldKeys.Contains(i.Omschrijving))
+            .Where(i => now >= i.BeginGeldigheid)
+            .Where(i => i.EindeGeldigheid == null || now <= i.EindeGeldigheid)
+            .Select(i => i.Id)
+            .Distinct()
+            .ToListAsync(cancellationToken);
 
         var besluitTypen = new List<ZaakTypeBesluitType>();
 

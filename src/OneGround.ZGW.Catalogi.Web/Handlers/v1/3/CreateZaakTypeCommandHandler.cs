@@ -238,7 +238,7 @@ class CreateZaakTypeCommandHandler
 
         var now = DateOnly.FromDateTime(DateTime.Now.Date);
 
-        foreach (var (deelZaakType, index) in request.DeelZaakTypen.WithIndex())
+        foreach (var (deelZaakType, index) in (request.DeelZaakTypen ?? []).WithIndex())
         {
             var deelZaakTypenWithinGeldigheid = await _context
                 .ZaakTypen.Include(z => z.Catalogus)

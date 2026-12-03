@@ -232,20 +232,18 @@ class UpdateBesluitTypeCommandHandler
         // Get the old besluittype id's to invalidate cache later
         var now = DateOnly.FromDateTime(DateTime.Now.Date);
 
-        var invalidateInformatieObjectTypeIds = besluitType
-            .BesluitTypeInformatieObjectTypen.Join(
-                _context.InformatieObjectTypen,
-                k => k.InformatieObjectTypeOmschrijving,
-                i => i.Omschrijving,
-                (b, i) => new { BesluitType = b, InformatieObjectType = i }
-            )
-            .Where(b => b.BesluitType.BesluitType.CatalogusId == b.InformatieObjectType.CatalogusId)
-            .Where(b =>
-                now >= b.InformatieObjectType.BeginGeldigheid
-                && (b.InformatieObjectType.EindeGeldigheid == null || now <= b.InformatieObjectType.EindeGeldigheid)
-            )
-            .Select(k => k.InformatieObjectType.Id)
-            .ToList();
+        // Note: runs in the database (restricted to the catalogus and the relations of this besluitType), not over the whole table
+        var oldKeys = besluitType.BesluitTypeInformatieObjectTypen.Select(k => k.InformatieObjectTypeOmschrijving).Distinct().ToList();
+        var currentCatalogusId = besluitType.CatalogusId;
+
+        var invalidateInformatieObjectTypeIds = await _context
+            .InformatieObjectTypen.Where(i => i.CatalogusId == currentCatalogusId)
+            .Where(i => oldKeys.Contains(i.Omschrijving))
+            .Where(i => now >= i.BeginGeldigheid)
+            .Where(i => i.EindeGeldigheid == null || now <= i.EindeGeldigheid)
+            .Select(i => i.Id)
+            .Distinct()
+            .ToListAsync(cancellationToken);
 
         var informatieObjectTypeFilter = GetRsinFilterPredicate<InformatieObjectType>(t => t.Catalogus.Owner == _rsin);
         var informatieObjectTypen = new List<BesluitTypeInformatieObjectType>();

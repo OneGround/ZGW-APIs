@@ -70,7 +70,7 @@ public class ResultaatTypeController : ZGWControllerBase
     /// <response code="429">Too Many Requests</response>
     /// <response code="500">Internal Server Error</response>
     [HttpGet(ApiRoutes.ResultaatTypen.Get, Name = Operations.ResultaatTypen.Read)]
-    [Scope(AuthorizationScopes.Catalogi.Read)]
+    [ReadScope]
     [SwaggerResponse(StatusCodes.Status200OK, Type = typeof(ResultaatTypeResponseDto))]
     [ETagFilter]
     public async Task<IActionResult> GetAsync(Guid id)
@@ -100,7 +100,7 @@ public class ResultaatTypeController : ZGWControllerBase
     /// <response code="429">Too Many Requests</response>
     /// <response code="500">Internal Server Error</response>
     [HttpHead(ApiRoutes.ResultaatTypen.Get, Name = Operations.ResultaatTypen.ReadHead)]
-    [Scope(AuthorizationScopes.Catalogi.Read)]
+    [ReadScope]
     [ETagFilter]
     public Task<IActionResult> HeadAsync(Guid id)
     {
@@ -119,7 +119,6 @@ public class ResultaatTypeController : ZGWControllerBase
     /// <response code="500">Internal Server Error</response>
     [HttpPost(ApiRoutes.ResultaatTypen.Create, Name = Operations.ResultaatTypen.Create)]
     [ZgwApiVersion(Api.LatestVersion_1_3)]
-    [ZgwApiVersion(Api.LatestVersion_1_4)]
     [Scope(AuthorizationScopes.Catalogi.Write)]
     [SwaggerResponse(StatusCodes.Status400BadRequest, Type = typeof(ErrorResponse))]
     [SwaggerResponse(StatusCodes.Status201Created, Type = typeof(ResultaatTypeResponseDto))]
@@ -160,7 +159,7 @@ public class ResultaatTypeController : ZGWControllerBase
     /// <response code="429">Too Many Requests</response>
     /// <response code="500">Internal Server Error</response>
     [HttpGet(ApiRoutes.ResultaatTypen.GetAll, Name = Operations.ResultaatTypen.List)]
-    [Scope(AuthorizationScopes.Catalogi.Read)]
+    [ReadScope]
     [SwaggerResponse(StatusCodes.Status200OK, Type = typeof(PagedResponse<ResultaatTypeResponseDto>))]
     [ServiceFilter(typeof(ValidateQueryParametersFilter<GetAllResultaatTypenQueryParameters>))]
     public async Task<IActionResult> GetAllAsync([FromQuery] GetAllResultaatTypenQueryParameters queryParameters, int page = 1)
@@ -197,7 +196,6 @@ public class ResultaatTypeController : ZGWControllerBase
     /// <response code="500">Internal Server Error</response>
     [HttpPut(ApiRoutes.ResultaatTypen.Update, Name = Operations.ResultaatTypen.Update)]
     [ZgwApiVersion(Api.LatestVersion_1_3)]
-    [ZgwApiVersion(Api.LatestVersion_1_4)]
     [Scope(AuthorizationScopes.Catalogi.Write)]
     [SwaggerResponse(StatusCodes.Status400BadRequest, Type = typeof(ErrorResponse))]
     [SwaggerResponse(StatusCodes.Status200OK, Type = typeof(ResultaatTypeResponseDto))]
@@ -246,7 +244,6 @@ public class ResultaatTypeController : ZGWControllerBase
     /// <response code="500">Internal Server Error</response>
     [HttpPatch(ApiRoutes.ResultaatTypen.Update, Name = Operations.ResultaatTypen.PartialUpdate)]
     [ZgwApiVersion(Api.LatestVersion_1_3)]
-    [ZgwApiVersion(Api.LatestVersion_1_4)]
     [Scope(AuthorizationScopes.Catalogi.Write)]
     [SwaggerResponse(StatusCodes.Status400BadRequest, Type = typeof(ErrorResponse))]
     [SwaggerResponse(StatusCodes.Status200OK, Type = typeof(ResultaatTypeResponseDto))]

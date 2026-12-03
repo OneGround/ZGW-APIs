@@ -72,7 +72,7 @@ public class ZaakObjectTypeController : ZGWControllerBase
     /// <response code="429">Too Many Requests</response>
     /// <response code="500">Internal Server Error</response>
     [HttpGet(ApiRoutes.ZaakObjectTypen.GetAll, Name = Operations.ZaakObjectTypen.List)]
-    [Scope(AuthorizationScopes.Catalogi.Read)]
+    [ReadScope]
     [SwaggerResponse(StatusCodes.Status200OK, Type = typeof(PagedResponse<ZaakObjectTypeResponseDto>))]
     [ServiceFilter(typeof(ValidateQueryParametersFilter<GetAllZaakObjectTypenQueryParameters>))]
     public async Task<IActionResult> GetAllAsync([FromQuery] GetAllZaakObjectTypenQueryParameters queryParameters, int page = 1)
@@ -106,7 +106,7 @@ public class ZaakObjectTypeController : ZGWControllerBase
     /// <response code="429">Too Many Requests</response>
     /// <response code="500">Internal Server Error</response>
     [HttpGet(ApiRoutes.ZaakObjectTypen.Get, Name = Operations.ZaakObjectTypen.Read)]
-    [Scope(AuthorizationScopes.Catalogi.Read)]
+    [ReadScope]
     [SwaggerResponse(StatusCodes.Status200OK, Type = typeof(ZaakObjectTypeResponseDto))]
     [ETagFilter]
     public async Task<IActionResult> GetAsync(Guid id)
@@ -136,7 +136,7 @@ public class ZaakObjectTypeController : ZGWControllerBase
     /// <response code="429">Too Many Requests</response>
     /// <response code="500">Internal Server Error</response>
     [HttpHead(ApiRoutes.ZaakObjectTypen.Get, Name = Operations.ZaakObjectTypen.ReadHead)]
-    [Scope(AuthorizationScopes.Catalogi.Read)]
+    [ReadScope]
     [ETagFilter]
     public Task<IActionResult> HeadAsync(Guid id)
     {
@@ -155,7 +155,6 @@ public class ZaakObjectTypeController : ZGWControllerBase
     /// <response code="500">Internal Server Error</response>
     [HttpPost(ApiRoutes.ZaakObjectTypen.Create, Name = Operations.ZaakObjectTypen.Create)]
     [ZgwApiVersion(Api.LatestVersion_1_3)]
-    [ZgwApiVersion(Api.LatestVersion_1_4)]
     [Scope(AuthorizationScopes.Catalogi.Write)]
     [SwaggerResponse(StatusCodes.Status400BadRequest, Type = typeof(ErrorResponse))]
     [SwaggerResponse(StatusCodes.Status201Created, Type = typeof(ZaakObjectTypeResponseDto))]
@@ -192,7 +191,6 @@ public class ZaakObjectTypeController : ZGWControllerBase
     /// <response code="500">Internal Server Error</response>
     [HttpPut(ApiRoutes.ZaakObjectTypen.Update, Name = Operations.ZaakObjectTypen.Update)]
     [ZgwApiVersion(Api.LatestVersion_1_3)]
-    [ZgwApiVersion(Api.LatestVersion_1_4)]
     [Scope(AuthorizationScopes.Catalogi.Write)]
     [SwaggerResponse(StatusCodes.Status400BadRequest, Type = typeof(ErrorResponse))]
     [SwaggerResponse(StatusCodes.Status200OK, Type = typeof(ZaakObjectTypeResponseDto))]
@@ -240,7 +238,6 @@ public class ZaakObjectTypeController : ZGWControllerBase
     /// <response code="500">Internal Server Error</response>
     [HttpPatch(ApiRoutes.ZaakObjectTypen.Update, Name = Operations.ZaakObjectTypen.PartialUpdate)]
     [ZgwApiVersion(Api.LatestVersion_1_3)]
-    [ZgwApiVersion(Api.LatestVersion_1_4)]
     [Scope(AuthorizationScopes.Catalogi.Write)]
     [SwaggerResponse(StatusCodes.Status400BadRequest, Type = typeof(ErrorResponse))]
     [SwaggerResponse(StatusCodes.Status200OK, Type = typeof(ZaakObjectTypeResponseDto))]

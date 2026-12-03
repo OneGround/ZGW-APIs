@@ -111,6 +111,15 @@ public interface IErrorResponseBuilder
     JsonResult Conflict(IEnumerable<ValidationError> validationErrors);
 
     /// <summary>
+    /// Returns 409 Conflict response with an own code, title and detail. The default implementation reports the detail as a non-field error.
+    /// </summary>
+    /// <param name="code"></param>
+    /// <param name="title"></param>
+    /// <param name="detail"></param>
+    /// <returns></returns>
+    JsonResult Conflict(string code, string title, string detail) => Conflict([new ValidationError("nonFieldErrors", code, detail)]);
+
+    /// <summary>
     /// Returns 502 Bad gateway response.
     /// </summary>
     /// <param name="code"></param>

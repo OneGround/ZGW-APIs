@@ -93,6 +93,7 @@ public class ResultaatType : OwnedEntity, IAuditableEntity, IUrlEntity
     public Period ProcesTermijn { get; set; }
 
     public List<ResultaatTypeBesluitType> ResultaatTypeBesluitTypen { get; set; }
+    public List<ResultaatTypeInformatieObjectType> ResultaatTypeInformatieObjectTypen { get; set; }
 
     // TODO: Not clear how to model the informatieobjecttypen (we asked VNG for). For now we don't store anything
     // ----

@@ -170,6 +170,7 @@ public class RequestToDomainRegister : IRegister
             .Map(dest => dest.BeginObject, src => ProfileHelper.TryDateFromStringOptional(src.BeginObject))
             .Map(dest => dest.EindeObject, src => ProfileHelper.TryDateFromStringOptional(src.EindeObject))
             .Ignore(dest => dest.ResultaatTypeBesluitTypen)
+            .Ignore(dest => dest.ResultaatTypeInformatieObjectTypen)
             .Map(
                 dest => dest.ArchiefActieTermijn,
                 src => string.IsNullOrWhiteSpace(src.ArchiefActieTermijn) ? null : PeriodPattern.NormalizingIso.Parse(src.ArchiefActieTermijn).Value

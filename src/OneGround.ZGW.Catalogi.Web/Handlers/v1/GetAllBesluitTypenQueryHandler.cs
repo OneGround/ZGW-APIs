@@ -79,6 +79,8 @@ class GetAllBesluitTypenQueryHandler
     )
     {
         var rsinZaakTypeFilter = GetRsinFilterPredicate<ZaakType>(b => b.Catalogus.Owner == _rsin);
+        var pageIds = pagedResult.Select(b => b.Id).ToList();
+
         var zaaktypeBesluitTypenLookup = (
             await _context
                 .ZaakTypen.AsNoTracking()
@@ -90,6 +92,7 @@ class GetAllBesluitTypenQueryHandler
                     i => i.Omschrijving,
                     (z, b) => new { ZaakType = z, BesluitType = b }
                 )
+                .Where(z => pageIds.Contains(z.BesluitType.Id))
                 .Where(z => z.ZaakType.ZaakType.CatalogusId == z.BesluitType.CatalogusId)
                 .Where(z => !z.ZaakType.ZaakType.Concept)
                 .Where(z =>

@@ -58,6 +58,7 @@ public static class ErrorCode
     public const string MissingBesluitTypeInformatieObjectTypeRelation = "missing-besluittype-informatieobjecttype-relation";
     public const string MissingZaakTypeInformatieObjectTypeRelation = "missing-zaaktype-informatieobjecttype-relation";
     public const string PendingRelations = "pending-relations";
+    public const string CatalogNotEmpty = "CATALOG_NOT_EMPTY"; // Note: ztc-017 / VNG specs as UPPERCASE with underscores in the code
     public const string BetalingNvt = "betaling-nvt";
     public const string InvalidProductsServices = "invalid-products-services";
     public const string FuturenotAllowed = "future_not_allowed";

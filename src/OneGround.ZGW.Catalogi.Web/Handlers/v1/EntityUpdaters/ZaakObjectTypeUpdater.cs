@@ -8,7 +8,11 @@ public class ZaakObjectTypeUpdater : IEntityUpdater<ZaakObjectType>
     public void Update(ZaakObjectType request, ZaakObjectType source, decimal version = 1.3M)
     {
         source.AnderObjectType = request.AnderObjectType;
-        source.BeginGeldigheid = request.BeginGeldigheid;
+        // Note: beginGeldigheid is optional in the v1.4 request (it is deprecated): a request without one keeps the beginGeldigheid it has (a valid one is never the default)
+        if (request.BeginGeldigheid != default)
+        {
+            source.BeginGeldigheid = request.BeginGeldigheid;
+        }
         source.EindeGeldigheid = request.EindeGeldigheid;
         source.BeginObject = request.BeginObject;
         source.EindeObject = request.EindeObject;
