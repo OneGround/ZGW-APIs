@@ -54,7 +54,7 @@ public class ReadScopeTests
         var httpContext = new DefaultHttpContext
         {
             User = new ClaimsPrincipal(
-                new ClaimsIdentity([new Claim(CustomClaimTypes.ClientId, "client"), new Claim(CustomClaimTypes.Rsin, "123456782")], "test")
+                new ClaimsIdentity([new Claim(CustomClaimTypes.ClientId, "client"), new Claim(CustomClaimTypes.Rsin, "test-rsin")], "test")
             ),
         };
         var actionContext = new ActionContext(httpContext, new RouteData(), new ActionDescriptor());
