@@ -76,7 +76,7 @@ public class ResultaatTypeController : ZGWControllerBase
     /// <response code="429">Too Many Requests</response>
     /// <response code="500">Internal Server Error</response>
     [HttpGet(ApiRoutes.ResultaatTypen.Get, Name = Operations.ResultaatTypen.Read)]
-    [Scope(AuthorizationScopes.Catalogi.Read)]
+    [ReadScope]
     [SwaggerResponse(StatusCodes.Status200OK, Type = typeof(ResultaatTypeResponseDto))]
     [ServiceFilter(typeof(ValidateQueryParametersFilter<GetResultaatTypeQueryParameters>))]
     [ETagFilter]
@@ -127,7 +127,7 @@ public class ResultaatTypeController : ZGWControllerBase
     /// <response code="429">Too Many Requests</response>
     /// <response code="500">Internal Server Error</response>
     [HttpHead(ApiRoutes.ResultaatTypen.Get, Name = Operations.ResultaatTypen.ReadHead)]
-    [Scope(AuthorizationScopes.Catalogi.Read)]
+    [ReadScope]
     [ServiceFilter(typeof(ValidateQueryParametersFilter<GetResultaatTypeQueryParameters>))]
     [ETagFilter]
     [Expand]
@@ -148,7 +148,7 @@ public class ResultaatTypeController : ZGWControllerBase
     /// <response code="429">Too Many Requests</response>
     /// <response code="500">Internal Server Error</response>
     [HttpGet(ApiRoutes.ResultaatTypen.GetAll, Name = Operations.ResultaatTypen.List)]
-    [Scope(AuthorizationScopes.Catalogi.Read)]
+    [ReadScope]
     [SwaggerResponse(StatusCodes.Status200OK, Type = typeof(PagedResponse<ResultaatTypeResponseDto>))]
     [ServiceFilter(typeof(ValidateQueryParametersFilter<GetAllResultaatTypenQueryParameters>))]
     [Expand]

@@ -72,7 +72,7 @@ public class StatusTypeController : ZGWControllerBase
     /// <response code="429">Too Many Requests</response>
     /// <response code="500">Internal Server Error</response>
     [HttpGet(ApiRoutes.StatusTypen.GetAll, Name = Operations.StatusTypen.List)]
-    [Scope(AuthorizationScopes.Catalogi.Read)]
+    [ReadScope]
     [SwaggerResponse(StatusCodes.Status200OK, Type = typeof(PagedResponse<StatusTypeResponseDto>))]
     [ServiceFilter(typeof(ValidateQueryParametersFilter<GetAllStatusTypenQueryParameters>))]
     public async Task<IActionResult> GetAllAsync([FromQuery] GetAllStatusTypenQueryParameters queryParameters, int page = 1)
@@ -106,7 +106,7 @@ public class StatusTypeController : ZGWControllerBase
     /// <response code="429">Too Many Requests</response>
     /// <response code="500">Internal Server Error</response>
     [HttpGet(ApiRoutes.StatusTypen.Get, Name = Operations.StatusTypen.Read)]
-    [Scope(AuthorizationScopes.Catalogi.Read)]
+    [ReadScope]
     [SwaggerResponse(StatusCodes.Status200OK, Type = typeof(StatusTypeResponseDto))]
     [ETagFilter]
     public async Task<IActionResult> GetAsync(Guid id)
@@ -136,7 +136,7 @@ public class StatusTypeController : ZGWControllerBase
     /// <response code="429">Too Many Requests</response>
     /// <response code="500">Internal Server Error</response>
     [HttpHead(ApiRoutes.StatusTypen.Get, Name = Operations.StatusTypen.ReadHead)]
-    [Scope(AuthorizationScopes.Catalogi.Read)]
+    [ReadScope]
     [ETagFilter]
     public Task<IActionResult> HeadAsync(Guid id)
     {

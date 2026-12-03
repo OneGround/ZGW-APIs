@@ -70,7 +70,7 @@ public class RolTypeController : ZGWControllerBase
     /// <response code="429">Too Many Requests</response>
     /// <response code="500">Internal Server Error</response>
     [HttpGet(ApiRoutes.RolTypen.Get, Name = Operations.RolTypen.Read)]
-    [Scope(AuthorizationScopes.Catalogi.Read)]
+    [ReadScope]
     [SwaggerResponse(StatusCodes.Status200OK, Type = typeof(RolTypeResponseDto))]
     [ETagFilter]
     public async Task<IActionResult> GetAsync(Guid id)
@@ -100,7 +100,7 @@ public class RolTypeController : ZGWControllerBase
     /// <response code="429">Too Many Requests</response>
     /// <response code="500">Internal Server Error</response>
     [HttpHead(ApiRoutes.RolTypen.Get, Name = Operations.RolTypen.ReadHead)]
-    [Scope(AuthorizationScopes.Catalogi.Read)]
+    [ReadScope]
     [ETagFilter]
     public Task<IActionResult> HeadAsync(Guid id)
     {
@@ -152,7 +152,7 @@ public class RolTypeController : ZGWControllerBase
     /// <response code="429">Too Many Requests</response>
     /// <response code="500">Internal Server Error</response>
     [HttpGet(ApiRoutes.RolTypen.GetAll, Name = Operations.RolTypen.List)]
-    [Scope(AuthorizationScopes.Catalogi.Read)]
+    [ReadScope]
     [SwaggerResponse(StatusCodes.Status200OK, Type = typeof(PagedResponse<RolTypeResponseDto>))]
     [ServiceFilter(typeof(ValidateQueryParametersFilter<GetAllRolTypenQueryParameters>))]
     public async Task<IActionResult> GetAllAsync([FromQuery] GetAllRolTypenQueryParameters queryParameters, int page = 1)

@@ -77,7 +77,7 @@ public class RolTypeController : ZGWControllerBase
     /// <response code="429">Too Many Requests</response>
     /// <response code="500">Internal Server Error</response>
     [HttpGet(ApiRoutes.RolTypen.Get, Name = Operations.RolTypen.Read)]
-    [Scope(AuthorizationScopes.Catalogi.Read)]
+    [ReadScope]
     [SwaggerResponse(StatusCodes.Status200OK, Type = typeof(RolTypeResponseDto))]
     [ServiceFilter(typeof(ValidateQueryParametersFilter<GetRolTypeQueryParameters>))]
     [ETagFilter]
@@ -128,7 +128,7 @@ public class RolTypeController : ZGWControllerBase
     /// <response code="429">Too Many Requests</response>
     /// <response code="500">Internal Server Error</response>
     [HttpHead(ApiRoutes.RolTypen.Get, Name = Operations.RolTypen.ReadHead)]
-    [Scope(AuthorizationScopes.Catalogi.Read)]
+    [ReadScope]
     [ServiceFilter(typeof(ValidateQueryParametersFilter<GetRolTypeQueryParameters>))]
     [ETagFilter]
     [Expand]
@@ -149,7 +149,7 @@ public class RolTypeController : ZGWControllerBase
     /// <response code="429">Too Many Requests</response>
     /// <response code="500">Internal Server Error</response>
     [HttpGet(ApiRoutes.RolTypen.GetAll, Name = Operations.RolTypen.List)]
-    [Scope(AuthorizationScopes.Catalogi.Read)]
+    [ReadScope]
     [SwaggerResponse(StatusCodes.Status200OK, Type = typeof(PagedResponse<RolTypeResponseDto>))]
     [ServiceFilter(typeof(ValidateQueryParametersFilter<GetAllRolTypenQueryParameters>))]
     [Expand]

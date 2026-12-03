@@ -77,7 +77,7 @@ public class ZaakObjectTypeController : ZGWControllerBase
     /// <response code="429">Too Many Requests</response>
     /// <response code="500">Internal Server Error</response>
     [HttpGet(ApiRoutes.ZaakObjectTypen.Get, Name = Operations.ZaakObjectTypen.Read)]
-    [Scope(AuthorizationScopes.Catalogi.Read)]
+    [ReadScope]
     [SwaggerResponse(StatusCodes.Status200OK, Type = typeof(ZaakObjectTypeResponseDto))]
     [ServiceFilter(typeof(ValidateQueryParametersFilter<GetZaakObjectTypeQueryParameters>))]
     [ETagFilter]
@@ -128,7 +128,7 @@ public class ZaakObjectTypeController : ZGWControllerBase
     /// <response code="429">Too Many Requests</response>
     /// <response code="500">Internal Server Error</response>
     [HttpHead(ApiRoutes.ZaakObjectTypen.Get, Name = Operations.ZaakObjectTypen.ReadHead)]
-    [Scope(AuthorizationScopes.Catalogi.Read)]
+    [ReadScope]
     [ServiceFilter(typeof(ValidateQueryParametersFilter<GetZaakObjectTypeQueryParameters>))]
     [ETagFilter]
     [Expand]
@@ -149,7 +149,7 @@ public class ZaakObjectTypeController : ZGWControllerBase
     /// <response code="429">Too Many Requests</response>
     /// <response code="500">Internal Server Error</response>
     [HttpGet(ApiRoutes.ZaakObjectTypen.GetAll, Name = Operations.ZaakObjectTypen.List)]
-    [Scope(AuthorizationScopes.Catalogi.Read)]
+    [ReadScope]
     [SwaggerResponse(StatusCodes.Status200OK, Type = typeof(PagedResponse<ZaakObjectTypeResponseDto>))]
     [ServiceFilter(typeof(ValidateQueryParametersFilter<GetAllZaakObjectTypenQueryParameters>))]
     [Expand]
