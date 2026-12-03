@@ -96,42 +96,35 @@ public class ApiRoutes
 
     public static class Eigenschappen
     {
-        public const string GetAll = Base + "/eigenschappen";
+        private const string EigenschappenBase = "/eigenschappen";
 
-        public const string Get = Base + "/eigenschappen/{id}";
-
-        public const string Create = Base + "/eigenschappen";
-
-        public const string Update = Base + "/eigenschappen/{id}";
-
-        public const string Delete = Base + "/eigenschappen/{id}";
+        public const string GetAll = Base + EigenschappenBase;
+        public const string Get = Base + EigenschappenBase + "/{id}";
+        public const string Create = Base + EigenschappenBase;
+        public const string Update = Base + EigenschappenBase + "/{id}";
+        public const string Delete = Base + EigenschappenBase + "/{id}";
     }
 
     public static class BesluitTypen
     {
-        public const string Get = Base + "/besluittypen/{id}";
+        private const string BesluitTypenBase = "/besluittypen";
 
-        public const string Create = Base + "/besluittypen";
-
-        public const string GetAll = Base + "/besluittypen";
-
-        public const string Update = Base + "/besluittypen/{id}";
-
-        public const string Delete = Base + "/besluittypen/{id}";
-
-        public const string Publish = Base + "/besluittypen/{id}/publish";
+        public const string Get = Base + BesluitTypenBase + "/{id}";
+        public const string Create = Base + BesluitTypenBase;
+        public const string GetAll = Base + BesluitTypenBase;
+        public const string Update = Base + BesluitTypenBase + "/{id}";
+        public const string Delete = Base + BesluitTypenBase + "/{id}";
+        public const string Publish = Base + BesluitTypenBase + "/{id}" + "/publish";
     }
 
     public static class ZaakObjectTypen
     {
-        public const string GetAll = Base + "/zaakobjecttypen";
+        private const string ZaakObjectTypenBase = "/zaakobjecttypen";
 
-        public const string Get = Base + "/zaakobjecttypen/{id}";
-
-        public const string Create = Base + "/zaakobjecttypen";
-
-        public const string Update = Base + "/zaakobjecttypen/{id}";
-
-        public const string Delete = Base + "/zaakobjecttypen/{id}";
+        public const string GetAll = Base + ZaakObjectTypenBase;
+        public const string Get = Base + ZaakObjectTypenBase + "/{id}";
+        public const string Create = Base + ZaakObjectTypenBase;
+        public const string Update = Base + ZaakObjectTypenBase + "/{id}";
+        public const string Delete = Base + ZaakObjectTypenBase + "/{id}";
     }
 }

@@ -181,7 +181,7 @@ class CreateResultaatTypeCommandHandler
             if (besluitTypenWithinGeldigheid.Count == 0)
             {
                 _logger.LogInformation(
-                    "Waarschuwing: besluittypen.{index}.omschrijving. BesluitType {besluitType} is onbekend. Relatie wordt vastgelegd als soft-reference.",
+                    "Waarschuwing: besluittypen.{Index}.omschrijving. BesluitType {BesluitType} is onbekend. Relatie wordt vastgelegd als soft-reference.",
                     index,
                     besluitType
                 );
@@ -248,7 +248,7 @@ class CreateResultaatTypeCommandHandler
             if (informatieObjectTypenWithinGeldigheid.Count == 0)
             {
                 _logger.LogInformation(
-                    "Waarschuwing: informatieObjectTypen.{index}.omschrijving. InformatieObjectType {informatieobjectType} is onbekend. Relatie wordt vastgelegd als soft-reference.",
+                    "Waarschuwing: informatieObjectTypen.{Index}.omschrijving. InformatieObjectType {InformatieObjectType} is onbekend. Relatie wordt vastgelegd als soft-reference.",
                     index,
                     informatieobjectType
                 );
