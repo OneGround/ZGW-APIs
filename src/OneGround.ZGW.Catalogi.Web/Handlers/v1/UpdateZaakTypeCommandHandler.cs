@@ -242,7 +242,8 @@ class UpdateZaakTypeCommandHandler
         var invalidateGerelateerdeZaakTypeIds = await _context
             .ZaakTypen.Where(i => i.CatalogusId == currentCatalogusId)
             .Where(i => oldKeys.Contains(i.Identificatie))
-            .Where(i => now >= i.BeginGeldigheid && (i.EindeGeldigheid == null || now <= i.EindeGeldigheid))
+            .Where(i => now >= i.BeginGeldigheid)
+            .Where(i => i.EindeGeldigheid == null || now <= i.EindeGeldigheid)
             .Select(i => i.Id)
             .Distinct()
             .ToListAsync(cancellationToken);
@@ -316,7 +317,8 @@ class UpdateZaakTypeCommandHandler
         var invalidateDeelZaakTypeIds = await _context
             .ZaakTypen.Where(i => i.CatalogusId == currentCatalogusId)
             .Where(i => oldKeys.Contains(i.Identificatie))
-            .Where(i => now >= i.BeginGeldigheid && (i.EindeGeldigheid == null || now <= i.EindeGeldigheid))
+            .Where(i => now >= i.BeginGeldigheid)
+            .Where(i => i.EindeGeldigheid == null || now <= i.EindeGeldigheid)
             .Select(i => i.Id)
             .Distinct()
             .ToListAsync(cancellationToken);
@@ -387,7 +389,8 @@ class UpdateZaakTypeCommandHandler
         var invalidateBesluitTypeIds = await _context
             .BesluitTypen.Where(i => i.CatalogusId == currentCatalogusId)
             .Where(i => oldKeys.Contains(i.Omschrijving))
-            .Where(i => now >= i.BeginGeldigheid && (i.EindeGeldigheid == null || now <= i.EindeGeldigheid))
+            .Where(i => now >= i.BeginGeldigheid)
+            .Where(i => i.EindeGeldigheid == null || now <= i.EindeGeldigheid)
             .Select(i => i.Id)
             .Distinct()
             .ToListAsync(cancellationToken);

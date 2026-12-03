@@ -239,7 +239,8 @@ class UpdateBesluitTypeCommandHandler
         var invalidateInformatieObjectTypeIds = await _context
             .InformatieObjectTypen.Where(i => i.CatalogusId == currentCatalogusId)
             .Where(i => oldKeys.Contains(i.Omschrijving))
-            .Where(i => now >= i.BeginGeldigheid && (i.EindeGeldigheid == null || now <= i.EindeGeldigheid))
+            .Where(i => now >= i.BeginGeldigheid)
+            .Where(i => i.EindeGeldigheid == null || now <= i.EindeGeldigheid)
             .Select(i => i.Id)
             .Distinct()
             .ToListAsync(cancellationToken);

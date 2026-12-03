@@ -73,13 +73,7 @@ internal static class DomainToResponseMappings
                     var uriService = MapContext.Current.GetService<IEntityUriService>();
                     dest.GerelateerdeZaakTypen = (src.ZaakTypeGerelateerdeZaakTypen ?? [])
                         .Where(z => z?.GerelateerdeZaakType != null)
-                        .Select(z => new V4.GerelateerdeZaaktypeResponseDto
-                        {
-                            AardRelatie = z.AardRelatie.ToString(),
-                            Toelichting = z.Toelichting,
-                            ZaakType = uriService.GetUri(z.GerelateerdeZaakType),
-                            ZaaktypeIdentificatie = Resolve(z.GerelateerdeZaakType.Identificatie, z.GerelateerdeZaakTypeIdentificatie),
-                        })
+                        .Select(z => ToGerelateerdeZaaktypeResponse(z, uriService))
                         .ToList();
                 }
             );
@@ -191,7 +185,19 @@ internal static class DomainToResponseMappings
     private static List<string> Distinct<T>(IEnumerable<T> items, Func<T, string> select)
         where T : class => Distinct(items?.Where(i => i != null).Select(select));
 
-    // The resolved (navigation) value first: the list handlers build the join entities in memory with the navigation only, so the stored soft
-    // value is empty there. It is the fallback for a join entity whose target is not resolved.
+    private static V4.GerelateerdeZaaktypeResponseDto ToGerelateerdeZaaktypeResponse(
+        ZaakTypeGerelateerdeZaakType source,
+        IEntityUriService uriService
+    ) =>
+        new()
+        {
+            AardRelatie = source.AardRelatie.ToString(),
+            Toelichting = source.Toelichting,
+            ZaakType = uriService.GetUri(source.GerelateerdeZaakType),
+            ZaaktypeIdentificatie = Resolve(source.GerelateerdeZaakType.Identificatie, source.GerelateerdeZaakTypeIdentificatie),
+        };
+
+    // The resolved (navigation) value first: the handlers build the join entities in memory with the navigation only, so the stored soft value is
+    // empty there. Like in v1.3 a relation whose target does not resolve (a concept, not valid today or not existing) is not part of the response.
     private static string Resolve(string resolved, string stored) => string.IsNullOrEmpty(resolved) ? stored : resolved;
 }

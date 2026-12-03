@@ -70,13 +70,12 @@ public class DeprecatedInV14DocumentFilter : IDocumentFilter
                 continue;
             }
 
-            foreach (var propertyName in propertyNames)
+            // Note: a property that is a reference to another schema cannot be flagged (not the case for the properties above)
+            var inlineProperties = schema.Properties?.Where(p => propertyNames.Contains(p.Key)).Select(p => p.Value).OfType<OpenApiSchema>() ?? [];
+
+            foreach (var inline in inlineProperties)
             {
-                // Note: a property that is a reference to another schema cannot be flagged (not the case for the properties above)
-                if (schema.Properties != null && schema.Properties.TryGetValue(propertyName, out var property) && property is OpenApiSchema inline)
-                {
-                    inline.Deprecated = true;
-                }
+                inline.Deprecated = true;
             }
         }
 
@@ -86,16 +85,13 @@ public class DeprecatedInV14DocumentFilter : IDocumentFilter
             {
                 foreach (var operation in pathItem.Operations?.Values.AsEnumerable() ?? [])
                 {
-                    foreach (var parameter in operation.Parameters ?? [])
+                    var queryParameters = (operation.Parameters ?? [])
+                        .Where(p => p.In == ParameterLocation.Query && parameterNames.Contains(p.Name))
+                        .OfType<OpenApiParameter>();
+
+                    foreach (var inline in queryParameters)
                     {
-                        if (
-                            parameter.In == ParameterLocation.Query
-                            && parameterNames.Contains(parameter.Name)
-                            && parameter is OpenApiParameter inline
-                        )
-                        {
-                            inline.Deprecated = true;
-                        }
+                        inline.Deprecated = true;
                     }
                 }
             }
