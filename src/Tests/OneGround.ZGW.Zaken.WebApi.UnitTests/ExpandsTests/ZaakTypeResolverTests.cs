@@ -252,6 +252,67 @@ public class ZaakTypeResolverTests
         serviceAgentMock.Verify(a => a.GetZaakTypeByUrlAsync(ZaakTypeUrl, "catalogus,resultaattypen"), Times.Once);
     }
 
+    [Theory]
+    [InlineData("besluittypen")]
+    [InlineData("informatieobjecttypen")]
+    [InlineData("zaakobjecttypen")]
+    [InlineData("eigenschappen")]
+    [InlineData("roltypen")]
+    public async Task ResolveAsync_ChildOfZaaktypeRequested_PassesThatExpandToServiceAgent(string child)
+    {
+        var zaaktype = new ZaakTypeResponseDto { Url = ZaakTypeUrl };
+        var serviceAgentMock = new Mock<ICatalogiServiceAgentDecorator>();
+        serviceAgentMock
+            .Setup(a => a.GetZaakTypeByUrlAsync(ZaakTypeUrl, child))
+            .ReturnsAsync(new ServiceAgentResponse<ZaakTypeResponseDto>(zaaktype));
+
+        var resolver = new ZaakTypeResolver(serviceAgentMock.Object, new GenericCache<ZaakTypeResponseDto>());
+
+        var result = await resolver.ResolveAsync(
+            new ZaakResponseDto { Zaaktype = ZaakTypeUrl },
+            new Dictionary<string, object>(),
+            new HashSet<string> { "zaaktype", $"zaaktype.{child}" }
+        );
+
+        Assert.Same(zaaktype, result);
+        serviceAgentMock.Verify(a => a.GetZaakTypeByUrlAsync(ZaakTypeUrl, child), Times.Once);
+    }
+
+    [Fact]
+    public async Task ResolveAsync_AllChildrenRequested_PassesThemToServiceAgentInAFixedOrder()
+    {
+        const string expected =
+            "catalogus,resultaattypen,statustypen,besluittypen,informatieobjecttypen,zaakobjecttypen,eigenschappen,roltypen,selectielijstProcestype";
+        var zaaktype = new ZaakTypeResponseDto { Url = ZaakTypeUrl };
+        var serviceAgentMock = new Mock<ICatalogiServiceAgentDecorator>();
+        serviceAgentMock
+            .Setup(a => a.GetZaakTypeByUrlAsync(ZaakTypeUrl, expected))
+            .ReturnsAsync(new ServiceAgentResponse<ZaakTypeResponseDto>(zaaktype));
+
+        var resolver = new ZaakTypeResolver(serviceAgentMock.Object, new GenericCache<ZaakTypeResponseDto>());
+
+        var result = await resolver.ResolveAsync(
+            new ZaakResponseDto { Zaaktype = ZaakTypeUrl },
+            new Dictionary<string, object>(),
+            new HashSet<string>
+            {
+                "zaaktype.roltypen",
+                "zaaktype.selectielijstProcestype",
+                "zaaktype.eigenschappen",
+                "zaaktype.zaakobjecttypen",
+                "zaaktype.informatieobjecttypen",
+                "zaaktype.besluittypen",
+                "zaaktype.statustypen",
+                "zaaktype.resultaattypen",
+                "zaaktype.catalogus",
+                "zaaktype",
+            }
+        );
+
+        Assert.Same(zaaktype, result);
+        serviceAgentMock.Verify(a => a.GetZaakTypeByUrlAsync(ZaakTypeUrl, expected), Times.Once);
+    }
+
     [Fact]
     public async Task Path_IsZaaktype_AndHasNoParent()
     {
