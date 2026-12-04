@@ -37,7 +37,7 @@ public class GetAllBesluitenQueryParametersValidatorTests
                 {
                     BesluitType = "https://catalogi.example.com/api/v1/besluittypen/9f2a6b1e-2c1f-4d5e-8a3b-1c2d3e4f5a6b",
                     Zaak = "https://zaken.example.com/api/v1/zaken/1b2c3d4e-5f6a-4b7c-8d9e-0f1a2b3c4d5e",
-                    VerantwoordelijkeOrganisatie = "123456782",
+                    VerantwoordelijkeOrganisatie = "000000012",
                     Expand = "besluittype",
                 }
             );
