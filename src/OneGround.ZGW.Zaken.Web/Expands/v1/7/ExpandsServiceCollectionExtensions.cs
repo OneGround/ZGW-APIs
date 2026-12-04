@@ -56,6 +56,11 @@ public static class ExpandsServiceCollectionExtensions
         services.AddScoped<IExpandResolver<ZaakResponseDto>, ZaakTypeCatalogusResolver>();
         services.AddScoped<IExpandResolver<ZaakResponseDto>, ZaakTypeResultaatTypenResolver>();
         services.AddScoped<IExpandResolver<ZaakResponseDto>, ZaakTypeStatusTypenResolver>();
+        services.AddScoped<IExpandResolver<ZaakResponseDto>, ZaakTypeBesluitTypenResolver>();
+        services.AddScoped<IExpandResolver<ZaakResponseDto>, ZaakTypeInformatieObjectTypenResolver>();
+        services.AddScoped<IExpandResolver<ZaakResponseDto>, ZaakTypeZaakObjectTypenResolver>();
+        services.AddScoped<IExpandResolver<ZaakResponseDto>, ZaakTypeEigenschappenResolver>();
+        services.AddScoped<IExpandResolver<ZaakResponseDto>, ZaakTypeRolTypenResolver>();
         services.AddScoped<IExpandResolver<ZaakResponseDto>, ZaakTypeSelectielijstProcestypeResolver>();
         services.AddScoped<IExpandResolver<ZaakResponseDto>, ZaakStatusResolver>();
         services.AddScoped<IExpandResolver<ZaakResponseDto>, ZaakStatusStatusTypeResolver>();

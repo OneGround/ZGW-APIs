@@ -20,6 +20,11 @@ public static class ZaakFieldsSchema
             .Entity<ZaakTypeResponseDto, CatalogusResponseDto>("catalogus")
             .Entity<ZaakTypeResponseDto, ResultaatTypeResponseDto>("resultaattypen")
             .Entity<ZaakTypeResponseDto, StatusTypeResponseDto>("statustypen")
+            .Entity<ZaakTypeResponseDto, BesluitTypeResponseDto>("besluittypen")
+            .Entity<ZaakTypeResponseDto, InformatieObjectTypeResponseDto>("informatieobjecttypen")
+            .Entity<ZaakTypeResponseDto, ZaakObjectTypeResponseDto>("zaakobjecttypen")
+            .Entity<ZaakTypeResponseDto, EigenschapResponseDto>("eigenschappen")
+            .Entity<ZaakTypeResponseDto, RolTypeResponseDto>("roltypen")
             // Note: the content of these external documents is unknown to us (see ExternalJsonResolver), so they can only be requested as a whole
             .OpaqueEntity<ZaakTypeResponseDto>("selectielijstProcestype")
             .Entity<ZaakResponseDto, StatusResponseDto>("status")

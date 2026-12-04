@@ -12,10 +12,12 @@ namespace OneGround.ZGW.Zaken.Web.Expands.v1._7;
 /// <summary>
 /// Resolves the top-level "zaaktype" expand path. Mirrors DRC 1.7's InformatieObjectTypeResolver: for every child path that is also requested
 /// ("zaaktype.catalogus", "zaaktype.resultaattypen", "zaaktype.resultaattypen.selectielijstklasse", "zaaktype.resultaattypen.resultaattypeomschrijving",
-/// "zaaktype.statustypen", "zaaktype.selectielijstProcestype") it asks ZTC to embed that child on
+/// "zaaktype.statustypen", "zaaktype.besluittypen", "zaaktype.informatieobjecttypen", "zaaktype.zaakobjecttypen", "zaaktype.eigenschappen",
+/// "zaaktype.roltypen", "zaaktype.selectielijstProcestype") it asks ZTC to embed that child on
 /// its own response (via <c>expand</c>), so the resolvers of those child paths (<see cref="ZaakTypeCatalogusResolver"/>,
-/// <see cref="ZaakTypeResultaatTypenResolver"/>, <see cref="ZaakTypeStatusTypenResolver"/> and <see cref="ZaakTypeSelectielijstProcestypeResolver"/>)
-/// never need a separate round-trip.
+/// <see cref="ZaakTypeResultaatTypenResolver"/>, <see cref="ZaakTypeStatusTypenResolver"/>, <see cref="ZaakTypeBesluitTypenResolver"/>,
+/// <see cref="ZaakTypeInformatieObjectTypenResolver"/>, <see cref="ZaakTypeZaakObjectTypenResolver"/>, <see cref="ZaakTypeEigenschappenResolver"/>,
+/// <see cref="ZaakTypeRolTypenResolver"/> and <see cref="ZaakTypeSelectielijstProcestypeResolver"/>) never need a separate round-trip.
 /// </summary>
 public class ZaakTypeResolver : IExpandResolver<ZaakResponseDto>
 {
@@ -36,6 +38,11 @@ public class ZaakTypeResolver : IExpandResolver<ZaakResponseDto>
         "resultaattypen.selectielijstklasse",
         "resultaattypen.resultaattypeomschrijving",
         "statustypen",
+        "besluittypen",
+        "informatieobjecttypen",
+        "zaakobjecttypen",
+        "eigenschappen",
+        "roltypen",
         "selectielijstProcestype",
     ];
 
