@@ -87,6 +87,14 @@ public class BesluitBusinessRuleService : IBesluitBusinessRuleService
             errors.Add(error);
         }
 
+        // Besluit.zaak mag niet gewijzigd worden (brc-006);
+        if ((besluitExisting.Zaak ?? "") != (besluitUpdate.Zaak ?? ""))
+        {
+            var error = new ValidationError("zaak", ErrorCode.UpdateNotAllowed, "Dit veld mag niet gewijzigd worden.");
+
+            errors.Add(error);
+        }
+
         // 2. Common rules (valid for Add Besluit and Update Besluit)
         return await ValidateCommonAsync(besluitUpdate, ignoreZaakValidation, existing: true, errors);
     }
