@@ -15,5 +15,9 @@ public class GetAllBesluitenQueryParametersValidator : ZGWValidator<GetAllBeslui
         CascadeRuleFor(p => p.Expand)
             .ExpandsValid(SupportedExpands.GetAll(ExpanderNames.BesluitExpander))
             .IsExpandEnabled(applicationConfiguration.ExpandSettings.List);
+
+        CascadeRuleFor(p => p.VerantwoordelijkeOrganisatie).IsRsin(required: false);
+        CascadeRuleFor(p => p.BesluitType).IsUri();
+        CascadeRuleFor(p => p.Zaak).IsUri();
     }
 }

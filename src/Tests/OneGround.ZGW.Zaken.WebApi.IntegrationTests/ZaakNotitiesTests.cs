@@ -83,6 +83,33 @@ public class ZaakNotitiesTests(ZakenApiFixture fixture) : ZakenApiTestBase(fixtu
         Assert.Equal(HttpStatusCode.BadRequest, response.StatusCode);
     }
 
+    // PostgreSQL text columns cannot store U+0000; without the global body check this used to fail on save with a 500.
+    [Fact]
+    public async Task Create_with_a_null_character_in_a_text_field_is_a_bad_request_on_that_field()
+    {
+        var body = Body(await SeedZaakUrlAsync(), "Onderwerp", "voor\u0000na");
+
+        var response = await SendAsync(HttpMethod.Post, "/" + ApiRoutes.ZaakNotities.Create, ZrcClients.WithAllAuthorizations(Factory), body);
+
+        Assert.Equal(HttpStatusCode.BadRequest, response.StatusCode);
+        var invalidParam = Assert.Single((await ReadAsync(response))["invalidParams"]!);
+        Assert.Equal("tekst", invalidParam.Value<string>("name"));
+    }
+
+    [Fact]
+    public async Task Patch_with_a_null_character_in_a_text_field_is_a_bad_request_on_that_field()
+    {
+        var clientId = ZrcClients.WithAllAuthorizations(Factory);
+        var notitie = await CreateAsync(clientId, await SeedZaakUrlAsync());
+        var path = new Uri(notitie.Value<string>("url")!).AbsolutePath;
+
+        var patch = await SendAsync(HttpMethod.Patch, path, clientId, new JObject { ["onderwerp"] = "voor\u0000na" });
+
+        Assert.Equal(HttpStatusCode.BadRequest, patch.StatusCode);
+        var invalidParam = Assert.Single((await ReadAsync(patch))["invalidParams"]!);
+        Assert.Equal("onderwerp", invalidParam.Value<string>("name"));
+    }
+
     [Fact]
     public async Task Create_for_an_unknown_zaak_is_a_bad_request_on_gerelateerdAan()
     {

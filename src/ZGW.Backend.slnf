@@ -29,6 +29,7 @@
       "OneGround.ZGW.Documenten.ClientProxy\\ZGW.Documenten.ClientProxy.csproj",
       "OneGround.ZGW.Documenten.Contracts\\ZGW.Documenten.Contracts.csproj",
       "OneGround.ZGW.Documenten.DataModel\\ZGW.Documenten.DataModel.csproj",
+      "OneGround.ZGW.Documenten.Jobs\\ZGW.Documenten.Jobs.csproj",
       "OneGround.ZGW.Documenten.Messaging.Listener\\ZGW.Documenten.Messaging.Listener.csproj",
       "OneGround.ZGW.Documenten.Messaging\\ZGW.Documenten.Messaging.csproj",
       "OneGround.ZGW.Documenten.ServiceAgent\\ZGW.Documenten.ServiceAgent.csproj",

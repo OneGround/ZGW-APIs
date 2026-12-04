@@ -130,6 +130,87 @@ public class BesluitBusinessRuleTest
     }
 
     [Fact]
+    public async Task Update_With_Changed_Zaak_Should_Give_Error()
+    {
+        var mockCatalogiServiceAgent = new Mock<ICatalogiServiceAgent>();
+        var mockZakenServiceAgent = new Mock<IZakenServiceAgent>();
+
+        var mockDbContext = new BrcDbContext(await GetMockedBrcDbContext());
+
+        var svc = new BesluitBusinessRuleService(mockDbContext, mockCatalogiServiceAgent.Object, mockZakenServiceAgent.Object);
+
+        var actualBesluit = mockDbContext.Besluiten.Single(b => b.Id == new Guid("6eed92a0-20f8-427d-90dd-60c2e110f68b"));
+        var updateBesluit = new Besluit
+        {
+            Id = new Guid("6eed92a0-20f8-427d-90dd-60c2e110f68b"),
+            Identificatie = "67122",
+            Owner = "500",
+            BesluitType = "bbb",
+            Zaak = "http://zaken.user.local:5005/api/v1/zaken/b0a1c4f2-0d5e-4c8f-9a3b-2e6f7d8c9a10",
+        };
+
+        var errors = new List<ValidationError>();
+
+        var valid = await svc.ValidateAsync(actualBesluit, updateBesluit, true, errors);
+
+        Assert.False(valid, "Validaton failed expected");
+        var error = Assert.Single(errors);
+        Assert.Equal("zaak", error.Name);
+        Assert.Equal(ErrorCode.UpdateNotAllowed, error.Code);
+    }
+
+    [Fact]
+    public async Task Update_With_Same_Zaak_Should_Validate()
+    {
+        var mockCatalogiServiceAgent = new Mock<ICatalogiServiceAgent>();
+        var mockZakenServiceAgent = new Mock<IZakenServiceAgent>();
+
+        var mockDbContext = new BrcDbContext(await GetMockedBrcDbContext());
+
+        var svc = new BesluitBusinessRuleService(mockDbContext, mockCatalogiServiceAgent.Object, mockZakenServiceAgent.Object);
+
+        var actualBesluit = mockDbContext.Besluiten.Single(b => b.Id == new Guid("6eed92a0-20f8-427d-90dd-60c2e110f68b"));
+        var updateBesluit = new Besluit
+        {
+            Id = new Guid("6eed92a0-20f8-427d-90dd-60c2e110f68b"),
+            Identificatie = "67122",
+            Owner = "500",
+            BesluitType = "bbb",
+            Zaak = actualBesluit.Zaak,
+        };
+
+        var errors = new List<ValidationError>();
+
+        var valid = await svc.ValidateAsync(actualBesluit, updateBesluit, true, errors);
+
+        Assert.True(valid, "Validated expected");
+        Assert.Empty(errors);
+    }
+
+    [Theory]
+    [InlineData(null, "")]
+    [InlineData("", null)]
+    public async Task Update_With_Empty_Zaak_Replacing_Null_Zaak_Should_Validate(string existingZaak, string updatedZaak)
+    {
+        var mockCatalogiServiceAgent = new Mock<ICatalogiServiceAgent>();
+        var mockZakenServiceAgent = new Mock<IZakenServiceAgent>();
+
+        var mockDbContext = new BrcDbContext(await GetMockedBrcDbContext());
+
+        var svc = new BesluitBusinessRuleService(mockDbContext, mockCatalogiServiceAgent.Object, mockZakenServiceAgent.Object);
+
+        var existingBesluit = new Besluit { BesluitType = "bbb", Zaak = existingZaak };
+        var updateBesluit = new Besluit { BesluitType = "bbb", Zaak = updatedZaak };
+
+        var errors = new List<ValidationError>();
+
+        var valid = await svc.ValidateAsync(existingBesluit, updateBesluit, true, errors);
+
+        Assert.True(valid, "Validated expected");
+        Assert.Empty(errors);
+    }
+
+    [Fact]
     public async Task Update_With_Unique_Identifier_And_Organisatie_Should_Give_Error()
     {
         var mockCatalogiServiceAgent = new Mock<ICatalogiServiceAgent>();
@@ -439,6 +520,7 @@ public class BesluitBusinessRuleTest
                     Identificatie = "67122",
                     VerantwoordelijkeOrganisatie = "123",
                     BesluitType = "bbb",
+                    Zaak = "http://zaken.user.local:5005/api/v1/zaken/47078cf1-5614-430f-ab84-127d7ad1ff0c",
                     Owner = "500",
                 }
             );

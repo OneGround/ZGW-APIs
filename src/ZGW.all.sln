@@ -198,6 +198,8 @@ Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "ZGW.Documenten.WebApi.Integ
 EndProject
 Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "ZGW.Notificaties.WebApi.IntegrationTests", "Tests\OneGround.ZGW.Notificaties.WebApi.IntegrationTests\ZGW.Notificaties.WebApi.IntegrationTests.csproj", "{6D3F9E41-2B7A-4C58-8E10-4A9B5C7D2E36}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ZGW.Documenten.Jobs", "OneGround.ZGW.Documenten.Jobs\ZGW.Documenten.Jobs.csproj", "{BC8C0C8B-046E-4CF2-A08D-FBEFB0FA0E93}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -1108,6 +1110,18 @@ Global
 		{8024CBF0-84B0-4FC1-99D5-9F2DE68F0B66}.Release|x64.Build.0 = Release|Any CPU
 		{8024CBF0-84B0-4FC1-99D5-9F2DE68F0B66}.Release|x86.ActiveCfg = Release|Any CPU
 		{8024CBF0-84B0-4FC1-99D5-9F2DE68F0B66}.Release|x86.Build.0 = Release|Any CPU
+		{BC8C0C8B-046E-4CF2-A08D-FBEFB0FA0E93}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{BC8C0C8B-046E-4CF2-A08D-FBEFB0FA0E93}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{BC8C0C8B-046E-4CF2-A08D-FBEFB0FA0E93}.Debug|x64.ActiveCfg = Debug|Any CPU
+		{BC8C0C8B-046E-4CF2-A08D-FBEFB0FA0E93}.Debug|x64.Build.0 = Debug|Any CPU
+		{BC8C0C8B-046E-4CF2-A08D-FBEFB0FA0E93}.Debug|x86.ActiveCfg = Debug|Any CPU
+		{BC8C0C8B-046E-4CF2-A08D-FBEFB0FA0E93}.Debug|x86.Build.0 = Debug|Any CPU
+		{BC8C0C8B-046E-4CF2-A08D-FBEFB0FA0E93}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{BC8C0C8B-046E-4CF2-A08D-FBEFB0FA0E93}.Release|Any CPU.Build.0 = Release|Any CPU
+		{BC8C0C8B-046E-4CF2-A08D-FBEFB0FA0E93}.Release|x64.ActiveCfg = Release|Any CPU
+		{BC8C0C8B-046E-4CF2-A08D-FBEFB0FA0E93}.Release|x64.Build.0 = Release|Any CPU
+		{BC8C0C8B-046E-4CF2-A08D-FBEFB0FA0E93}.Release|x86.ActiveCfg = Release|Any CPU
+		{BC8C0C8B-046E-4CF2-A08D-FBEFB0FA0E93}.Release|x86.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
@@ -1190,6 +1204,7 @@ Global
 		{6D3F9E41-2B7A-4C58-8E10-4A9B5C7D2E36} = {F8EF28D2-5318-4145-95EB-833C477556F8}
 		{481F1537-AF4E-4716-AC07-7670584C9EB5} = {869C290B-9B35-497C-955C-F0354900B83F}
 		{8024CBF0-84B0-4FC1-99D5-9F2DE68F0B66} = {869C290B-9B35-497C-955C-F0354900B83F}
+		{BC8C0C8B-046E-4CF2-A08D-FBEFB0FA0E93} = {FD845D6F-70BF-42C4-9C6E-08B51A9574FA}
 	EndGlobalSection
 	GlobalSection(ExtensibilityGlobals) = postSolution
 		SolutionGuid = {1F5B53A6-F769-4CFB-92B6-641A64751EBD}

@@ -25,8 +25,8 @@ public class ZaakTypeAuthorizationTests(ZakenApiFixture fixture) : ZakenApiTestB
         const string rsin = TestRsins.B;
         var zaakId = await SeedZaakAsync(rsin, ZaakTypes.A);
 
-        var zakenForB = await GetAllZakenAsync(NewClient(ZaakTypes.B, AuthorizationScopes.Zaken.Read), rsin);
-        var zakenForA = await GetAllZakenAsync(NewClient(ZaakTypes.A, AuthorizationScopes.Zaken.Read), rsin);
+        var zakenForB = await GetAllZakenAsync(NewClient(ZaakTypes.B, AuthorizationScopes.Zaken.Read), rsin, zaakId);
+        var zakenForA = await GetAllZakenAsync(NewClient(ZaakTypes.A, AuthorizationScopes.Zaken.Read), rsin, zaakId);
 
         Assert.Empty(zakenForB);
         var zaak = Assert.Single(zakenForA);
@@ -38,13 +38,18 @@ public class ZaakTypeAuthorizationTests(ZakenApiFixture fixture) : ZakenApiTestB
     public async Task Zaken_above_the_clients_maximum_vertrouwelijkheidaanduiding_are_not_listed()
     {
         const string rsin = TestRsins.C;
-        await SeedZaakAsync(rsin, ZaakTypes.A, VertrouwelijkheidAanduiding.geheim);
+        var zaakId = await SeedZaakAsync(rsin, ZaakTypes.A, VertrouwelijkheidAanduiding.geheim);
 
         var belowMaximum = await GetAllZakenAsync(
             NewClient(ZaakTypes.A, AuthorizationScopes.Zaken.Read, VertrouwelijkheidAanduiding.vertrouwelijk),
-            rsin
+            rsin,
+            zaakId
         );
-        var atMaximum = await GetAllZakenAsync(NewClient(ZaakTypes.A, AuthorizationScopes.Zaken.Read, VertrouwelijkheidAanduiding.geheim), rsin);
+        var atMaximum = await GetAllZakenAsync(
+            NewClient(ZaakTypes.A, AuthorizationScopes.Zaken.Read, VertrouwelijkheidAanduiding.geheim),
+            rsin,
+            zaakId
+        );
 
         Assert.Empty(belowMaximum);
         Assert.Single(atMaximum);
@@ -54,10 +59,10 @@ public class ZaakTypeAuthorizationTests(ZakenApiFixture fixture) : ZakenApiTestB
     public async Task Client_with_all_authorizations_gets_zaken_of_every_zaaktype()
     {
         const string rsin = TestRsins.D;
-        await SeedZaakAsync(rsin, ZaakTypes.A, VertrouwelijkheidAanduiding.zeer_geheim);
-        await SeedZaakAsync(rsin, ZaakTypes.B, VertrouwelijkheidAanduiding.zeer_geheim);
+        var zaakIdA = await SeedZaakAsync(rsin, ZaakTypes.A, VertrouwelijkheidAanduiding.zeer_geheim);
+        var zaakIdB = await SeedZaakAsync(rsin, ZaakTypes.B, VertrouwelijkheidAanduiding.zeer_geheim);
 
-        var zaken = await GetAllZakenAsync(ZrcClients.WithAllAuthorizations(Factory), rsin);
+        var zaken = await GetAllZakenAsync(ZrcClients.WithAllAuthorizations(Factory), rsin, zaakIdA, zaakIdB);
 
         Assert.Equal([ZaakTypes.A, ZaakTypes.B], zaken.Select(z => z.Value<string>("zaaktype")).Order());
     }
@@ -65,9 +70,9 @@ public class ZaakTypeAuthorizationTests(ZakenApiFixture fixture) : ZakenApiTestB
     [Fact]
     public async Task Zaken_of_another_organisation_are_not_listed()
     {
-        await SeedZaakAsync(TestRsins.E, ZaakTypes.A);
+        var zaakId = await SeedZaakAsync(TestRsins.E, ZaakTypes.A);
 
-        var zaken = await GetAllZakenAsync(ZrcClients.WithAllAuthorizations(Factory), TestRsins.F);
+        var zaken = await GetAllZakenAsync(ZrcClients.WithAllAuthorizations(Factory), TestRsins.F, zaakId);
 
         Assert.Empty(zaken);
     }
@@ -85,14 +90,18 @@ public class ZaakTypeAuthorizationTests(ZakenApiFixture fixture) : ZakenApiTestB
         Assert.Equal(HttpStatusCode.OK, responseForA.StatusCode);
     }
 
-    private async Task<JToken[]> GetAllZakenAsync(string clientId, string rsin)
+    /// <summary>
+    /// Lists the zaken the client gets, narrowed to the ones this test seeded: the database is shared by every test class
+    /// in the collection, so other tests may have seeded zaken under the same RSIN.
+    /// </summary>
+    private async Task<JToken[]> GetAllZakenAsync(string clientId, string rsin, params Guid[] seededZaakIds)
     {
         var response = await Client.SendAsync(ZakenRequests.GetAllZaken(clientId, rsin));
 
         Assert.Equal(HttpStatusCode.OK, response.StatusCode);
         var body = JObject.Parse(await response.Content.ReadAsStringAsync());
 
-        return body["results"]!.ToArray();
+        return body["results"]!.Where(zaak => seededZaakIds.Any(id => zaak.Value<string>("url")!.EndsWith($"/zaken/{id}"))).ToArray();
     }
 
     private async Task<Guid> SeedZaakAsync(
