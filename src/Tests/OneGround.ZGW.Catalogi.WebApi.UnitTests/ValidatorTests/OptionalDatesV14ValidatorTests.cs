@@ -25,7 +25,7 @@ public class OptionalDatesV14ValidatorTests
     {
         var result = new V14Validators.ZaakTypeRequestValidator().Validate(new V14Request.ZaakTypeRequestDto { VersieDatum = versieDatum });
 
-        Assert.False(Has(result, "VersieDatum"));
+        Assert.False(Has(result, "versiedatum"));
     }
 
     [Fact]
@@ -33,7 +33,7 @@ public class OptionalDatesV14ValidatorTests
     {
         var result = new V14Validators.ZaakTypeRequestValidator().Validate(new V14Request.ZaakTypeRequestDto { VersieDatum = "not-a-date" });
 
-        Assert.True(Has(result, "VersieDatum"));
+        Assert.True(Has(result, "versiedatum"));
     }
 
     [Fact]
@@ -41,7 +41,7 @@ public class OptionalDatesV14ValidatorTests
     {
         var result = new V13Validators.ZaakTypeRequestValidator().Validate(new V13Request.ZaakTypeRequestDto { VersieDatum = null });
 
-        Assert.True(Has(result, "VersieDatum"));
+        Assert.True(Has(result, "versiedatum"));
     }
 
     [Theory]
@@ -69,7 +69,7 @@ public class OptionalDatesV14ValidatorTests
             new V14Request.ZaakObjectTypeRequestDto { BeginGeldigheid = beginGeldigheid }
         );
 
-        Assert.False(Has(result, "BeginGeldigheid"));
+        Assert.False(Has(result, "beginGeldigheid"));
     }
 
     [Fact]
@@ -79,7 +79,7 @@ public class OptionalDatesV14ValidatorTests
             new V14Request.ZaakObjectTypeRequestDto { BeginGeldigheid = "not-a-date" }
         );
 
-        Assert.True(Has(result, "BeginGeldigheid"));
+        Assert.True(Has(result, "beginGeldigheid"));
     }
 
     [Fact]
@@ -87,6 +87,6 @@ public class OptionalDatesV14ValidatorTests
     {
         var result = new V13Validators.ZaakObjectTypeRequestValidator().Validate(new V13Request.ZaakObjectTypeRequestDto { BeginGeldigheid = null });
 
-        Assert.True(Has(result, "BeginGeldigheid"));
+        Assert.True(Has(result, "beginGeldigheid"));
     }
 }
