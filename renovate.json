@@ -1,0 +1,57 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "extends": ["config:recommended"],
+  "dependencyDashboard": { "enabled": false },
+  "enabledManagers": ["nuget", "dockerfile", "docker-compose"],
+  "ignorePaths": ["**/node_modules/**"],
+  "prConcurrentLimit": 5,
+  "prHourlyLimit": 0,
+  "automerge": false,
+  "platformAutomerge": false,
+  "packageRules": [
+    {
+      "groupName": "Microsoft.Extensions and EF Core",
+      "matchUpdateTypes": ["major"],
+      "matchPackageNames": ["Microsoft.Extensions.*", "Microsoft.EntityFrameworkCore*", "Npgsql*"]
+    },
+    {
+      "groupName": "Serilog",
+      "matchUpdateTypes": ["major"],
+      "matchPackageNames": ["Serilog*"]
+    },
+    {
+      "groupName": ".NET images",
+      "matchUpdateTypes": ["major"],
+      "matchDatasources": ["docker"],
+      "matchPackageNames": ["mcr.microsoft.com/dotnet/**"]
+    },
+    {
+      "groupName": "Backend",
+      "matchFileNames": ["src/**"],
+      "matchUpdateTypes": ["minor", "patch", "pin", "digest"]
+    },
+    {
+      "groupName": "Local development",
+      "matchFileNames": ["localdev/**", "getting-started/**", "tools/**"],
+      "matchUpdateTypes": ["minor", "patch", "pin", "digest"]
+    },
+    {
+      "description": "Major PostgreSQL upgrades need a data migration.",
+      "matchDatasources": ["docker"],
+      "matchPackageNames": ["postgres"],
+      "matchUpdateTypes": ["major"],
+      "enabled": false
+    },
+    {
+      "description": "This project's own images follow the API versions.",
+      "matchDatasources": ["docker"],
+      "matchPackageNames": ["ghcr.io/oneground/**"],
+      "enabled": false
+    },
+    {
+      "description": "Later versions are commercially licensed.",
+      "matchPackageNames": ["MediatR", "MassTransit*"],
+      "enabled": false
+    }
+  ]
+}
