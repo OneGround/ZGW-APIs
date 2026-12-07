@@ -21,23 +21,18 @@ jobs:
     if: startsWith(github.head_ref, 'renovate/') && github.event.pull_request.head.repo.full_name == github.repository
     runs-on: ubuntu-latest
 
+    outputs:
+      changed: ${{ steps.changes.outputs.changed }}
+
     env:
       NUGET_LICENSE_VERSION: '4.0.18'
 
     steps:
-      - name: Create GitHub App token
-        id: app-token
-        uses: actions/create-github-app-token@v3
-        with:
-          client-id: ${{ vars.RENOVATE_APP_CLIENT_ID }}
-          private-key: ${{ secrets.RENOVATE_APP_PRIVATE_KEY }}
-
-      # A push made with the App token, unlike GITHUB_TOKEN, starts the CI checks again.
       - name: Checkout Renovate branch
         uses: actions/checkout@v5
         with:
-          ref: ${{ github.head_ref }}
-          token: ${{ steps.app-token.outputs.token }}
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
 
       - name: Setup .NET
         uses: actions/setup-dotnet@v5
@@ -56,14 +51,63 @@ jobs:
         shell: pwsh
         run: ./.github/scripts/Update-ThirdPartyNotices.ps1
 
-      - name: Commit updated notices
+      - name: Detect changes
+        id: changes
         run: |
-          if [ -z "$(git status --porcelain --untracked-files=all -- THIRD-PARTY-NOTICES.md third-party-licenses)" ]; then
+          if [ -n "$(git status --porcelain --untracked-files=all -- THIRD-PARTY-NOTICES.md third-party-licenses)" ]; then
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          else
             echo "Third-party notices are up to date."
-            exit 0
+            echo "changed=false" >> "$GITHUB_OUTPUT"
           fi
+
+      - name: Upload regenerated notices
+        if: steps.changes.outputs.changed == 'true'
+        uses: actions/upload-artifact@v7
+        with:
+          name: third-party-notices
+          path: |
+            THIRD-PARTY-NOTICES.md
+            third-party-licenses/nuget/
+          retention-days: 1
+
+  # Runs no code from the branch, so the write token is never exposed to package build scripts.
+  commit:
+    name: Commit third-party notices
+    needs: regenerate
+    if: needs.regenerate.outputs.changed == 'true'
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Create GitHub App token
+        id: app-token
+        uses: actions/create-github-app-token@v3
+        with:
+          client-id: ${{ vars.RENOVATE_APP_CLIENT_ID }}
+          private-key: ${{ secrets.RENOVATE_APP_PRIVATE_KEY }}
+          permission-contents: write
+
+      - name: Checkout Renovate branch
+        uses: actions/checkout@v5
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          token: ${{ steps.app-token.outputs.token }}
+
+      - name: Download regenerated notices
+        uses: actions/download-artifact@v8
+        with:
+          name: third-party-notices
+          path: ${{ runner.temp }}/third-party-notices
+
+      - name: Commit updated notices
+        env:
+          NOTICES_DIR: ${{ runner.temp }}/third-party-notices
+        run: |
+          rm -rf third-party-licenses/nuget
+          cp "$NOTICES_DIR/THIRD-PARTY-NOTICES.md" THIRD-PARTY-NOTICES.md
+          cp -r "$NOTICES_DIR/third-party-licenses/nuget" third-party-licenses/nuget
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -A -- THIRD-PARTY-NOTICES.md third-party-licenses
+          git add -A -- THIRD-PARTY-NOTICES.md third-party-licenses/nuget
           git commit -m "Regenerate third-party notices"
-          git push origin "HEAD:$GITHUB_HEAD_REF"
+          git push origin "HEAD:refs/heads/$GITHUB_HEAD_REF"

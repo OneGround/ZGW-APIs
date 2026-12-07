@@ -20,9 +20,13 @@
   ],
   "packageRules": [
     {
-      "groupName": "Microsoft.Extensions and EF Core",
-      "matchUpdateTypes": ["major"],
-      "matchPackageNames": ["Microsoft.Extensions.*", "Microsoft.EntityFrameworkCore*", "Npgsql*"]
+      "description": "Holds back a new release until it has been public for a while.",
+      "matchDatasources": ["nuget"],
+      "minimumReleaseAge": "3 days"
+    },
+    {
+      "matchPackageNames": ["renovate/renovate"],
+      "schedule": ["before 7am on monday"]
     },
     {
       "groupName": "Serilog",
@@ -48,8 +52,13 @@
     },
     {
       "description": "A .NET major upgrade also changes the target framework, so it is done by hand.",
-      "matchDatasources": ["docker"],
-      "matchPackageNames": ["mcr.microsoft.com/dotnet/**"],
+      "extends": ["monorepo:dotnet"],
+      "matchUpdateTypes": ["major"],
+      "enabled": false
+    },
+    {
+      "description": "Npgsql's EF Core provider follows the EF Core major version.",
+      "matchPackageNames": ["Npgsql.EntityFrameworkCore*"],
       "matchUpdateTypes": ["major"],
       "enabled": false
     },
