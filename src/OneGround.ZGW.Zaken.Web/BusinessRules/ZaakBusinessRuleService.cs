@@ -9,11 +9,13 @@ using OneGround.ZGW.Common.Contracts.v1;
 using OneGround.ZGW.Common.Extensions;
 using OneGround.ZGW.Common.ServiceAgent;
 using OneGround.ZGW.Common.Services;
+using OneGround.ZGW.Common.Web.Authorization;
 using OneGround.ZGW.Common.Web.Services.UriServices;
 using OneGround.ZGW.Documenten.ServiceAgent.v1._7;
 using OneGround.ZGW.Notificaties.ServiceAgent;
 using OneGround.ZGW.Zaken.DataModel;
 using OneGround.ZGW.Zaken.ServiceAgent.v1;
+using OneGround.ZGW.Zaken.Web.Authorization;
 
 namespace OneGround.ZGW.Zaken.Web.BusinessRules;
 
@@ -25,6 +27,7 @@ public class ZaakBusinessRuleService : IZaakBusinessRuleService
     private readonly IZakenServiceAgent _zakenServiceAgent;
     private readonly IDocumentenServiceAgent _documentenServiceAgent;
     private readonly INotificatiesServiceAgent _notificatiesServiceAgent;
+    private readonly IAuthorizationContextAccessor _authorizationContextAccessor;
 
     public ZaakBusinessRuleService(
         ZrcDbContext context,
@@ -32,7 +35,8 @@ public class ZaakBusinessRuleService : IZaakBusinessRuleService
         ICatalogiServiceAgent catalogiServiceAgent,
         IZakenServiceAgent zakenServiceAgent,
         IDocumentenServiceAgent documentenServiceAgent,
-        INotificatiesServiceAgent notificatiesServiceAgent
+        INotificatiesServiceAgent notificatiesServiceAgent,
+        IAuthorizationContextAccessor authorizationContextAccessor
     )
     {
         _context = context;
@@ -41,6 +45,7 @@ public class ZaakBusinessRuleService : IZaakBusinessRuleService
         _zakenServiceAgent = zakenServiceAgent;
         _documentenServiceAgent = documentenServiceAgent;
         _notificatiesServiceAgent = notificatiesServiceAgent;
+        _authorizationContextAccessor = authorizationContextAccessor;
     }
 
     public async Task<bool> ValidateAsync(
@@ -181,7 +186,11 @@ public class ZaakBusinessRuleService : IZaakBusinessRuleService
 
             var hoofdZaak = await _context.Zaken.AsNoTracking().FirstOrDefaultAsync(z => z.Id == _uriService.GetId(hoofdzaakUrl) && z.Owner == owner);
 
-            if (hoofdZaak == null)
+            // An unchanged hoofdzaak is not checked again, so existing deelzaken keep working.
+            var isNewHoofdzaak = hoofdZaak != null && hoofdZaak.Id != zaakExisting?.HoofdzaakId;
+
+            // An unauthorized hoofdzaak answers like a missing one, so a caller cannot learn that it exists.
+            if (hoofdZaak == null || (isNewHoofdzaak && !IsAuthorizedForHoofdzaak(hoofdZaak, isCreate: zaakExisting == null)))
             {
                 var error = new ValidationError("hoofdzaak", ErrorCode.NoMatch, "Dit veld bevat een niet bestaande Zaak.");
                 errors.Add(error);
@@ -230,6 +239,13 @@ public class ZaakBusinessRuleService : IZaakBusinessRuleService
         await ValidateZaakArchivedStatusAsync(zaakExisting?.Id, zaakForValidation, errors);
 
         return errors.Count == 0;
+    }
+
+    private bool IsAuthorizedForHoofdzaak(Zaak hoofdzaak, bool isCreate)
+    {
+        string[] scopes = isCreate ? [AuthorizationScopes.Zaken.Create] : [AuthorizationScopes.Zaken.Update, AuthorizationScopes.Zaken.ForcedUpdate];
+
+        return _authorizationContextAccessor.AuthorizationContext.IsAuthorized(hoofdzaak, scopes);
     }
 
     private async Task<bool> ValidateZaakArchivedStatusAsync(Guid? zaakId, Zaak zaak, List<ValidationError> errors)

@@ -3,6 +3,7 @@ using System.Threading.Tasks;
 using Moq;
 using OneGround.ZGW.Catalogi.ServiceAgent.v1._4;
 using OneGround.ZGW.Common.Contracts.v1;
+using OneGround.ZGW.Common.Web.Authorization;
 using OneGround.ZGW.Common.Web.Services.UriServices;
 using OneGround.ZGW.Documenten.ServiceAgent.v1._7;
 using OneGround.ZGW.Notificaties.ServiceAgent;
@@ -30,7 +31,8 @@ public class ZaakBusinessRuleTest
             mockCatalogiServiceAgent.Object,
             mockZakenServiceAgent.Object,
             mockDocumentenServiceAgent.Object,
-            mockNotificatiesServiceAgent.Object
+            mockNotificatiesServiceAgent.Object,
+            Mock.Of<IAuthorizationContextAccessor>()
         );
 
         var actualZaak = new Zaak { Identificatie = "12345", RelevanteAndereZaken = [] };

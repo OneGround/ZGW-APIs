@@ -5,6 +5,7 @@ using Moq;
 using OneGround.ZGW.Catalogi.ServiceAgent.v1._4;
 using OneGround.ZGW.Common.Contracts.v1;
 using OneGround.ZGW.Common.DataModel;
+using OneGround.ZGW.Common.Web.Authorization;
 using OneGround.ZGW.Common.Web.Services.UriServices;
 using OneGround.ZGW.Documenten.ServiceAgent.v1._7;
 using OneGround.ZGW.Notificaties.ServiceAgent;
@@ -98,6 +99,7 @@ public class ZaakHoofdzaakOwnerTests : IDisposable
             Mock.Of<ICatalogiServiceAgent>(),
             Mock.Of<IZakenServiceAgent>(),
             Mock.Of<IDocumentenServiceAgent>(),
-            Mock.Of<INotificatiesServiceAgent>()
+            Mock.Of<INotificatiesServiceAgent>(),
+            ClientWithAllAuthorizations(AuthorizationScopes.Zaken.Create, AuthorizationScopes.Zaken.Update)
         );
 }
