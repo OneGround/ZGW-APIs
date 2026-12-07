@@ -2,12 +2,21 @@
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
   "extends": ["config:recommended"],
   "dependencyDashboard": { "enabled": false },
-  "enabledManagers": ["nuget", "dockerfile", "docker-compose"],
+  "enabledManagers": ["nuget", "dockerfile", "docker-compose", "custom.regex"],
   "ignorePaths": ["**/node_modules/**"],
   "prConcurrentLimit": 5,
   "prHourlyLimit": 0,
   "automerge": false,
   "platformAutomerge": false,
+  "customManagers": [
+    {
+      "customType": "regex",
+      "managerFilePatterns": ["/^\\.github/workflows/renovate\\.yml$/"],
+      "matchStrings": ["renovate/renovate:(?<currentValue>[^@\\s']+)@(?<currentDigest>sha256:[0-9a-f]{64})"],
+      "datasourceTemplate": "docker",
+      "depNameTemplate": "renovate/renovate"
+    }
+  ],
   "packageRules": [
     {
       "groupName": "Microsoft.Extensions and EF Core",
