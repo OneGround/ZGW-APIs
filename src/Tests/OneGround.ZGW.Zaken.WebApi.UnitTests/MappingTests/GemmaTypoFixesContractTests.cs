@@ -5,6 +5,7 @@ using FluentValidation.TestHelper;
 using Microsoft.EntityFrameworkCore;
 using Newtonsoft.Json.Linq;
 using OneGround.ZGW.Common.Web.Services;
+using OneGround.ZGW.Common.Web.Validations;
 using OneGround.ZGW.Zaken.Contracts.v1;
 using OneGround.ZGW.Zaken.DataModel;
 using OneGround.ZGW.Zaken.DataModel.ZaakObject;
@@ -28,6 +29,12 @@ namespace OneGround.ZGW.Zaken.WebApi.UnitTests.MappingTests;
 public class GemmaTypoFixesContractTests : IDisposable
 {
     private readonly ZrcMapperTestHost _host = new();
+
+    public GemmaTypoFixesContractTests()
+    {
+        // Mirrors the api wiring so error names resolve to their [JsonProperty] names.
+        ValidatorOptions.Global.PropertyNameResolver = PropertyNameResolver.Default;
+    }
 
     public void Dispose() => _host.Dispose();
 

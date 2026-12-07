@@ -28,7 +28,7 @@ public abstract class QueryParametersValidatorTestsBase<TModel>
         var model = new TModel();
         SetDatumGeldigheid(model, datum);
 
-        Validate(model).ShouldHaveValidationErrorFor("datumGeldigheid");
+        Validate(model).ShouldHaveValidationErrorFor("DatumGeldigheid");
     }
 
     [Theory]
@@ -39,7 +39,7 @@ public abstract class QueryParametersValidatorTestsBase<TModel>
         var model = new TModel();
         SetDatumGeldigheid(model, datum);
 
-        Validate(model).ShouldNotHaveValidationErrorFor("datumGeldigheid");
+        Validate(model).ShouldNotHaveValidationErrorFor("DatumGeldigheid");
     }
 
     [Theory]
@@ -50,7 +50,7 @@ public abstract class QueryParametersValidatorTestsBase<TModel>
         var model = new TModel();
         SetStatus(model, status);
 
-        Validate(model).ShouldHaveValidationErrorFor("status");
+        Validate(model).ShouldHaveValidationErrorFor("Status");
     }
 
     [Theory]
@@ -63,6 +63,6 @@ public abstract class QueryParametersValidatorTestsBase<TModel>
         var model = new TModel();
         SetStatus(model, status);
 
-        Validate(model).ShouldNotHaveValidationErrorFor("status");
+        Validate(model).ShouldNotHaveValidationErrorFor("Status");
     }
 }

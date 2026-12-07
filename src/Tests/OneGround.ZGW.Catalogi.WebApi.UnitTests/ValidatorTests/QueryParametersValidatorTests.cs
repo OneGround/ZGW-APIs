@@ -21,7 +21,7 @@ public class ZaakTypenQueryParametersValidatorTests : QueryParametersValidatorTe
     {
         var result = new ZaakTypenQueryParametersValidator().TestValidate(new Q.GetAllZaakTypenQueryParameters { Catalogus = catalogus });
 
-        Assert.Equal(rejected, result.Errors.Exists(e => e.PropertyName == "catalogus"));
+        Assert.Equal(rejected, result.Errors.Exists(e => e.PropertyName == "Catalogus"));
     }
 }
 
@@ -43,7 +43,7 @@ public class InformatieObjectTypenQueryParametersValidatorTests : QueryParameter
             new Q.GetAllInformatieObjectTypenQueryParameters { Catalogus = catalogus }
         );
 
-        Assert.Equal(rejected, result.Errors.Exists(e => e.PropertyName == "catalogus"));
+        Assert.Equal(rejected, result.Errors.Exists(e => e.PropertyName == "Catalogus"));
     }
 }
 
@@ -62,7 +62,7 @@ public class BesluitTypenQueryParametersValidatorTests : QueryParametersValidato
     {
         var result = new BesluitTypenQueryParametersValidator().TestValidate(new Q.GetAllBesluitTypenQueryParameters { Catalogus = catalogus });
 
-        Assert.Equal(rejected, result.Errors.Exists(e => e.PropertyName == "catalogus"));
+        Assert.Equal(rejected, result.Errors.Exists(e => e.PropertyName == "Catalogus"));
     }
 
     [Theory]
@@ -74,7 +74,7 @@ public class BesluitTypenQueryParametersValidatorTests : QueryParametersValidato
             new Q.GetAllBesluitTypenQueryParameters { InformatieObjectType = informatieObjectType }
         );
 
-        Assert.Equal(rejected, result.Errors.Exists(e => e.PropertyName == "informatieobjecttypen"));
+        Assert.Equal(rejected, result.Errors.Exists(e => e.PropertyName == "InformatieObjectType"));
     }
 }
 
@@ -93,7 +93,7 @@ public class EigenschappenQueryParametersValidatorTests : QueryParametersValidat
     {
         var result = new EigenschappenQueryParametersValidator().TestValidate(new Q.GetAllEigenschappenQueryParameters { ZaakType = zaakType });
 
-        Assert.Equal(rejected, result.Errors.Exists(e => e.PropertyName == "zaaktype"));
+        Assert.Equal(rejected, result.Errors.Exists(e => e.PropertyName == "ZaakType"));
     }
 }
 
@@ -112,7 +112,7 @@ public class ResultaatTypenQueryParametersValidatorTests : QueryParametersValida
     {
         var result = new ResultaatTypenQueryParametersValidator().TestValidate(new Q.GetAllResultaatTypenQueryParameters { ZaakType = zaakType });
 
-        Assert.Equal(rejected, result.Errors.Exists(e => e.PropertyName == "zaaktype"));
+        Assert.Equal(rejected, result.Errors.Exists(e => e.PropertyName == "ZaakType"));
     }
 }
 
@@ -131,7 +131,7 @@ public class RolTypenQueryParametersValidatorTests : QueryParametersValidatorTes
     {
         var result = new RolTypenQueryParametersValidator().TestValidate(new Q.GetAllRolTypenQueryParameters { ZaakType = zaakType });
 
-        Assert.Equal(rejected, result.Errors.Exists(e => e.PropertyName == "zaaktype"));
+        Assert.Equal(rejected, result.Errors.Exists(e => e.PropertyName == "ZaakType"));
     }
 
     [Theory]
@@ -144,7 +144,7 @@ public class RolTypenQueryParametersValidatorTests : QueryParametersValidatorTes
             new Q.GetAllRolTypenQueryParameters { OmschrijvingGeneriek = omschrijvingGeneriek }
         );
 
-        Assert.Equal(rejected, result.Errors.Exists(e => e.PropertyName == "omschrijvingGeneriek"));
+        Assert.Equal(rejected, result.Errors.Exists(e => e.PropertyName == "OmschrijvingGeneriek"));
     }
 }
 
@@ -163,7 +163,7 @@ public class StatusTypenQueryParametersValidatorTests : QueryParametersValidator
     {
         var result = new StatusTypenQueryParametersValidator().TestValidate(new Q.GetAllStatusTypenQueryParameters { ZaakType = zaakType });
 
-        Assert.Equal(rejected, result.Errors.Exists(e => e.PropertyName == "zaaktype"));
+        Assert.Equal(rejected, result.Errors.Exists(e => e.PropertyName == "ZaakType"));
     }
 }
 
@@ -179,48 +179,48 @@ public class ZaakObjectTypenQueryParametersValidatorTests
     {
         var result = _validator.TestValidate(new Q.GetAllZaakObjectTypenQueryParameters { AnderObjectType = anderObjectType });
 
-        Assert.Equal(rejected, result.Errors.Exists(e => e.PropertyName == "anderObjecttype"));
+        Assert.Equal(rejected, result.Errors.Exists(e => e.PropertyName == "AnderObjectType"));
     }
 
     [Theory]
-    [InlineData("DatumBeginGeldigheid", "datumBeginGeldigheid")]
-    [InlineData("DatumEindeGeldigheid", "datumEindeGeldigheid")]
-    [InlineData("DatumGeldigheid", "datumGeldigheid")]
-    public void TheDates_ThatAreNotADate_AreRejected(string property, string parameter)
+    [InlineData("DatumBeginGeldigheid")]
+    [InlineData("DatumEindeGeldigheid")]
+    [InlineData("DatumGeldigheid")]
+    public void TheDates_ThatAreNotADate_AreRejected(string property)
     {
         var model = new Q.GetAllZaakObjectTypenQueryParameters();
         typeof(Q.GetAllZaakObjectTypenQueryParameters).GetProperty(property)!.SetValue(model, "not-a-date");
 
-        _validator.TestValidate(model).ShouldHaveValidationErrorFor(parameter);
+        _validator.TestValidate(model).ShouldHaveValidationErrorFor(property);
     }
 
     [Theory]
-    [InlineData("DatumBeginGeldigheid", "datumBeginGeldigheid")]
-    [InlineData("DatumEindeGeldigheid", "datumEindeGeldigheid")]
-    [InlineData("DatumGeldigheid", "datumGeldigheid")]
-    public void TheDates_ThatAreADateOrAbsent_AreAccepted(string property, string parameter)
+    [InlineData("DatumBeginGeldigheid")]
+    [InlineData("DatumEindeGeldigheid")]
+    [InlineData("DatumGeldigheid")]
+    public void TheDates_ThatAreADateOrAbsent_AreAccepted(string property)
     {
         var model = new Q.GetAllZaakObjectTypenQueryParameters();
-        _validator.TestValidate(model).ShouldNotHaveValidationErrorFor(parameter);
+        _validator.TestValidate(model).ShouldNotHaveValidationErrorFor(property);
 
         typeof(Q.GetAllZaakObjectTypenQueryParameters).GetProperty(property)!.SetValue(model, "2024-03-15");
-        _validator.TestValidate(model).ShouldNotHaveValidationErrorFor(parameter);
+        _validator.TestValidate(model).ShouldNotHaveValidationErrorFor(property);
     }
 
     [Theory]
-    [InlineData("Catalogus", "catalogus")]
-    [InlineData("ZaakType", "zaaktype")]
-    [InlineData("ObjectType", "objecttype")]
-    public void TheUrlFields_MustBeAUrl(string property, string parameter)
+    [InlineData("Catalogus")]
+    [InlineData("ZaakType")]
+    [InlineData("ObjectType")]
+    public void TheUrlFields_MustBeAUrl(string property)
     {
         var model = new Q.GetAllZaakObjectTypenQueryParameters();
         typeof(Q.GetAllZaakObjectTypenQueryParameters).GetProperty(property)!.SetValue(model, "not-a-url");
-        _validator.TestValidate(model).ShouldHaveValidationErrorFor(parameter);
+        _validator.TestValidate(model).ShouldHaveValidationErrorFor(property);
 
         typeof(Q.GetAllZaakObjectTypenQueryParameters)
             .GetProperty(property)!
             .SetValue(model, "https://ztc.test/resource/11111111-1111-1111-1111-111111111111");
-        _validator.TestValidate(model).ShouldNotHaveValidationErrorFor(parameter);
+        _validator.TestValidate(model).ShouldNotHaveValidationErrorFor(property);
     }
 }
 
@@ -235,7 +235,7 @@ public class ZaakTypeInformatieObjectTypenQueryParametersValidatorTests
     {
         var result = _validator.TestValidate(new Q.GetAllZaakTypeInformatieObjectTypenQueryParameters { ZaakType = zaakType });
 
-        Assert.Equal(rejected, result.Errors.Exists(e => e.PropertyName == "zaaktype"));
+        Assert.Equal(rejected, result.Errors.Exists(e => e.PropertyName == "ZaakType"));
     }
 
     [Theory]
@@ -247,7 +247,7 @@ public class ZaakTypeInformatieObjectTypenQueryParametersValidatorTests
             new Q.GetAllZaakTypeInformatieObjectTypenQueryParameters { InformatieObjectType = informatieObjectType }
         );
 
-        Assert.Equal(rejected, result.Errors.Exists(e => e.PropertyName == "informatieobjecttype"));
+        Assert.Equal(rejected, result.Errors.Exists(e => e.PropertyName == "InformatieObjectType"));
     }
 
     [Fact]
@@ -257,7 +257,7 @@ public class ZaakTypeInformatieObjectTypenQueryParametersValidatorTests
             new Q.GetAllZaakTypeInformatieObjectTypenQueryParameters { InformatieObjectType = new string('a', 101) }
         );
 
-        Assert.Contains(result.Errors, e => e.PropertyName == "informatieobjecttype");
+        Assert.Contains(result.Errors, e => e.PropertyName == "InformatieObjectType");
     }
 
     [Theory]
@@ -269,7 +269,7 @@ public class ZaakTypeInformatieObjectTypenQueryParametersValidatorTests
     {
         var result = _validator.TestValidate(new Q.GetAllZaakTypeInformatieObjectTypenQueryParameters { Richting = richting });
 
-        Assert.Equal(rejected, result.Errors.Exists(e => e.PropertyName == "richting"));
+        Assert.Equal(rejected, result.Errors.Exists(e => e.PropertyName == "Richting"));
     }
 
     [Theory]
@@ -281,7 +281,7 @@ public class ZaakTypeInformatieObjectTypenQueryParametersValidatorTests
     {
         var result = _validator.TestValidate(new Q.GetAllZaakTypeInformatieObjectTypenQueryParameters { Status = status });
 
-        Assert.Equal(rejected, result.Errors.Exists(e => e.PropertyName == "status"));
+        Assert.Equal(rejected, result.Errors.Exists(e => e.PropertyName == "Status"));
     }
 }
 
@@ -292,25 +292,25 @@ public class CatalogussenQueryParametersValidatorTests
     [Fact]
     public void Domein_LongerThanFiveCharacters_IsRejected()
     {
-        _validator.TestValidate(new Q.GetAllCatalogussenQueryParameters { Domein = "ABCDEF" }).ShouldHaveValidationErrorFor("domein");
+        _validator.TestValidate(new Q.GetAllCatalogussenQueryParameters { Domein = "ABCDEF" }).ShouldHaveValidationErrorFor("Domein");
     }
 
     [Fact]
     public void Domein_OfFiveCharacters_IsAccepted()
     {
-        _validator.TestValidate(new Q.GetAllCatalogussenQueryParameters { Domein = "ABCDE" }).ShouldNotHaveValidationErrorFor("domein");
+        _validator.TestValidate(new Q.GetAllCatalogussenQueryParameters { Domein = "ABCDE" }).ShouldNotHaveValidationErrorFor("Domein");
     }
 
     [Fact]
     public void Rsin_ThatIsNotAnRsin_IsRejected()
     {
-        _validator.TestValidate(new Q.GetAllCatalogussenQueryParameters { Rsin = "123" }).ShouldHaveValidationErrorFor("rsin");
+        _validator.TestValidate(new Q.GetAllCatalogussenQueryParameters { Rsin = "123" }).ShouldHaveValidationErrorFor("Rsin");
     }
 
     [Fact]
     public void Rsin_ThatIsAnRsin_IsAccepted()
     {
-        _validator.TestValidate(new Q.GetAllCatalogussenQueryParameters { Rsin = "999993653" }).ShouldNotHaveValidationErrorFor("rsin");
+        _validator.TestValidate(new Q.GetAllCatalogussenQueryParameters { Rsin = "999993653" }).ShouldNotHaveValidationErrorFor("Rsin");
     }
 
     [Fact]
