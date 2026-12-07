@@ -2,7 +2,7 @@ using System.Runtime.CompilerServices;
 using FluentValidation;
 using OneGround.ZGW.Common.Web.Validations;
 
-namespace OneGround.ZGW.Tests.Shared;
+namespace OneGround.ZGW.Autorisaties.WebApi.UnitTests;
 
 internal static class ValidatorOptionsInitializer
 {

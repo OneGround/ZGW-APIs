@@ -1,7 +1,0 @@
-<Project>
-  <Import Project="$([MSBuild]::GetPathOfFileAbove('Directory.Build.props', '$(MSBuildThisFileDirectory)../'))" />
-
-  <ItemGroup Condition="$(MSBuildProjectName.EndsWith('.WebApi.UnitTests'))">
-    <Compile Include="$(MSBuildThisFileDirectory)Shared\ValidatorOptionsInitializer.cs" Link="ValidatorOptionsInitializer.cs" />
-  </ItemGroup>
-</Project>

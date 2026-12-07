@@ -1,5 +1,7 @@
+using FluentValidation;
 using FluentValidation.TestHelper;
 using OneGround.ZGW.Common.Contracts.v1;
+using OneGround.ZGW.Common.Web.Validations;
 using OneGround.ZGW.Zaken.Contracts.v1._5;
 using OneGround.ZGW.Zaken.Contracts.v1._5.Requests.ZaakRol;
 using OneGround.ZGW.Zaken.Web.Validators.v1._5.ZaakRol;
@@ -13,6 +15,9 @@ public class VestigingZaakRolRequestValidatorTests
 
     public VestigingZaakRolRequestValidatorTests()
     {
+        // Mirrors the api wiring so error names resolve to their [JsonProperty] names.
+        ValidatorOptions.Global.PropertyNameResolver = PropertyNameResolver.Default;
+
         _validator = new VestigingZaakRolRequestValidator();
     }
 
