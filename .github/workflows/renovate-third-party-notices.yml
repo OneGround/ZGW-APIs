@@ -1,0 +1,69 @@
+name: Renovate Third-Party Notices
+
+on:
+  pull_request:
+    branches:
+      - main
+    paths:
+      - 'src/**/*.csproj'
+      - 'src/**/*.props'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: renovate-third-party-notices-${{ github.head_ref }}
+  cancel-in-progress: true
+
+jobs:
+  regenerate:
+    name: Regenerate third-party notices
+    if: startsWith(github.head_ref, 'renovate/') && github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+
+    env:
+      NUGET_LICENSE_VERSION: '4.0.18'
+
+    steps:
+      - name: Create GitHub App token
+        id: app-token
+        uses: actions/create-github-app-token@v3
+        with:
+          client-id: ${{ vars.RENOVATE_APP_CLIENT_ID }}
+          private-key: ${{ secrets.RENOVATE_APP_PRIVATE_KEY }}
+
+      # A push made with the App token, unlike GITHUB_TOKEN, starts the CI checks again.
+      - name: Checkout Renovate branch
+        uses: actions/checkout@v5
+        with:
+          ref: ${{ github.head_ref }}
+          token: ${{ steps.app-token.outputs.token }}
+
+      - name: Setup .NET
+        uses: actions/setup-dotnet@v5
+        with:
+          dotnet-version: 10.0.x
+
+      - name: Install PowerShell
+        uses: PSModule/install-powershell@159c2929fac34e3c7fc55d75e8997fb27fc7f75a # v1.2.0
+        with:
+          Version: 7.6.6
+
+      - name: Install nuget-license
+        run: dotnet tool install --global nuget-license --version ${{ env.NUGET_LICENSE_VERSION }}
+
+      - name: Regenerate notices
+        shell: pwsh
+        run: ./.github/scripts/Update-ThirdPartyNotices.ps1
+
+      - name: Commit updated notices
+        run: |
+          if [ -z "$(git status --porcelain --untracked-files=all -- THIRD-PARTY-NOTICES.md third-party-licenses)" ]; then
+            echo "Third-party notices are up to date."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A -- THIRD-PARTY-NOTICES.md third-party-licenses
+          git commit -m "Regenerate third-party notices"
+          git push origin "HEAD:$GITHUB_HEAD_REF"

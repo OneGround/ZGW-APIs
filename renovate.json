@@ -8,6 +8,7 @@
   "prHourlyLimit": 0,
   "automerge": false,
   "platformAutomerge": false,
+  "gitIgnoredAuthors": ["41898282+github-actions[bot]@users.noreply.github.com"],
   "customManagers": [
     {
       "customType": "regex",
@@ -29,12 +30,6 @@
       "matchPackageNames": ["Serilog*"]
     },
     {
-      "groupName": ".NET images",
-      "matchUpdateTypes": ["major"],
-      "matchDatasources": ["docker"],
-      "matchPackageNames": ["mcr.microsoft.com/dotnet/**"]
-    },
-    {
       "groupName": "Backend",
       "matchFileNames": ["src/**"],
       "matchUpdateTypes": ["minor", "patch", "pin", "digest"]
@@ -48,6 +43,13 @@
       "description": "Major PostgreSQL upgrades need a data migration.",
       "matchDatasources": ["docker"],
       "matchPackageNames": ["postgres"],
+      "matchUpdateTypes": ["major"],
+      "enabled": false
+    },
+    {
+      "description": "A .NET major upgrade also changes the target framework, so it is done by hand.",
+      "matchDatasources": ["docker"],
+      "matchPackageNames": ["mcr.microsoft.com/dotnet/**"],
       "matchUpdateTypes": ["major"],
       "enabled": false
     },
