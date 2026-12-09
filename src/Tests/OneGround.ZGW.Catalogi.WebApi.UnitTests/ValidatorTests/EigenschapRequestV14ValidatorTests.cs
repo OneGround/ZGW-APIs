@@ -30,7 +30,7 @@ public class EigenschapRequestV14ValidatorTests
         };
 
     private static bool HasLengteError(TestValidationResult<EigenschapRequestDto> result) =>
-        result.Errors.Any(e => e.PropertyName.EndsWith("Lengte"));
+        result.Errors.Any(e => e.PropertyName.EndsWith("lengte"));
 
     [Theory]
     [InlineData("datum", "8")]
@@ -60,7 +60,7 @@ public class EigenschapRequestV14ValidatorTests
     {
         var result = _validator.TestValidate(Request("datum", "10"));
 
-        var error = Assert.Single(result.Errors, e => e.PropertyName.EndsWith("Lengte"));
+        var error = Assert.Single(result.Errors, e => e.PropertyName.EndsWith("lengte"));
         Assert.Equal("Bij formaat datum moet de lengte 8 zijn (YYYYMMDD).", error.ErrorMessage);
         Assert.Equal("invalid", error.ErrorCode);
     }
@@ -73,7 +73,7 @@ public class EigenschapRequestV14ValidatorTests
     {
         var result = _validator.TestValidate(Request(formaat, lengte));
 
-        var error = Assert.Single(result.Errors, e => e.PropertyName.EndsWith("Lengte"));
+        var error = Assert.Single(result.Errors, e => e.PropertyName.EndsWith("lengte"));
         Assert.DoesNotContain("moet de lengte", error.ErrorMessage);
     }
 
@@ -81,7 +81,7 @@ public class EigenschapRequestV14ValidatorTests
     public void Waardenverzameling_StillHasToMatchTheFormaat()
     {
         static bool HasWaardenError(TestValidationResult<EigenschapRequestDto> result) =>
-            result.Errors.Any(e => e.PropertyName.Contains("Waardenverzameling"));
+            result.Errors.Any(e => e.PropertyName.Contains("waardenverzameling"));
 
         Assert.False(HasWaardenError(new EigenschapRequestV14ValidatorTests().Validate("datum", "8", ["20220728"])));
         Assert.True(HasWaardenError(new EigenschapRequestV14ValidatorTests().Validate("datum", "8", ["2022-07-28"])));

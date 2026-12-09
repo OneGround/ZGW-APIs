@@ -15,7 +15,7 @@ public class ZaakTypeRequestV14ValidatorTests
     private readonly V14Validators.ZaakTypeRequestValidator _validator = new();
 
     private static bool HasDeelZaakTypenError(TestValidationResult<V14Request.ZaakTypeRequestDto> result) =>
-        result.Errors.Any(e => e.PropertyName.StartsWith("DeelZaakTypen"));
+        result.Errors.Any(e => e.PropertyName.StartsWith("deelzaaktypen"));
 
     [Fact]
     public void DeelZaakTypen_AreOptional()
@@ -49,6 +49,6 @@ public class ZaakTypeRequestV14ValidatorTests
             new OneGround.ZGW.Catalogi.Contracts.v1._3.Requests.ZaakTypeRequestDto { DeelZaakTypen = null }
         );
 
-        Assert.Contains(result.Errors, e => e.PropertyName.StartsWith("DeelZaakTypen"));
+        Assert.Contains(result.Errors, e => e.PropertyName.StartsWith("deelzaaktypen"));
     }
 }

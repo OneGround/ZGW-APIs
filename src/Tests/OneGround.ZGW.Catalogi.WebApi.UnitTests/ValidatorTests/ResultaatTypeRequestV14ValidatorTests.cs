@@ -18,7 +18,7 @@ public class ResultaatTypeRequestV14ValidatorTests
     {
         var result = _validator.TestValidate(new ResultaatTypeRequestDto { BesluitTypen = [], InformatieObjectTypen = ["Factuur", "Brief"] });
 
-        result.ShouldNotHaveValidationErrorFor(r => r.InformatieObjectTypen);
+        result.ShouldNotHaveValidationErrorFor("informatieobjecttypen");
     }
 
     [Fact]
@@ -26,7 +26,7 @@ public class ResultaatTypeRequestV14ValidatorTests
     {
         var result = _validator.TestValidate(new ResultaatTypeRequestDto { BesluitTypen = [], InformatieObjectTypen = null });
 
-        result.ShouldNotHaveValidationErrorFor(r => r.InformatieObjectTypen);
+        result.ShouldNotHaveValidationErrorFor("informatieobjecttypen");
     }
 
     [Fact]
@@ -36,7 +36,7 @@ public class ResultaatTypeRequestV14ValidatorTests
             new ResultaatTypeRequestDto { BesluitTypen = [], InformatieObjectTypen = ["http://catalogi.local/api/v1/informatieobjecttypen/1"] }
         );
 
-        Assert.Contains(result.Errors, e => e.PropertyName.StartsWith("InformatieObjectTypen"));
+        Assert.Contains(result.Errors, e => e.PropertyName.StartsWith("informatieobjecttypen"));
     }
 
     [Fact]
@@ -44,7 +44,7 @@ public class ResultaatTypeRequestV14ValidatorTests
     {
         var result = _validator.TestValidate(new ResultaatTypeRequestDto { BesluitTypen = [], InformatieObjectTypen = ["Factuur", "Factuur"] });
 
-        result.ShouldHaveValidationErrorFor(r => r.InformatieObjectTypen);
+        result.ShouldHaveValidationErrorFor("informatieobjecttypen");
     }
 
     [Fact]
@@ -52,7 +52,7 @@ public class ResultaatTypeRequestV14ValidatorTests
     {
         var result = _validator.TestValidate(new ResultaatTypeRequestDto { BesluitTypen = [], InformatieObjectTypen = [new string('a', 81)] });
 
-        Assert.Contains(result.Errors, e => e.PropertyName.StartsWith("InformatieObjectTypen"));
+        Assert.Contains(result.Errors, e => e.PropertyName.StartsWith("informatieobjecttypen"));
     }
 
     [Theory]
@@ -62,17 +62,17 @@ public class ResultaatTypeRequestV14ValidatorTests
     {
         var result = _validator.TestValidate(new ResultaatTypeRequestDto { BesluitTypen = [], InformatieObjectTypen = [element] });
 
-        Assert.Contains(result.Errors, e => e.PropertyName.StartsWith("InformatieObjectTypen"));
+        Assert.Contains(result.Errors, e => e.PropertyName.StartsWith("informatieobjecttypen"));
     }
 
     [Fact]
     public void BesluitTypen_AreOptionalAndAreOmschrijvingen()
     {
-        _validator.TestValidate(new ResultaatTypeRequestDto { BesluitTypen = null }).ShouldNotHaveValidationErrorFor(r => r.BesluitTypen);
-        _validator.TestValidate(new ResultaatTypeRequestDto { BesluitTypen = ["Besluit"] }).ShouldNotHaveValidationErrorFor(r => r.BesluitTypen);
+        _validator.TestValidate(new ResultaatTypeRequestDto { BesluitTypen = null }).ShouldNotHaveValidationErrorFor("besluittypen");
+        _validator.TestValidate(new ResultaatTypeRequestDto { BesluitTypen = ["Besluit"] }).ShouldNotHaveValidationErrorFor("besluittypen");
         Assert.Contains(
             _validator.TestValidate(new ResultaatTypeRequestDto { BesluitTypen = ["http://catalogi.local/api/v1/besluittypen/1"] }).Errors,
-            e => e.PropertyName.StartsWith("BesluitTypen")
+            e => e.PropertyName.StartsWith("besluittypen")
         );
     }
 }

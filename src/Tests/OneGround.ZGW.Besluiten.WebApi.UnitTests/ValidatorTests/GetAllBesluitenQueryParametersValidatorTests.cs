@@ -50,7 +50,7 @@ public class GetAllBesluitenQueryParametersValidatorTests
     {
         var result = ResolveValidator().Validate(new GetAllBesluitenQueryParameters { BesluitType = "geen-url" });
 
-        Assert.Contains(result.Errors, e => e.PropertyName == nameof(GetAllBesluitenQueryParameters.BesluitType));
+        Assert.Contains(result.Errors, e => e.PropertyName == "besluittype");
     }
 
     [Fact]
@@ -58,7 +58,7 @@ public class GetAllBesluitenQueryParametersValidatorTests
     {
         var result = ResolveValidator().Validate(new GetAllBesluitenQueryParameters { Zaak = "geen-url" });
 
-        Assert.Contains(result.Errors, e => e.PropertyName == nameof(GetAllBesluitenQueryParameters.Zaak));
+        Assert.Contains(result.Errors, e => e.PropertyName == "zaak");
     }
 
     [Fact]
@@ -66,7 +66,7 @@ public class GetAllBesluitenQueryParametersValidatorTests
     {
         var result = ResolveValidator().Validate(new GetAllBesluitenQueryParameters { VerantwoordelijkeOrganisatie = "12345" });
 
-        Assert.Contains(result.Errors, e => e.PropertyName == nameof(GetAllBesluitenQueryParameters.VerantwoordelijkeOrganisatie));
+        Assert.Contains(result.Errors, e => e.PropertyName == "verantwoordelijkeOrganisatie");
     }
 
     [Fact]
