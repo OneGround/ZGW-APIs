@@ -32,13 +32,12 @@ public abstract class SubscriptionJobBase<TLogger>
 
     protected string DocumentListenerApiUrl => _serviceDiscovery.GetApi(ServiceRoleName.DRC_LISTENER).ToString().TrimEnd('/');
 
-    protected bool IsDocumentListenerSubscription(string callbackUrl)
+    protected string GetDocumentListenerCallbackUrl(string rsin) => $"{DocumentListenerApiUrl}/v1/notificatie/{rsin}";
+
+    // Exact match: any consumer of the organisation can create or change an abonnement, so a partial match would hand the service token to their callback.
+    protected bool IsDocumentListenerSubscription(string callbackUrl, string rsin)
     {
-        if (string.IsNullOrWhiteSpace(callbackUrl))
-        {
-            return false;
-        }
-        return callbackUrl.Contains(DocumentListenerApiUrl, StringComparison.OrdinalIgnoreCase);
+        return string.Equals(callbackUrl, GetDocumentListenerCallbackUrl(rsin), StringComparison.OrdinalIgnoreCase);
     }
 
     protected IDisposable GetLoggingScope(string rsin, string correlationId)

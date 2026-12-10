@@ -70,7 +70,7 @@ public class CreateOrPatchSubscriptionJob : SubscriptionJobBase<CreateOrPatchSub
                 throw new InvalidOperationException($"Failed to get subscriptions from NRC API for Rsin {rsin}.");
             }
 
-            var organisationSubscribers = abonnementen.Response.Where(a => a.Owner == rsin && IsDocumentListenerSubscription(a.CallbackUrl));
+            var organisationSubscribers = abonnementen.Response.Where(a => a.Owner == rsin && IsDocumentListenerSubscription(a.CallbackUrl, rsin));
             if (organisationSubscribers.Any())
             {
                 // There is already an abonnement for this Rsin so patch it if needed
@@ -92,7 +92,7 @@ public class CreateOrPatchSubscriptionJob : SubscriptionJobBase<CreateOrPatchSub
             else
             {
                 // Abonnement does not exists so create new one for this Rsin
-                var callback = $"{DocumentListenerApiUrl}/v1/notificatie/{rsin}";
+                var callback = GetDocumentListenerCallbackUrl(rsin);
 
                 var added = await _notificatieServiceAgent.AddAbonnementAsync(
                     new AbonnementDto
