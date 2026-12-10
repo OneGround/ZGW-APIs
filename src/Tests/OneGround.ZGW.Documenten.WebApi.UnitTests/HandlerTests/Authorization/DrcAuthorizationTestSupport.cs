@@ -82,7 +82,7 @@ internal static class DrcAuthorizationTestSupport
             {
                 Id = documentId,
                 Owner = CurrentTenant,
-                InformatieObjectType = informatieObjectType,
+                LatestInformatieObjectType = informatieObjectType,
                 LatestVertrouwelijkheidAanduiding = vertrouwelijkheid,
                 LatestEnkelvoudigInformatieObjectVersieId = versieId,
                 CatalogusId = Guid.NewGuid(),

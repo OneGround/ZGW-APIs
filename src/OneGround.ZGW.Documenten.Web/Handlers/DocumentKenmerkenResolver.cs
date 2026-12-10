@@ -32,7 +32,7 @@ public class DocumentKenmerkenResolver : BaseKenmerkenResolver, IDocumentKenmerk
         return new Dictionary<string, string>
         {
             { Constants.DrcBronorganisatie, latestEnkelvoudigInformatieObjectVersie.Bronorganisatie },
-            { Constants.DrcInformatieobjecttype, informatieobject.InformatieObjectType },
+            { Constants.DrcInformatieobjecttype, informatieobject.LatestInformatieObjectType },
             {
                 Constants.DrcVertrouwelijkheidaanduiding,
                 latestEnkelvoudigInformatieObjectVersie.Vertrouwelijkheidaanduiding.HasValue
@@ -40,7 +40,7 @@ public class DocumentKenmerkenResolver : BaseKenmerkenResolver, IDocumentKenmerk
                     : null
             },
             { Constants.DrcInformatieobjecttypeOmschrijving, await GetInformatieObjectTypeOmschrijvingFromInformatieObjectAsync(informatieobject) },
-            { Constants.DrcCatalogus, GetCatalogusUrlFromResource(informatieobject.InformatieObjectType, informatieobject.CatalogusId) },
+            { Constants.DrcCatalogus, GetCatalogusUrlFromResource(informatieobject.LatestInformatieObjectType, informatieobject.CatalogusId) },
             { Constants.DrcDomein, await GetDomeinFromInformatieObjectAsync(informatieobject) },
             { Constants.DrcStatus, latestEnkelvoudigInformatieObjectVersie.Status.ToString() },
             { Constants.DrcInhoudIsVervallen, latestEnkelvoudigInformatieObjectVersie.InhoudIsVervallen.ToString() },
@@ -49,12 +49,12 @@ public class DocumentKenmerkenResolver : BaseKenmerkenResolver, IDocumentKenmerk
 
     private async Task<string> GetInformatieObjectTypeOmschrijvingFromInformatieObjectAsync(EnkelvoudigInformatieObject informatieobject)
     {
-        var result = await _catalogiServiceAgent.GetInformatieObjectTypeByUrlAsync(informatieobject.InformatieObjectType);
+        var result = await _catalogiServiceAgent.GetInformatieObjectTypeByUrlAsync(informatieobject.LatestInformatieObjectType);
         if (!result.Success)
         {
             _logger.LogWarning(
                 "Could not retrieve informatieobjecttype-omschrijving '{InformatieObjectType}'.",
-                informatieobject.InformatieObjectType
+                informatieobject.LatestInformatieObjectType
             );
             return "(Informatieobjecttype-omschrijving not determined)";
         }
@@ -63,7 +63,7 @@ public class DocumentKenmerkenResolver : BaseKenmerkenResolver, IDocumentKenmerk
 
     private async Task<string> GetDomeinFromInformatieObjectAsync(EnkelvoudigInformatieObject informatieobject)
     {
-        var catalogusUri = GetCatalogusUrlFromResource(informatieobject.InformatieObjectType, informatieobject.CatalogusId);
+        var catalogusUri = GetCatalogusUrlFromResource(informatieobject.LatestInformatieObjectType, informatieobject.CatalogusId);
 
         var result = await _catalogiServiceAgent.GetCatalogusAsync(catalogusUri);
         if (!result.Success)

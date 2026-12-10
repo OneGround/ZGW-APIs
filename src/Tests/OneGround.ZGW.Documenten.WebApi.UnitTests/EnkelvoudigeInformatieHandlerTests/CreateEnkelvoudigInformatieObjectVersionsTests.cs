@@ -61,10 +61,11 @@ public class CreateEnkelvoudigInformatieObjectVersionsTests : EnkelvoudigInforma
                 Formaat = "raw",
                 Taal = "eng",
                 Vertrouwelijkheidaanduiding = Common.DataModel.VertrouwelijkheidAanduiding.openbaar,
+                InformatieObjectType = "http://catalogi.user.local:5011/api/v1/informatieobjecttypen/7ce6dd03-a386-4771-834c-1f4c4deb0f8f",
                 // Parent EnkelvoudigInformatieObject
                 InformatieObject = new EnkelvoudigInformatieObject
                 {
-                    InformatieObjectType = "http://catalogi.user.local:5011/api/v1/informatieobjecttypen/7ce6dd03-a386-4771-834c-1f4c4deb0f8f",
+                    LatestInformatieObjectType = "http://catalogi.user.local:5011/api/v1/informatieobjecttypen/7ce6dd03-a386-4771-834c-1f4c4deb0f8f",
                 },
             },
         };
@@ -121,10 +122,11 @@ public class CreateEnkelvoudigInformatieObjectVersionsTests : EnkelvoudigInforma
                 Taal = "eng",
                 Vertrouwelijkheidaanduiding = Common.DataModel.VertrouwelijkheidAanduiding.openbaar,
 
+                InformatieObjectType = "http://catalogi.user.local:5011/api/v1/informatieobjecttypen/7ce6dd03-a386-4771-834c-1f4c4deb0f8f",
                 // Parent EnkelvoudigInformatieObject
                 InformatieObject = new EnkelvoudigInformatieObject
                 {
-                    InformatieObjectType = "http://catalogi.user.local:5011/api/v1/informatieobjecttypen/7ce6dd03-a386-4771-834c-1f4c4deb0f8f",
+                    LatestInformatieObjectType = "http://catalogi.user.local:5011/api/v1/informatieobjecttypen/7ce6dd03-a386-4771-834c-1f4c4deb0f8f",
                 },
             },
         };
@@ -171,10 +173,11 @@ public class CreateEnkelvoudigInformatieObjectVersionsTests : EnkelvoudigInforma
                 Formaat = "raw",
                 Taal = "eng",
                 Vertrouwelijkheidaanduiding = Common.DataModel.VertrouwelijkheidAanduiding.openbaar,
+                InformatieObjectType = "http://catalogi.user.local:5011/api/v1/informatieobjecttypen/7ce6dd03-a386-4771-834c-1f4c4deb0f8f",
                 // Parent EnkelvoudigInformatieObject
                 InformatieObject = new EnkelvoudigInformatieObject
                 {
-                    InformatieObjectType = "http://catalogi.user.local:5011/api/v1/informatieobjecttypen/7ce6dd03-a386-4771-834c-1f4c4deb0f8f",
+                    LatestInformatieObjectType = "http://catalogi.user.local:5011/api/v1/informatieobjecttypen/7ce6dd03-a386-4771-834c-1f4c4deb0f8f",
                 },
             },
         };
@@ -228,10 +231,11 @@ public class CreateEnkelvoudigInformatieObjectVersionsTests : EnkelvoudigInforma
                 Formaat = "raw",
                 Taal = "eng",
                 Vertrouwelijkheidaanduiding = Common.DataModel.VertrouwelijkheidAanduiding.openbaar,
+                InformatieObjectType = "http://catalogi.user.local:5011/api/v1/informatieobjecttypen/7ce6dd03-a386-4771-834c-1f4c4deb0f8f",
                 // Parent EnkelvoudigInformatieObject
                 InformatieObject = new EnkelvoudigInformatieObject
                 {
-                    InformatieObjectType = "http://catalogi.user.local:5011/api/v1/informatieobjecttypen/7ce6dd03-a386-4771-834c-1f4c4deb0f8f",
+                    LatestInformatieObjectType = "http://catalogi.user.local:5011/api/v1/informatieobjecttypen/7ce6dd03-a386-4771-834c-1f4c4deb0f8f",
                 },
             },
         };
@@ -305,10 +309,11 @@ public class CreateEnkelvoudigInformatieObjectVersionsTests : EnkelvoudigInforma
                 Taal = "eng",
                 Vertrouwelijkheidaanduiding = Common.DataModel.VertrouwelijkheidAanduiding.openbaar,
 
+                InformatieObjectType = "http://catalogi.user.local:5011/api/v1/informatieobjecttypen/7ce6dd03-a386-4771-834c-1f4c4deb0f8f",
                 // Parent EnkelvoudigInformatieObject
                 InformatieObject = new EnkelvoudigInformatieObject
                 {
-                    InformatieObjectType = "http://catalogi.user.local:5011/api/v1/informatieobjecttypen/7ce6dd03-a386-4771-834c-1f4c4deb0f8f",
+                    LatestInformatieObjectType = "http://catalogi.user.local:5011/api/v1/informatieobjecttypen/7ce6dd03-a386-4771-834c-1f4c4deb0f8f",
                 },
             },
         };
@@ -372,10 +377,11 @@ public class CreateEnkelvoudigInformatieObjectVersionsTests : EnkelvoudigInforma
                 Formaat = "raw",
                 Taal = "eng",
                 Vertrouwelijkheidaanduiding = Common.DataModel.VertrouwelijkheidAanduiding.openbaar,
+                InformatieObjectType = "http://catalogi.user.local:5011/api/v1/informatieobjecttypen/7ce6dd03-a386-4771-834c-1f4c4deb0f8f",
                 // Parent EnkelvoudigInformatieObject
                 InformatieObject = new EnkelvoudigInformatieObject
                 {
-                    InformatieObjectType = "http://catalogi.user.local:5011/api/v1/informatieobjecttypen/7ce6dd03-a386-4771-834c-1f4c4deb0f8f",
+                    LatestInformatieObjectType = "http://catalogi.user.local:5011/api/v1/informatieobjecttypen/7ce6dd03-a386-4771-834c-1f4c4deb0f8f",
                 },
             },
         };
@@ -433,9 +439,10 @@ public class CreateEnkelvoudigInformatieObjectVersionsTests : EnkelvoudigInforma
                 Formaat = "raw",
                 Taal = "eng",
                 Vertrouwelijkheidaanduiding = VertrouwelijkheidAanduiding.intern,
+                InformatieObjectType = "http://catalogi.user.local:5011/api/v1/informatieobjecttypen/7ce6dd03-a386-4771-834c-1f4c4deb0f8f",
                 InformatieObject = new EnkelvoudigInformatieObject
                 {
-                    InformatieObjectType = "http://catalogi.user.local:5011/api/v1/informatieobjecttypen/7ce6dd03-a386-4771-834c-1f4c4deb0f8f",
+                    LatestInformatieObjectType = "http://catalogi.user.local:5011/api/v1/informatieobjecttypen/7ce6dd03-a386-4771-834c-1f4c4deb0f8f",
                 },
             },
         };
@@ -465,9 +472,10 @@ public class CreateEnkelvoudigInformatieObjectVersionsTests : EnkelvoudigInforma
                 Formaat = "raw",
                 Taal = "eng",
                 Vertrouwelijkheidaanduiding = VertrouwelijkheidAanduiding.intern,
+                InformatieObjectType = "http://catalogi.user.local:5011/api/v1/informatieobjecttypen/7ce6dd03-a386-4771-834c-1f4c4deb0f8f",
                 InformatieObject = new EnkelvoudigInformatieObject
                 {
-                    InformatieObjectType = "http://catalogi.user.local:5011/api/v1/informatieobjecttypen/7ce6dd03-a386-4771-834c-1f4c4deb0f8f",
+                    LatestInformatieObjectType = "http://catalogi.user.local:5011/api/v1/informatieobjecttypen/7ce6dd03-a386-4771-834c-1f4c4deb0f8f",
                 },
             },
         };
@@ -505,9 +513,10 @@ public class CreateEnkelvoudigInformatieObjectVersionsTests : EnkelvoudigInforma
                 InhoudIsVervallen = true,
                 IsGereedVoorPublicatie = true,
                 TonenAanInitiator = true,
+                InformatieObjectType = "http://catalogi.user.local:5011/api/v1/informatieobjecttypen/7ce6dd03-a386-4771-834c-1f4c4deb0f8f",
                 InformatieObject = new EnkelvoudigInformatieObject
                 {
-                    InformatieObjectType = "http://catalogi.user.local:5011/api/v1/informatieobjecttypen/7ce6dd03-a386-4771-834c-1f4c4deb0f8f",
+                    LatestInformatieObjectType = "http://catalogi.user.local:5011/api/v1/informatieobjecttypen/7ce6dd03-a386-4771-834c-1f4c4deb0f8f",
                 },
             },
         };
@@ -542,9 +551,10 @@ public class CreateEnkelvoudigInformatieObjectVersionsTests : EnkelvoudigInforma
                 Formaat = "raw",
                 Taal = "eng",
                 Vertrouwelijkheidaanduiding = VertrouwelijkheidAanduiding.intern,
+                InformatieObjectType = "http://catalogi.user.local:5011/api/v1/informatieobjecttypen/7ce6dd03-a386-4771-834c-1f4c4deb0f8f",
                 InformatieObject = new EnkelvoudigInformatieObject
                 {
-                    InformatieObjectType = "http://catalogi.user.local:5011/api/v1/informatieobjecttypen/7ce6dd03-a386-4771-834c-1f4c4deb0f8f",
+                    LatestInformatieObjectType = "http://catalogi.user.local:5011/api/v1/informatieobjecttypen/7ce6dd03-a386-4771-834c-1f4c4deb0f8f",
                 },
             },
         };

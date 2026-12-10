@@ -76,7 +76,7 @@ public class CreateEnkelvoudigInformatieObjectCommandHandler
 
         if (
             !_authorizationContext.IsAuthorized(
-                request.EnkelvoudigInformatieObjectVersie.InformatieObject.InformatieObjectType,
+                request.EnkelvoudigInformatieObjectVersie.InformatieObjectType,
                 request.EnkelvoudigInformatieObjectVersie.Vertrouwelijkheidaanduiding,
                 AuthorizationScopes.Documenten.Create
             )
@@ -112,7 +112,7 @@ public class CreateEnkelvoudigInformatieObjectCommandHandler
         }
 
         var informatieobjecttype = await _catalogiServiceAgent.GetInformatieObjectTypeByUrlAsync(
-            request.EnkelvoudigInformatieObjectVersie.InformatieObject.InformatieObjectType
+            request.EnkelvoudigInformatieObjectVersie.InformatieObjectType
         );
         if (!informatieobjecttype.Success)
         {
@@ -205,6 +205,7 @@ public class CreateEnkelvoudigInformatieObjectCommandHandler
             versie.InformatieObject.LatestEnkelvoudigInformatieObjectVersieId = versie.Id;
             versie.InformatieObject.LatestEnkelvoudigInformatieObjectVersie = versie;
             versie.InformatieObject.LatestVertrouwelijkheidAanduiding = versie.Vertrouwelijkheidaanduiding;
+            versie.InformatieObject.LatestInformatieObjectType = versie.InformatieObjectType;
 
             versie.LatestInformatieObject = versie.InformatieObject;
 

@@ -178,7 +178,7 @@ class GetAllEnkelvoudigInformatieObjectenQueryHandler
         Expression? body = null;
         foreach (var pair in authPairs)
         {
-            var iotProp = Expression.Property(param, nameof(EnkelvoudigInformatieObject.InformatieObjectType));
+            var iotProp = Expression.Property(param, nameof(EnkelvoudigInformatieObject.LatestInformatieObjectType));
             var iotEq = Expression.Equal(iotProp, Expression.Constant(pair.InformatieObjectType));
 
             var vhaNullable = Expression.Property(param, nameof(EnkelvoudigInformatieObject.LatestVertrouwelijkheidAanduiding));

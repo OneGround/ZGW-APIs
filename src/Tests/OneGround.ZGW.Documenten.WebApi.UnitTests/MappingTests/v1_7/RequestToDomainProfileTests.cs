@@ -142,7 +142,7 @@ public class RequestToDomainProfileTests : IDisposable
         Assert.Equal(value.InhoudIsVervallen, result.InhoudIsVervallen);
         // Create-map InformatieObject: InformatieObjectType is TrimEnd('/')'d - source has no trailing slash here,
         // dedicated trim-behavior test above proves the trimming itself.
-        Assert.Equal(value.InformatieObjectType, result.InformatieObject.InformatieObjectType);
+        Assert.Equal(value.InformatieObjectType, result.InformatieObjectType);
     }
 
     /// <summary>
@@ -196,7 +196,7 @@ public class RequestToDomainProfileTests : IDisposable
         var versie = _mapper.Map<EnkelvoudigInformatieObjectVersie>(request);
 
         Assert.NotNull(versie.InformatieObject);
-        Assert.Equal("https://example.test/informatieobjecttypen/1", versie.InformatieObject.InformatieObjectType);
+        Assert.Equal("https://example.test/informatieobjecttypen/1", versie.InformatieObjectType);
         Assert.True(versie.InformatieObject.IndicatieGebruiksrecht);
     }
 

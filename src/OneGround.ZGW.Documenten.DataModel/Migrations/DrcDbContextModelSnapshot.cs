@@ -19,7 +19,7 @@ namespace OneGround.ZGW.Documenten.DataModel.Migrations
 #pragma warning disable 612, 618
             modelBuilder
                 .HasAnnotation("Npgsql:CollationDefinition:ci_collation", "@colStrength=secondary,@colStrength=secondary,icu,False")
-                .HasAnnotation("ProductVersion", "8.0.25")
+                .HasAnnotation("ProductVersion", "10.0.14")
                 .HasAnnotation("Relational:MaxIdentifierLength", 63);
 
             NpgsqlModelBuilderExtensions.HasPostgresExtension(modelBuilder, "pgcrypto");
@@ -410,15 +410,14 @@ namespace OneGround.ZGW.Documenten.DataModel.Migrations
                         .HasColumnType("boolean")
                         .HasColumnName("indicatiegebruiksrecht");
 
-                    b.Property<string>("InformatieObjectType")
-                        .IsRequired()
-                        .HasMaxLength(200)
-                        .HasColumnType("character varying(200)")
-                        .HasColumnName("informatieobjecttype");
-
                     b.Property<Guid?>("LatestEnkelvoudigInformatieObjectVersieId")
                         .HasColumnType("uuid")
                         .HasColumnName("latest_enkelvoudiginformatieobjectversie_id");
+
+                    b.Property<string>("LatestInformatieObjectType")
+                        .HasMaxLength(200)
+                        .HasColumnType("character varying(200)")
+                        .HasColumnName("latest_informatieobjecttype");
 
                     b.Property<int?>("LatestVertrouwelijkheidAanduiding")
                         .HasColumnType("integer")
@@ -465,15 +464,15 @@ namespace OneGround.ZGW.Documenten.DataModel.Migrations
                     b.HasIndex("Owner", "Id")
                         .HasDatabaseName("t3b_IX_eio_owner_id_incl_type_latest_vha");
 
-                    NpgsqlIndexBuilderExtensions.IncludeProperties(b.HasIndex("Owner", "Id"), new[] { "InformatieObjectType", "LatestVertrouwelijkheidAanduiding" });
+                    NpgsqlIndexBuilderExtensions.IncludeProperties(b.HasIndex("Owner", "Id"), new[] { "LatestInformatieObjectType", "LatestVertrouwelijkheidAanduiding" });
 
                     b.HasIndex("Owner", "CreationTime", "Id")
                         .IsDescending(false, true, false)
                         .HasDatabaseName("t3b_IX_eio_owner_creationtime_id_incl_type_vha");
 
-                    NpgsqlIndexBuilderExtensions.IncludeProperties(b.HasIndex("Owner", "CreationTime", "Id"), new[] { "InformatieObjectType", "LatestVertrouwelijkheidAanduiding" });
+                    NpgsqlIndexBuilderExtensions.IncludeProperties(b.HasIndex("Owner", "CreationTime", "Id"), new[] { "LatestInformatieObjectType", "LatestVertrouwelijkheidAanduiding" });
 
-                    b.HasIndex("Owner", "InformatieObjectType", "LatestVertrouwelijkheidAanduiding")
+                    b.HasIndex("Owner", "LatestInformatieObjectType", "LatestVertrouwelijkheidAanduiding")
                         .HasDatabaseName("t3b_IX_eio_owner_iot_latest_vha");
 
                     b.ToTable("enkelvoudiginformatieobjecten");
@@ -540,6 +539,11 @@ namespace OneGround.ZGW.Documenten.DataModel.Migrations
                         .HasMaxLength(40)
                         .HasColumnType("character varying(40)")
                         .HasColumnName("identificatie");
+
+                    b.Property<string>("InformatieObjectType")
+                        .HasMaxLength(200)
+                        .HasColumnType("character varying(200)")
+                        .HasColumnName("informatieobjecttype");
 
                     b.Property<string>("Inhoud")
                         .HasColumnType("text")
@@ -629,7 +633,7 @@ namespace OneGround.ZGW.Documenten.DataModel.Migrations
                         .HasColumnType("boolean")
                         .HasColumnName("tonen_aan_initiator");
 
-                    b.Property<List<string>>("Trefwoorden")
+                    b.PrimitiveCollection<List<string>>("Trefwoorden")
                         .HasColumnType("text[]")
                         .HasColumnName("trefwoorden");
 

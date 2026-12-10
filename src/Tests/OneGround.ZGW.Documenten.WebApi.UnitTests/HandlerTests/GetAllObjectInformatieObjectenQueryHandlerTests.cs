@@ -58,7 +58,7 @@ public class GetAllObjectInformatieObjectenQueryHandlerTests
             {
                 Id = rsinBEioId,
                 Owner = RsinB,
-                InformatieObjectType = InformatieObjectTypeX,
+                LatestInformatieObjectType = InformatieObjectTypeX,
                 LatestVertrouwelijkheidAanduiding = VertrouwelijkheidAanduiding.openbaar,
                 LatestEnkelvoudigInformatieObjectVersieId = rsinBVersieId,
                 CatalogusId = Guid.NewGuid(),
@@ -91,7 +91,7 @@ public class GetAllObjectInformatieObjectenQueryHandlerTests
             {
                 Id = rsinAEioId,
                 Owner = RsinA,
-                InformatieObjectType = InformatieObjectTypeX,
+                LatestInformatieObjectType = InformatieObjectTypeX,
                 // Deliberately point to RSIN_B's versie to expose the missing owner filter.
                 LatestEnkelvoudigInformatieObjectVersieId = rsinBVersieId,
                 LatestVertrouwelijkheidAanduiding = VertrouwelijkheidAanduiding.zeer_geheim,
@@ -186,7 +186,7 @@ public class GetAllObjectInformatieObjectenQueryHandlerTests
                 {
                     Id = eioId,
                     Owner = rsin,
-                    InformatieObjectType = InformatieObjectTypeX,
+                    LatestInformatieObjectType = InformatieObjectTypeX,
                     LatestEnkelvoudigInformatieObjectVersieId = versieId,
                     LatestVertrouwelijkheidAanduiding = VertrouwelijkheidAanduiding.openbaar,
                     CatalogusId = Guid.NewGuid(),

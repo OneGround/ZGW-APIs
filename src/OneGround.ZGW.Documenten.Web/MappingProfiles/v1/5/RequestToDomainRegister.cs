@@ -61,6 +61,7 @@ public class RequestToDomainRegister : IRegister
             .Ignore(dest => dest.LatestEnkelvoudigInformatieObjectVersieId)
             .Ignore(dest => dest.LatestEnkelvoudigInformatieObjectVersie)
             .Ignore(dest => dest.LatestVertrouwelijkheidAanduiding)
+            .Ignore(dest => dest.LatestInformatieObjectType)
             // Not present on this request DTO -- set/managed elsewhere, not via this mapping.
             .Ignore(dest => dest.Verzendingen)
             .Ignore(dest => dest.CatalogusId)
@@ -93,6 +94,7 @@ public class RequestToDomainRegister : IRegister
             .Map(dest => dest.Status, src => StatusFromString(src.Status))
             .Map(dest => dest.Verschijningsvorm, src => src.Verschijningsvorm)
             .Map(dest => dest.Trefwoorden, src => src.Trefwoorden)
+            .Map(dest => dest.InformatieObjectType, src => src.InformatieObjectType.TrimEnd('/'))
             .Ignore(dest => dest.Versie)
             .Map(dest => dest.Taal, src => ProfileHelper.Convert2letterTo3Letter(src.Taal, ProfileHelper.Taal2letterTo3LetterMap))
             .Ignore(dest => dest.BeginRegistratie)
@@ -115,12 +117,7 @@ public class RequestToDomainRegister : IRegister
             .Ignore(dest => dest.LatestInformatieObject)
             .Ignore(dest => dest.RowVersion)
             .AfterMapping(
-                (src, dest) =>
-                    dest.InformatieObject = new EnkelvoudigInformatieObject
-                    {
-                        InformatieObjectType = src.InformatieObjectType.TrimEnd('/'),
-                        IndicatieGebruiksrecht = src.IndicatieGebruiksrecht,
-                    }
+                (src, dest) => dest.InformatieObject = new EnkelvoudigInformatieObject { IndicatieGebruiksrecht = src.IndicatieGebruiksrecht }
             );
 
         // Create new version of EnkelvoudigInformatieObject: versie 2, versie 3, etc
@@ -138,6 +135,7 @@ public class RequestToDomainRegister : IRegister
             .Ignore(dest => dest.LatestEnkelvoudigInformatieObjectVersieId)
             .Ignore(dest => dest.LatestEnkelvoudigInformatieObjectVersie)
             .Ignore(dest => dest.LatestVertrouwelijkheidAanduiding)
+            .Ignore(dest => dest.LatestInformatieObjectType)
             // Not present on this request DTO -- set/managed elsewhere, not via this mapping.
             .Ignore(dest => dest.Verzendingen)
             .Ignore(dest => dest.CatalogusId)
@@ -168,6 +166,7 @@ public class RequestToDomainRegister : IRegister
             .Map(dest => dest.Status, src => StatusFromString(src.Status))
             .Map(dest => dest.Verschijningsvorm, src => src.Verschijningsvorm)
             .Map(dest => dest.Trefwoorden, src => src.Trefwoorden)
+            .Map(dest => dest.InformatieObjectType, src => src.InformatieObjectType)
             .Ignore(dest => dest.Versie)
             .Map(dest => dest.Taal, src => ProfileHelper.Convert2letterTo3Letter(src.Taal, ProfileHelper.Taal2letterTo3LetterMap))
             .Ignore(dest => dest.BeginRegistratie)
@@ -191,12 +190,7 @@ public class RequestToDomainRegister : IRegister
             .Ignore(dest => dest.RowVersion)
             .AfterMapping(
                 (src, dest) =>
-                    dest.InformatieObject = new EnkelvoudigInformatieObject
-                    {
-                        InformatieObjectType = src.InformatieObjectType,
-                        Lock = src.Lock,
-                        IndicatieGebruiksrecht = src.IndicatieGebruiksrecht,
-                    }
+                    dest.InformatieObject = new EnkelvoudigInformatieObject { Lock = src.Lock, IndicatieGebruiksrecht = src.IndicatieGebruiksrecht }
             );
 
         config

@@ -40,7 +40,7 @@ public class DomainToResponseProfileTests : IDisposable
         var informatieObject = new EnkelvoudigInformatieObject
         {
             Id = Guid.NewGuid(),
-            InformatieObjectType = "https://example.test/informatieobjecttypen/1",
+            LatestInformatieObjectType = "https://example.test/informatieobjecttypen/1",
             IndicatieGebruiksrecht = true,
             Locked = true,
             Lock = "the-lock-value",
@@ -88,6 +88,21 @@ public class DomainToResponseProfileTests : IDisposable
         Assert.Equal(DrcMapperTestHost.Resolved(latestVersion), dto.Inhoud);
         Assert.True(dto.Locked);
         Assert.Equal("https://example.test/informatieobjecttypen/1", dto.InformatieObjectType);
+    }
+
+    /// <summary>
+    /// The informatieobjecttype lives on the version: a (historic) version must report its own type, not the latest type kept on the parent.
+    /// </summary>
+    [Fact]
+    public void A_get_response_carries_the_informatieobjecttype_of_the_version_not_of_the_parent()
+    {
+        var informatieObject = InformatieObjectWithLatestVersion();
+        informatieObject.LatestInformatieObjectType = "https://example.test/informatieobjecttypen/latest";
+        informatieObject.LatestEnkelvoudigInformatieObjectVersie.InformatieObjectType = "https://example.test/informatieobjecttypen/own";
+
+        var dto = _mapper.Map<EnkelvoudigInformatieObjectGetResponseDto>(informatieObject);
+
+        Assert.Equal("https://example.test/informatieobjecttypen/own", dto.InformatieObjectType);
     }
 
     /// <summary>The two members v1.7 adds over v1.5, both routed through the ported after-mapping.</summary>
@@ -345,7 +360,7 @@ public class DomainToResponseProfileTests : IDisposable
         var informatieObject = new EnkelvoudigInformatieObject
         {
             Id = Guid.NewGuid(),
-            InformatieObjectType = "https://example.test/informatieobjecttypen/42",
+            LatestInformatieObjectType = "https://example.test/informatieobjecttypen/42",
             IndicatieGebruiksrecht = true,
             Locked = true,
             Lock = "the-lock-value",
@@ -415,7 +430,7 @@ public class DomainToResponseProfileTests : IDisposable
         var informatieObject = new EnkelvoudigInformatieObject
         {
             Id = Guid.NewGuid(),
-            InformatieObjectType = "https://example.test/informatieobjecttypen/1",
+            LatestInformatieObjectType = "https://example.test/informatieobjecttypen/1",
             IndicatieGebruiksrecht = true,
             Locked = true,
             Lock = "the-lock-value",

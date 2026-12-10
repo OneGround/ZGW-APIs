@@ -53,6 +53,11 @@ public class EnkelvoudigInformatieObjectVersie : OwnedEntity, IAuditableEntity, 
     [Column("vertrouwelijkheidaanduiding")]
     public VertrouwelijkheidAanduiding? Vertrouwelijkheidaanduiding { get; set; }
 
+    //[Required] // TODO: Uncomment this line when the database is fully migrated (that will say: all versions 'informatieobjecttype' will be updated with the same value of 'latest_informatieobjecttype'
+    [MaxLength(200)]
+    [Column("informatieobjecttype")]
+    public string InformatieObjectType { get; set; }
+
     [MaxLength(200)]
     [Column("auteur")]
     public string Auteur { get; set; }

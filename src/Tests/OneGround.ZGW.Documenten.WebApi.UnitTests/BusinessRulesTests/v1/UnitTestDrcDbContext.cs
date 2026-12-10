@@ -1,4 +1,4 @@
-﻿using Microsoft.EntityFrameworkCore;
+using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Diagnostics;
 using OneGround.ZGW.DataAccess.AuditTrail;
 using OneGround.ZGW.Documenten.DataModel;
@@ -14,7 +14,7 @@ class UnitTestDrcDbContext : DrcDbContext
     {
         base.OnModelCreating(modelBuilder);
 
-        modelBuilder.Entity<EnkelvoudigInformatieObject>().HasIndex(e => e.InformatieObjectType);
+        modelBuilder.Entity<EnkelvoudigInformatieObject>().HasIndex(e => e.LatestInformatieObjectType);
 
         modelBuilder.Entity<EnkelvoudigInformatieObjectVersie>().HasIndex(e => e.Bronorganisatie);
 

@@ -71,7 +71,7 @@ public class DomainToResponseProfileTests : IDisposable
         var value = new EnkelvoudigInformatieObject
         {
             Id = Guid.NewGuid(),
-            InformatieObjectType = "https://example.test/informatieobjecttypen/1",
+            LatestInformatieObjectType = "https://example.test/informatieobjecttypen/1",
             IndicatieGebruiksrecht = true,
             Locked = true,
             EnkelvoudigInformatieObjectVersies = [latestVersion],
@@ -115,7 +115,7 @@ public class DomainToResponseProfileTests : IDisposable
         Assert.Equal(latestVersion.Integriteit_Algoritme.ToString(), result.Integriteit.Algoritme);
         Assert.Equal(latestVersion.Integriteit_Datum.Value.ToString("yyyy-MM-dd"), result.Integriteit.Datum);
         Assert.Equal(latestVersion.Integriteit_Waarde, result.Integriteit.Waarde);
-        Assert.Equal(value.InformatieObjectType, result.InformatieObjectType);
+        Assert.Equal(value.LatestInformatieObjectType, result.InformatieObjectType);
         Assert.Equal(value.IndicatieGebruiksrecht, result.IndicatieGebruiksrecht);
         Assert.Equal(value.Locked, result.Locked);
 
@@ -140,7 +140,7 @@ public class DomainToResponseProfileTests : IDisposable
         var value = new EnkelvoudigInformatieObject
         {
             Id = Guid.NewGuid(),
-            InformatieObjectType = "https://example.test/informatieobjecttypen/1b",
+            LatestInformatieObjectType = "https://example.test/informatieobjecttypen/1b",
             IndicatieGebruiksrecht = true,
             Locked = true,
             Lock = "bestandsdeel-lock-token",
@@ -221,7 +221,7 @@ public class DomainToResponseProfileTests : IDisposable
         var value = new EnkelvoudigInformatieObject
         {
             Id = Guid.NewGuid(),
-            InformatieObjectType = "https://example.test/informatieobjecttypen/2",
+            LatestInformatieObjectType = "https://example.test/informatieobjecttypen/2",
             IndicatieGebruiksrecht = false,
             Lock = "existing-lock-token",
             EnkelvoudigInformatieObjectVersies = [latestVersion],
@@ -251,7 +251,7 @@ public class DomainToResponseProfileTests : IDisposable
         Assert.Equal(latestVersion.Beschrijving, result.Beschrijving);
         Assert.Equal(latestVersion.OntvangstDatum.Value.ToString("yyyy-MM-dd"), result.OntvangstDatum);
         Assert.Equal(latestVersion.VerzendDatum.Value.ToString("yyyy-MM-dd"), result.VerzendDatum);
-        Assert.Equal(value.InformatieObjectType, result.InformatieObjectType);
+        Assert.Equal(value.LatestInformatieObjectType, result.InformatieObjectType);
         Assert.Equal(value.IndicatieGebruiksrecht, result.IndicatieGebruiksrecht);
 
         // v1.5-specific fields, absent from the v1.1 sibling -- copied straight from the latest version.
@@ -279,13 +279,14 @@ public class DomainToResponseProfileTests : IDisposable
         var informatieObject = new EnkelvoudigInformatieObject
         {
             Id = Guid.NewGuid(),
-            InformatieObjectType = "https://example.test/informatieobjecttypen/3",
+            LatestInformatieObjectType = "https://example.test/informatieobjecttypen/3",
             IndicatieGebruiksrecht = true,
             Locked = false,
         };
 
         var value = new EnkelvoudigInformatieObjectVersie
         {
+            InformatieObjectType = "https://example.test/informatieobjecttypen/3",
             Id = Guid.NewGuid(),
             Versie = 1,
             Inhoud = inhoud,
@@ -328,7 +329,7 @@ public class DomainToResponseProfileTests : IDisposable
         }
 
         Assert.Equal(DrcMapperTestHost.Resolved(informatieObject), result.Url);
-        Assert.Equal(informatieObject.InformatieObjectType, result.InformatieObjectType);
+        Assert.Equal(value.InformatieObjectType, result.InformatieObjectType);
     }
 
     [Fact]
@@ -338,13 +339,14 @@ public class DomainToResponseProfileTests : IDisposable
         var informatieObject = new EnkelvoudigInformatieObject
         {
             Id = Guid.NewGuid(),
-            InformatieObjectType = "https://example.test/informatieobjecttypen/3b",
+            LatestInformatieObjectType = "https://example.test/informatieobjecttypen/3b",
             IndicatieGebruiksrecht = true,
             Locked = false,
         };
 
         var value = new EnkelvoudigInformatieObjectVersie
         {
+            InformatieObjectType = "https://example.test/informatieobjecttypen/3b",
             Id = Guid.NewGuid(),
             Versie = 1,
             Inhoud = @"202401\present.bin",
@@ -377,7 +379,7 @@ public class DomainToResponseProfileTests : IDisposable
         var informatieObject = new EnkelvoudigInformatieObject
         {
             Id = Guid.NewGuid(),
-            InformatieObjectType = "https://example.test/informatieobjecttypen/4",
+            LatestInformatieObjectType = "https://example.test/informatieobjecttypen/4",
             IndicatieGebruiksrecht = false,
             Locked = true,
             Lock = "lock-token-4",
@@ -385,6 +387,7 @@ public class DomainToResponseProfileTests : IDisposable
 
         var value = new EnkelvoudigInformatieObjectVersie
         {
+            InformatieObjectType = "https://example.test/informatieobjecttypen/4",
             Id = Guid.NewGuid(),
             Versie = 2,
             Inhoud = @"202401\present-update.bin",
@@ -399,7 +402,7 @@ public class DomainToResponseProfileTests : IDisposable
         Assert.Equal(DrcMapperTestHost.Resolved(informatieObject), result.Url);
         Assert.Equal(informatieObject.Lock, result.Lock);
         Assert.Equal(informatieObject.Locked, result.Locked);
-        Assert.Equal(informatieObject.InformatieObjectType, result.InformatieObjectType);
+        Assert.Equal(value.InformatieObjectType, result.InformatieObjectType);
         Assert.Equal("MOCKED-UPDATE-INHOUD-URL", result.Inhoud);
         // Ondertekening/Integriteit fields left at their defaults -- CreateOptionalOndertekeningDto/
         // CreateOptionalIntegriteitDto(..., createDefaultWhenEmpty: true) must still return a non-null,
@@ -415,7 +418,7 @@ public class DomainToResponseProfileTests : IDisposable
         var informatieObject = new EnkelvoudigInformatieObject
         {
             Id = Guid.NewGuid(),
-            InformatieObjectType = "https://example.test/informatieobjecttypen/4b",
+            LatestInformatieObjectType = "https://example.test/informatieobjecttypen/4b",
             IndicatieGebruiksrecht = false,
             Locked = true,
             Lock = "lock-token-4b",
@@ -423,6 +426,7 @@ public class DomainToResponseProfileTests : IDisposable
 
         var value = new EnkelvoudigInformatieObjectVersie
         {
+            InformatieObjectType = "https://example.test/informatieobjecttypen/4b",
             Id = Guid.NewGuid(),
             Versie = 2,
             InformatieObject = informatieObject,

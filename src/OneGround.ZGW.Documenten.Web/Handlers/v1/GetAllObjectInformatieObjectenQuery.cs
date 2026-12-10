@@ -65,7 +65,7 @@ class GetAllObjectInformatieObjectenQueryHandler
             // NULL LatestVertrouwelijkheidAanduiding evaluates to UNKNOWN in SQL — row excluded, matching old JOIN behavior.
             query = query.Where(o =>
                 _context.TempInformatieObjectAuthorization.Any(a =>
-                    a.InformatieObjectType == o.InformatieObject.InformatieObjectType
+                    a.InformatieObjectType == o.InformatieObject.LatestInformatieObjectType
                     && (int)o.InformatieObject.LatestVertrouwelijkheidAanduiding.Value <= a.MaximumVertrouwelijkheidAanduiding
                 )
             );

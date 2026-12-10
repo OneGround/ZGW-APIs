@@ -75,7 +75,7 @@ class CreateVerzendingCommandHandler
 
         if (
             !_authorizationContext.IsAuthorized(
-                informatieObject.InformatieObjectType,
+                informatieObject.LatestInformatieObjectType,
                 informatieObject.LatestEnkelvoudigInformatieObjectVersie.Vertrouwelijkheidaanduiding,
                 AuthorizationScopes.Documenten.Update
             )

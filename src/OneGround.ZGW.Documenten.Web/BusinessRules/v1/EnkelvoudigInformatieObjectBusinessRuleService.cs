@@ -119,8 +119,8 @@ public class EnkelvoudigInformatieObjectBusinessRuleService : IEnkelvoudigInform
             /*
             [B] UPDATE (= ADD NEW VERSION) SCENARIO - Er wordt gevalideerd op
                 1. correcte lock waarde
-                2. het informatieobjecttype mag niet gewijzigd worden
-                3. status NIET definitief
+                2. status NIET definitief
+                3. (gewijzigd) informatieobjecttype is geldig (drc-001)
             */
 
             var existing = _context
@@ -179,7 +179,7 @@ public class EnkelvoudigInformatieObjectBusinessRuleService : IEnkelvoudigInform
                 return false;
             }
 
-            // Note: Bijwerken van documenten (drc-010)
+            // Note: Bijwerken van documenten (drc-010). Only the status check remains: the informatieobjecttype may be changed from now on
             if (_applicationConfiguration.IgnoreBusinessRuleDrc010)
             {
                 _logger.LogDebug("Warning: Business-rule DRC-010 is disabled.");
@@ -197,13 +197,14 @@ public class EnkelvoudigInformatieObjectBusinessRuleService : IEnkelvoudigInform
 
                     errors.Add(error);
                 }
-                // Het informatieobjecttype niet gewijzigd wordt
-                else if (existing.InformatieObject.InformatieObjectType != enkelvoudigInformatieObjectVersie.InformatieObject.InformatieObjectType)
-                {
-                    var error = new ValidationError("informatieobjecttype", ErrorCode.UpdateNotAllowed, "Dit veld mag niet gewijzigd worden.");
+            }
 
-                    errors.Add(error);
-                }
+            // Note: The informatieobjecttype may be changed when adding a new version (drc-010 no longer forbids it), so validate the (new) type like on create (drc-001)
+            // TODO: Remove the fallback to InformatieObject.LatestInformatieObjectType when the database is fully migrated (versie.InformatieObjectType is always filled)
+            var existingInformatieObjectType = existing.InformatieObjectType ?? existing.InformatieObject.LatestInformatieObjectType;
+            if (!ignoreInformatieObjectTypeValidation && enkelvoudigInformatieObjectVersie.InformatieObjectType != existingInformatieObjectType)
+            {
+                await ValidateInformatieObjectTypeAsync(enkelvoudigInformatieObjectVersie.InformatieObjectType, errors);
             }
 
             indicatiePutGebruiksRechtenValidionError =
@@ -245,7 +246,7 @@ public class EnkelvoudigInformatieObjectBusinessRuleService : IEnkelvoudigInform
             if (!ignoreInformatieObjectTypeValidation)
             {
                 // Note: Valideren informatieobjecttype op de EnkelvoudigInformatieObject - resource(drc - 001)
-                await ValidateInformatieObjectTypeAsync(enkelvoudigInformatieObjectVersie.InformatieObject.InformatieObjectType, errors);
+                await ValidateInformatieObjectTypeAsync(enkelvoudigInformatieObjectVersie.InformatieObjectType, errors);
             }
         }
 

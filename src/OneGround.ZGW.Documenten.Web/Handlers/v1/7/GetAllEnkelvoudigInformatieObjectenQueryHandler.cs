@@ -410,7 +410,7 @@ class GetAllEnkelvoudigInformatieObjectenQueryHandler
             .Select(g => (MaxVha: g.Key, Types: g.Select(p => p.InformatieObjectType).OrderBy(t => t).ToList()))
             .ToList();
 
-        var iotProp = Expression.Property(param, nameof(EnkelvoudigInformatieObject.InformatieObjectType));
+        var iotProp = Expression.Property(param, nameof(EnkelvoudigInformatieObject.LatestInformatieObjectType));
         var vhaNullable = Expression.Property(param, nameof(EnkelvoudigInformatieObject.LatestVertrouwelijkheidAanduiding));
         var vhaInt = Expression.Convert(Expression.Property(vhaNullable, "Value"), typeof(int));
         var containsMethod = typeof(List<string>).GetMethod(nameof(List<string>.Contains))!;

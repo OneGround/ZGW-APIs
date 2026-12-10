@@ -420,7 +420,7 @@ public class ObjectInformatieObjectBusinessRuleTests
                     InformatieObject = new EnkelvoudigInformatieObject
                     {
                         Id = Guid.Parse("2793aeca-04e9-4b3d-8e63-2fb21a441158"),
-                        InformatieObjectType = string.Empty,
+                        LatestInformatieObjectType = string.Empty,
                         Owner = "000000000",
                     },
                     Object = "/zaken/03018e8e-f8ab-4295-8222-842cf450a2da",

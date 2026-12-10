@@ -194,7 +194,8 @@ public abstract class EnkelvoudigInformatieObjectVersionsBase<THandler> : IClass
                     new EnkelvoudigInformatieObject
                     {
                         Id = new Guid("f50ef517-8f97-4646-8b6e-02899eb80221"),
-                        InformatieObjectType = "http://catalogi.user.local:5011/api/v1/informatieobjecttypen/bddcbdcc-c4ac-45df-984f-eec70134c1d2",
+                        LatestInformatieObjectType =
+                            "http://catalogi.user.local:5011/api/v1/informatieobjecttypen/bddcbdcc-c4ac-45df-984f-eec70134c1d2",
                         EnkelvoudigInformatieObjectVersies = enkelvoudigeInformatieObjectVersies,
                         Owner = "999993653",
                         Lock = "33292",

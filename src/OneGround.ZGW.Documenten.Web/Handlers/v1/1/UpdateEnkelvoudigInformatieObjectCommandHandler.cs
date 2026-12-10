@@ -196,12 +196,23 @@ public class UpdateEnkelvoudigInformatieObjectCommandHandler
         // Note: Vertrouwelijkheidaanduiding van een informatieobject (drc-007) => get from request or get from Catalogi.InformatieObjectType
         await SetVertrouwelijkheidAanduidingAsync(versie);
 
+        // The informatieobjecttype may be changed: the caller must also be authorized for the new type (existing type is checked above)
+        if (
+            versie.InformatieObjectType != existingEnkelvoudigInformatieObject.LatestInformatieObjectType
+            && !_authorizationContext.IsAuthorized(
+                versie.InformatieObjectType,
+                versie.Vertrouwelijkheidaanduiding,
+                AuthorizationScopes.Documenten.Update
+            )
+        )
+        {
+            return new CommandResult<EnkelvoudigInformatieObjectVersie>(null, CommandStatus.Forbidden);
+        }
+
         using (var audittrail = _auditTrailFactory.Create(AuditTrailOptions, currentVersie.LatestInformatieObject.LegacyAuditTrail))
         {
             // Add a new version of the existing EnkelvoudigInformatieObject
             audittrail.SetOld<EnkelvoudigInformatieObjectGetResponseDto>(existingEnkelvoudigInformatieObject);
-
-            var informatieObjectType = versie.InformatieObject.InformatieObjectType;
 
             var indicatieGebruiksrecht = versie.InformatieObject.IndicatieGebruiksrecht;
 
@@ -209,7 +220,6 @@ public class UpdateEnkelvoudigInformatieObjectCommandHandler
             versie.EnkelvoudigInformatieObjectId = request.ExistingEnkelvoudigInformatieObjectId;
             // Clone the EnkelvoudigInformatieObject from previous version
             versie.InformatieObject = existingEnkelvoudigInformatieObject;
-            versie.InformatieObject.InformatieObjectType = informatieObjectType;
             versie.InformatieObject.IndicatieGebruiksrecht = indicatieGebruiksrecht;
 
             // Depending on the specified inhoud and bestandsomvang several ways on how to add documents....
@@ -261,6 +271,8 @@ public class UpdateEnkelvoudigInformatieObjectCommandHandler
             versie.InformatieObject.LatestEnkelvoudigInformatieObjectVersieId = versie.Id;
             versie.InformatieObject.LatestEnkelvoudigInformatieObjectVersie = versie;
             versie.InformatieObject.LatestVertrouwelijkheidAanduiding = versie.Vertrouwelijkheidaanduiding;
+            versie.InformatieObject.LatestInformatieObjectType = versie.InformatieObjectType;
+
             versie.LatestInformatieObject = versie.InformatieObject;
 
             audittrail.SetNew<EnkelvoudigInformatieObjectGetResponseDto>(versie.InformatieObject);

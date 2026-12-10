@@ -986,6 +986,7 @@ public class UpdateEnkelvoudigInformatieObjectVersionsTests
             Inhoud = currentInhoud,
             Bestandsomvang = currentBestandsomvang,
             Versie = 1,
+            InformatieObjectType = "http://catalogi.user.local:5011/api/v1/informatieobjecttypen/bddcbdcc-c4ac-45df-984f-eec70134c1d2",
             Bronorganisatie = "999990482",
             Formaat = "raw",
             Taal = "eng",
@@ -997,7 +998,7 @@ public class UpdateEnkelvoudigInformatieObjectVersionsTests
         {
             Id = new Guid("882ff9a0-d4c8-441c-b9ac-8f3f0f46f5b4"),
             CreationTime = DateTime.UtcNow,
-            InformatieObjectType = "http://catalogi.user.local:5011/api/v1/informatieobjecttypen/bddcbdcc-c4ac-45df-984f-eec70134c1d2",
+            LatestInformatieObjectType = "http://catalogi.user.local:5011/api/v1/informatieobjecttypen/bddcbdcc-c4ac-45df-984f-eec70134c1d2",
             Owner = "999993653",
             Lock = null,
             Locked = false,

@@ -1,0 +1,69 @@
+﻿using Microsoft.EntityFrameworkCore.Migrations;
+
+#nullable disable
+
+namespace OneGround.ZGW.Documenten.DataModel.Migrations
+{
+    /// <inheritdoc />
+    public partial class move_informatieobjecttype_to_versie : Migration
+    {
+        /// <inheritdoc />
+        protected override void Up(MigrationBuilder migrationBuilder)
+        {
+            // Note: PostgreSQL follows a column rename in every index that references it (key and INCLUDE columns), so the covering indexes
+            // t3b_IX_eio_owner_creationtime_id_incl_type_vha, t3b_IX_eio_owner_id_incl_type_latest_vha and t3b_IX_eio_owner_iot_latest_vha
+            // keep working on 'latest_informatieobjecttype' without being dropped/recreated (which would lock the large table).
+            migrationBuilder.RenameColumn(
+                name: "informatieobjecttype",
+                table: "enkelvoudiginformatieobjecten",
+                newName: "latest_informatieobjecttype"
+            );
+
+            // Nullable like latest_vertrouwelijkheidaanduiding: EIO and (latest) versie reference each other, so the EIO is inserted before the versie exists
+            migrationBuilder.AlterColumn<string>(
+                name: "latest_informatieobjecttype",
+                table: "enkelvoudiginformatieobjecten",
+                type: "character varying(200)",
+                maxLength: 200,
+                nullable: true,
+                oldClrType: typeof(string),
+                oldType: "character varying(200)",
+                oldMaxLength: 200
+            );
+
+            // Nullable for now: the data (all versions get the informatieobjecttype of their parent) is migrated by the DataMigrator
+            migrationBuilder.AddColumn<string>(
+                name: "informatieobjecttype",
+                table: "enkelvoudiginformatieobjectversies",
+                type: "character varying(200)",
+                maxLength: 200,
+                nullable: true
+            );
+        }
+
+        /// <inheritdoc />
+        protected override void Down(MigrationBuilder migrationBuilder)
+        {
+            migrationBuilder.DropColumn(name: "informatieobjecttype", table: "enkelvoudiginformatieobjectversies");
+
+            migrationBuilder.AlterColumn<string>(
+                name: "latest_informatieobjecttype",
+                table: "enkelvoudiginformatieobjecten",
+                type: "character varying(200)",
+                maxLength: 200,
+                nullable: false,
+                defaultValue: "",
+                oldClrType: typeof(string),
+                oldType: "character varying(200)",
+                oldMaxLength: 200,
+                oldNullable: true
+            );
+
+            migrationBuilder.RenameColumn(
+                name: "latest_informatieobjecttype",
+                table: "enkelvoudiginformatieobjecten",
+                newName: "informatieobjecttype"
+            );
+        }
+    }
+}

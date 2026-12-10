@@ -59,7 +59,7 @@ public class GetAllGebruiksRechtenQueryHandlerTests
             {
                 Id = rsinBEioId,
                 Owner = RsinB,
-                InformatieObjectType = InformatieObjectTypeX,
+                LatestInformatieObjectType = InformatieObjectTypeX,
                 LatestEnkelvoudigInformatieObjectVersieId = rsinBVersieId,
                 LatestVertrouwelijkheidAanduiding = VertrouwelijkheidAanduiding.openbaar,
                 CatalogusId = Guid.NewGuid(),
@@ -92,7 +92,7 @@ public class GetAllGebruiksRechtenQueryHandlerTests
             {
                 Id = rsinAEioId,
                 Owner = RsinA,
-                InformatieObjectType = InformatieObjectTypeX,
+                LatestInformatieObjectType = InformatieObjectTypeX,
                 LatestVertrouwelijkheidAanduiding = VertrouwelijkheidAanduiding.zeer_geheim,
                 // Deliberately point to RSIN_B's versie to expose the missing owner filter.
                 LatestEnkelvoudigInformatieObjectVersieId = rsinBVersieId,
@@ -185,7 +185,7 @@ public class GetAllGebruiksRechtenQueryHandlerTests
                 {
                     Id = eioId,
                     Owner = rsin,
-                    InformatieObjectType = InformatieObjectTypeX,
+                    LatestInformatieObjectType = InformatieObjectTypeX,
                     LatestVertrouwelijkheidAanduiding = VertrouwelijkheidAanduiding.openbaar,
                     LatestEnkelvoudigInformatieObjectVersieId = versieId,
                     CatalogusId = Guid.NewGuid(),

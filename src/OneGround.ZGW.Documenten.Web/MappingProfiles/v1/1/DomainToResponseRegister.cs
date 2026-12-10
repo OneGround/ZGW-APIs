@@ -39,6 +39,7 @@ public class DomainToResponseRegister : IRegister
             .Ignore(dest => dest.Integriteit)
             // Set below in MapLatestVersieToGetResponse's AfterMapping, invisible to Mapster's static analysis.
             .Ignore(dest => dest.BestandsDelen)
+            .Ignore(dest => dest.InformatieObjectType) // Set in the AfterMapping below (from the version)
             .AfterMapping((src, dest) => MapLatestVersieToGetResponse(src, dest, MapContext.Current.GetService<IEntityUriService>()));
 
         config
@@ -54,7 +55,7 @@ public class DomainToResponseRegister : IRegister
             .Map(dest => dest.Locked, src => src.InformatieObject.Locked)
             .Map(dest => dest.Lock, src => src.InformatieObject.Lock)
             .Ignore(dest => dest.Inhoud)
-            .Map(dest => dest.InformatieObjectType, src => src.InformatieObject.InformatieObjectType)
+            .Map(dest => dest.InformatieObjectType, src => src.InformatieObjectType)
             .AfterMapping((src, dest) => MapDownloadLink(src, dest, MapContext.Current.GetService<IEntityUriService>()));
 
         config
@@ -70,7 +71,7 @@ public class DomainToResponseRegister : IRegister
             .Map(dest => dest.Locked, src => src.InformatieObject.Locked)
             .Map(dest => dest.Lock, src => src.InformatieObject.Lock)
             .Ignore(dest => dest.Inhoud)
-            .Map(dest => dest.InformatieObjectType, src => src.InformatieObject.InformatieObjectType)
+            .Map(dest => dest.InformatieObjectType, src => src.InformatieObjectType)
             .AfterMapping((src, dest) => MapDownloadLink(src, dest, MapContext.Current.GetService<IEntityUriService>()));
 
         // Note: This map is used to merge an existing ENKELVOUDIGINFORMATIEOBJECT(+VERSIE) with the PATCH operation
@@ -97,6 +98,7 @@ public class DomainToResponseRegister : IRegister
             .Ignore(dest => dest.Lock) // Don't merge Lock: the request's own value must be validated, not the one already in the database.
             // Set below in MapLatestVersieToUpdateRequest's AfterMapping, invisible to Mapster's static analysis.
             .Ignore(dest => dest.Bestandsomvang)
+            .Ignore(dest => dest.InformatieObjectType) // Set in the AfterMapping below (from the version)
             .AfterMapping((src, dest) => MapLatestVersieToUpdateRequest(src, dest));
 
         config
@@ -136,7 +138,8 @@ public class DomainToResponseRegister : IRegister
         dest.Ondertekening = EnkelvoudigInformatieObjectVersieMapperHelper.CreateOptionalOndertekeningDto(latestVersion, true);
         dest.Integriteit = EnkelvoudigInformatieObjectVersieMapperHelper.CreateOptionalIntegriteitDto(latestVersion, true);
 
-        dest.InformatieObjectType = latestVersion.LatestInformatieObject.InformatieObjectType;
+        // TODO: Remove the fallback to LatestInformatieObjectType when the database is fully migrated (versie.InformatieObjectType is always filled)
+        dest.InformatieObjectType = latestVersion.InformatieObjectType ?? latestVersion.LatestInformatieObject.LatestInformatieObjectType;
         dest.IndicatieGebruiksrecht = latestVersion.LatestInformatieObject.IndicatieGebruiksrecht;
         dest.Locked = latestVersion.LatestInformatieObject.Locked;
 
@@ -198,7 +201,8 @@ public class DomainToResponseRegister : IRegister
         dest.VerzendDatum = ProfileHelper.StringDateFromDate(latestVersion.VerzendDatum);
         dest.Ondertekening = EnkelvoudigInformatieObjectVersieMapperHelper.CreateOptionalOndertekeningDto(latestVersion, false);
         dest.Integriteit = EnkelvoudigInformatieObjectVersieMapperHelper.CreateOptionalIntegriteitDto(latestVersion, false);
-        dest.InformatieObjectType = latestVersion.LatestInformatieObject.InformatieObjectType;
+        // TODO: Remove the fallback to LatestInformatieObjectType when the database is fully migrated (versie.InformatieObjectType is always filled)
+        dest.InformatieObjectType = latestVersion.InformatieObjectType ?? latestVersion.LatestInformatieObject.LatestInformatieObjectType;
         dest.IndicatieGebruiksrecht = latestVersion.LatestInformatieObject.IndicatieGebruiksrecht;
 
         // Lock is deliberately not set here -- the request's own value must be validated, not the one already stored.

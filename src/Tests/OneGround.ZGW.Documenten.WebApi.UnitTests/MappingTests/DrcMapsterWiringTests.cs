@@ -32,7 +32,7 @@ public class DrcMapsterWiringTests
         using var scope = provider.CreateScope();
         var mapper = scope.ServiceProvider.GetRequiredService<IMapper>();
 
-        var latestInformatieObject = new EnkelvoudigInformatieObject { Id = Guid.NewGuid(), InformatieObjectType = "https://example.test/iot" };
+        var latestInformatieObject = new EnkelvoudigInformatieObject { Id = Guid.NewGuid(), LatestInformatieObjectType = "https://example.test/iot" };
         var latestVersion = new EnkelvoudigInformatieObjectVersie
         {
             Id = Guid.NewGuid(),
@@ -42,7 +42,7 @@ public class DrcMapsterWiringTests
         var source = new EnkelvoudigInformatieObject
         {
             Id = Guid.NewGuid(),
-            InformatieObjectType = "https://example.test/iot",
+            LatestInformatieObjectType = "https://example.test/iot",
             LatestEnkelvoudigInformatieObjectVersie = latestVersion,
         };
 
@@ -131,7 +131,7 @@ public class DrcMapsterWiringTests
         var informatieObject = new EnkelvoudigInformatieObject
         {
             Id = Guid.NewGuid(),
-            InformatieObjectType = "https://example.test/informatieobjecttypen/1",
+            LatestInformatieObjectType = "https://example.test/informatieobjecttypen/1",
         };
 
         informatieObject.LatestEnkelvoudigInformatieObjectVersie = new EnkelvoudigInformatieObjectVersie

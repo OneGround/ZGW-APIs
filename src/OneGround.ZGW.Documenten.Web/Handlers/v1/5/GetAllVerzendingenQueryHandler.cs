@@ -186,7 +186,7 @@ class GetAllVerzendingenQueryHandler
 
         // v.InformatieObject.{InformatieObjectType, LatestVertrouwelijkheidAanduiding}
         var infoObj = Expression.Property(param, nameof(Verzending.InformatieObject));
-        var iotProp = Expression.Property(infoObj, nameof(EnkelvoudigInformatieObject.InformatieObjectType));
+        var iotProp = Expression.Property(infoObj, nameof(EnkelvoudigInformatieObject.LatestInformatieObjectType));
         var vhaNullable = Expression.Property(infoObj, nameof(EnkelvoudigInformatieObject.LatestVertrouwelijkheidAanduiding));
         var vhaInt = Expression.Convert(Expression.Property(vhaNullable, "Value"), typeof(int));
         var containsMethod = typeof(List<string>).GetMethod(nameof(List<string>.Contains))!;

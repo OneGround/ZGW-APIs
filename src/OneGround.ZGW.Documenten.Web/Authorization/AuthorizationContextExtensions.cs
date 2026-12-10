@@ -10,8 +10,10 @@ public static class AuthorizationContextExtensions
 {
     public static bool IsAuthorized(this AuthorizationContext context, EnkelvoudigInformatieObjectVersie informatieObject)
     {
+        // The informatieobjecttype lives on the version (a historic version can have another type than the latest one).
+        // TODO: Remove the fallback to LatestInformatieObjectType when the database is fully migrated (versie.InformatieObjectType is always filled)
         return context.IsAuthorized(
-            informatieObject.InformatieObject.InformatieObjectType,
+            informatieObject.InformatieObjectType ?? informatieObject.InformatieObject.LatestInformatieObjectType,
             informatieObject.Vertrouwelijkheidaanduiding,
             context.RequestedScopes
         );
@@ -20,7 +22,7 @@ public static class AuthorizationContextExtensions
     public static bool IsAuthorized(this AuthorizationContext context, EnkelvoudigInformatieObject informatieObject)
     {
         return context.IsAuthorized(
-            informatieObject.InformatieObjectType,
+            informatieObject.LatestInformatieObjectType,
             informatieObject.LatestEnkelvoudigInformatieObjectVersie.Vertrouwelijkheidaanduiding,
             context.RequestedScopes
         );
@@ -29,7 +31,7 @@ public static class AuthorizationContextExtensions
     public static bool IsAuthorized(this AuthorizationContext context, EnkelvoudigInformatieObject informatieObject, params string[] scopes)
     {
         return context.IsAuthorized(
-            informatieObject.InformatieObjectType,
+            informatieObject.LatestInformatieObjectType,
             informatieObject.LatestEnkelvoudigInformatieObjectVersie.Vertrouwelijkheidaanduiding,
             scopes
         );

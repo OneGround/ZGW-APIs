@@ -60,7 +60,7 @@ public class GetAllVerzendingenQueryHandlerTests
             {
                 Id = rsinAEioId,
                 Owner = RsinA,
-                InformatieObjectType = InformatieObjectTypeX,
+                LatestInformatieObjectType = InformatieObjectTypeX,
                 LatestVertrouwelijkheidAanduiding = VertrouwelijkheidAanduiding.vertrouwelijk,
                 CatalogusId = Guid.NewGuid(),
                 CreationTime = DateTime.UtcNow,
@@ -161,7 +161,7 @@ public class GetAllVerzendingenQueryHandlerTests
                 {
                     Id = eioId,
                     Owner = rsin,
-                    InformatieObjectType = InformatieObjectTypeX,
+                    LatestInformatieObjectType = InformatieObjectTypeX,
                     LatestVertrouwelijkheidAanduiding = VertrouwelijkheidAanduiding.openbaar,
                     LatestEnkelvoudigInformatieObjectVersieId = versieId,
                     CatalogusId = Guid.NewGuid(),
