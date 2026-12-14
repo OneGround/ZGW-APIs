@@ -23,6 +23,7 @@
     </None>
   </ItemGroup>
   <ItemGroup>
+    <ProjectReference Include="..\..\OneGround.ZGW.Documenten.Jobs\ZGW.Documenten.Jobs.csproj" />
     <ProjectReference Include="..\..\OneGround.ZGW.Documenten.WebApi\ZGW.Documenten.WebApi.csproj" />
   </ItemGroup>
 </Project>

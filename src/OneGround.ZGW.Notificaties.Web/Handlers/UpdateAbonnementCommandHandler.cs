@@ -53,6 +53,13 @@ class UpdateAbonnementCommandHandler : ZGWBaseHandler, IRequestHandler<UpdateAbo
             return new CommandResult<Abonnement>(null, CommandStatus.NotFound);
         }
 
+        // The stored auth is sent to the callback, so it must never follow the abonnement to a new callbackUrl.
+        if (request.Abonnement.CallbackUrl != abonnement.CallbackUrl && request.Abonnement.Auth == abonnement.Auth)
+        {
+            var error = new ValidationError("auth", ErrorCode.Required, "Bij het wijzigen van de callbackUrl moet een nieuwe auth worden opgegeven.");
+            return new CommandResult<Abonnement>(null, CommandStatus.ValidationError, error);
+        }
+
         // Clear old AbonnementKanalen...
         abonnement.AbonnementKanalen.Clear();
 
