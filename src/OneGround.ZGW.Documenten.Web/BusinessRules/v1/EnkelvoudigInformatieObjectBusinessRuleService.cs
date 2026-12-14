@@ -9,6 +9,7 @@ using Microsoft.Extensions.Logging;
 using OneGround.ZGW.Catalogi.ServiceAgent.v1._4;
 using OneGround.ZGW.Common.Contracts.v1;
 using OneGround.ZGW.Common.Exceptions;
+using OneGround.ZGW.Common.Web.Helpers;
 using OneGround.ZGW.Documenten.DataModel;
 using OneGround.ZGW.Documenten.Web.Configuration;
 using OneGround.ZGW.Documenten.Web.Services.FileValidation;
@@ -19,7 +20,6 @@ public interface IEnkelvoudigInformatieObjectBusinessRuleService
 {
     Task<bool> ValidateAsync(
         EnkelvoudigInformatieObjectVersie enkelvoudigInformatieObjectVersie,
-        bool ignoreInformatieObjectTypeValidation,
         Guid? existingEnkelvoudigInformatieObjectId,
         bool isPartialUpdate,
         decimal apiVersie,
@@ -54,7 +54,6 @@ public class EnkelvoudigInformatieObjectBusinessRuleService : IEnkelvoudigInform
 
     public async Task<bool> ValidateAsync(
         EnkelvoudigInformatieObjectVersie enkelvoudigInformatieObjectVersie,
-        bool ignoreInformatieObjectTypeValidation,
         Guid? existingEnkelvoudigInformatieObjectId,
         bool isPartialUpdate,
         decimal apiVersie,
@@ -201,10 +200,18 @@ public class EnkelvoudigInformatieObjectBusinessRuleService : IEnkelvoudigInform
 
             // Note: The informatieobjecttype may be changed when adding a new version (drc-010 no longer forbids it), so validate the (new) type like on create (drc-001)
             // TODO: Remove the fallback to InformatieObject.LatestInformatieObjectType when the database is fully migrated (versie.InformatieObjectType is always filled)
-            var existingInformatieObjectType = existing.InformatieObjectType ?? existing.InformatieObject.LatestInformatieObjectType;
-            if (!ignoreInformatieObjectTypeValidation && enkelvoudigInformatieObjectVersie.InformatieObjectType != existingInformatieObjectType)
+            var existingInformatieObjectType = (existing.InformatieObjectType ?? existing.InformatieObject.LatestInformatieObjectType)?.TrimEnd('/');
+            if (enkelvoudigInformatieObjectVersie.InformatieObjectType != existingInformatieObjectType)
             {
-                await ValidateInformatieObjectTypeAsync(enkelvoudigInformatieObjectVersie.InformatieObjectType, errors);
+                // Note: The informatieobjecttype may NOT be changed to one from another catalogus
+                await ValidateInformatieObjectTypeAsync(
+                    enkelvoudigInformatieObjectVersie.InformatieObjectType,
+                    errors,
+                    // Note: Documents without a (known) catalogus can not be compared, so skip the same-catalogus check for those
+                    existing.InformatieObject.CatalogusId == Guid.Empty
+                        ? null
+                        : existing.InformatieObject.CatalogusId
+                );
             }
 
             indicatiePutGebruiksRechtenValidionError =
@@ -243,11 +250,8 @@ public class EnkelvoudigInformatieObjectBusinessRuleService : IEnkelvoudigInform
                 2. publicatie informatieobjecttype -concept moet false zijn
             */
 
-            if (!ignoreInformatieObjectTypeValidation)
-            {
-                // Note: Valideren informatieobjecttype op de EnkelvoudigInformatieObject - resource(drc - 001)
-                await ValidateInformatieObjectTypeAsync(enkelvoudigInformatieObjectVersie.InformatieObjectType, errors);
-            }
+            // Note: Valideren informatieobjecttype op de EnkelvoudigInformatieObject - resource(drc - 001)
+            await ValidateInformatieObjectTypeAsync(enkelvoudigInformatieObjectVersie.InformatieObjectType, errors);
         }
 
         if (indicatiePutGebruiksRechtenValidionError)
@@ -284,7 +288,11 @@ public class EnkelvoudigInformatieObjectBusinessRuleService : IEnkelvoudigInform
         return errors.Count == 0;
     }
 
-    private async Task<bool> ValidateInformatieObjectTypeAsync(string informatieObjectType, List<ValidationError> errors)
+    private async Task<bool> ValidateInformatieObjectTypeAsync(
+        string informatieObjectType,
+        List<ValidationError> errors,
+        Guid? existingCatalogusId = null
+    )
     {
         // Note: Valideren informatieobjecttype op de EnkelvoudigInformatieObject-resource (drc-001)
 
@@ -318,6 +326,18 @@ public class EnkelvoudigInformatieObjectBusinessRuleService : IEnkelvoudigInform
                 string error = $"De URL {informatieObjectType} valt buiten de geldigheidsperiode.";
 
                 errors.Add(new ValidationError("informatieobjecttype", ErrorCode.Invalid, error));
+            }
+
+            // Business rule: the informatieobjecttype of an existing informatieobject may NOT be changed to one from another catalogus
+            if (existingCatalogusId.HasValue && UriHelper.GetResourceId(result.Response.Catalogus) != existingCatalogusId.Value)
+            {
+                errors.Add(
+                    new ValidationError(
+                        "informatieobjecttype",
+                        ErrorCode.UpdateNotAllowed,
+                        "Het informatieobjecttype mag niet gewijzigd worden naar een informatieobjecttype uit een andere catalogus."
+                    )
+                );
             }
         }
 

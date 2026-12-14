@@ -38,7 +38,6 @@ public class EnkelvoudigInformatieObjectBusinessRuleTests
 
         var valid = await svc.ValidateAsync(
             addEnkelvoudigInformatieObjectVersie,
-            ignoreInformatieObjectTypeValidation: true,
             existingEnkelvoudigInformatieObjectId: null,
             isPartialUpdate: false,
             apiVersie: 1.0M,
@@ -71,7 +70,6 @@ public class EnkelvoudigInformatieObjectBusinessRuleTests
 
         var valid = await svc.ValidateAsync(
             addEnkelvoudigInformatieObjectVersie,
-            ignoreInformatieObjectTypeValidation: true,
             existingEnkelvoudigInformatieObjectId: null,
             isPartialUpdate: false,
             apiVersie: 1.0M,
@@ -102,7 +100,6 @@ public class EnkelvoudigInformatieObjectBusinessRuleTests
 
         var valid = await svc.ValidateAsync(
             addEnkelvoudigInformatieObjectVersie,
-            ignoreInformatieObjectTypeValidation: true,
             existingEnkelvoudigInformatieObjectId: existingEnkelvoudigInformatieObjectId,
             isPartialUpdate: true,
             apiVersie: 1.0M,
@@ -145,7 +142,6 @@ public class EnkelvoudigInformatieObjectBusinessRuleTests
 
         var valid = await svc.ValidateAsync(
             addEnkelvoudigInformatieObjectVersie,
-            ignoreInformatieObjectTypeValidation: true,
             existingEnkelvoudigInformatieObjectId: existingEnkelvoudigInformatieObjectId,
             isPartialUpdate: true,
             apiVersie: 1.0M,
@@ -184,7 +180,6 @@ public class EnkelvoudigInformatieObjectBusinessRuleTests
 
         var valid = await svc.ValidateAsync(
             addEnkelvoudigInformatieObjectVersie,
-            ignoreInformatieObjectTypeValidation: true,
             existingEnkelvoudigInformatieObjectId: existingEnkelvoudigInformatieObjectId,
             isPartialUpdate: true,
             apiVersie: 1.0M,
@@ -214,7 +209,6 @@ public class EnkelvoudigInformatieObjectBusinessRuleTests
 
         var valid = await svc.ValidateAsync(
             enkelvoudigInformatieObjectVersie,
-            ignoreInformatieObjectTypeValidation: true,
             existingEnkelvoudigInformatieObjectId: null,
             isPartialUpdate: false,
             apiVersie: 1.0M,
@@ -255,7 +249,6 @@ public class EnkelvoudigInformatieObjectBusinessRuleTests
 
         var valid = await svc.ValidateAsync(
             enkelvoudigInformatieObjectVersie,
-            ignoreInformatieObjectTypeValidation: true,
             existingEnkelvoudigInformatieObjectId: id,
             isPartialUpdate: false,
             apiVersie: 1.0M,
@@ -289,7 +282,6 @@ public class EnkelvoudigInformatieObjectBusinessRuleTests
 
         var valid = await svc.ValidateAsync(
             enkelvoudigInformatieObjectVersie,
-            ignoreInformatieObjectTypeValidation: true,
             existingEnkelvoudigInformatieObjectId: id,
             isPartialUpdate: false,
             apiVersie: 1.0M,
@@ -339,7 +331,6 @@ public class EnkelvoudigInformatieObjectBusinessRuleTests
 
         var valid = await svc.ValidateAsync(
             enkelvoudigInformatieObjectVersie,
-            ignoreInformatieObjectTypeValidation: true,
             existingEnkelvoudigInformatieObjectId: id,
             isPartialUpdate: false,
             apiVersie: 1.0M,
@@ -367,7 +358,6 @@ public class EnkelvoudigInformatieObjectBusinessRuleTests
 
         var valid = await svc.ValidateAsync(
             enkelvoudigInformatieObjectVersie,
-            ignoreInformatieObjectTypeValidation: true,
             existingEnkelvoudigInformatieObjectId: id,
             isPartialUpdate: false,
             apiVersie: 1.0M,
@@ -405,7 +395,6 @@ public class EnkelvoudigInformatieObjectBusinessRuleTests
 
         var valid = await svc.ValidateAsync(
             enkelvoudigInformatieObjectVersie,
-            ignoreInformatieObjectTypeValidation: true,
             existingEnkelvoudigInformatieObjectId: id,
             isPartialUpdate: false,
             apiVersie: 1.0M,
@@ -443,7 +432,6 @@ public class EnkelvoudigInformatieObjectBusinessRuleTests
 
         var valid = await svc.ValidateAsync(
             enkelvoudigInformatieObjectVersie,
-            ignoreInformatieObjectTypeValidation: true,
             existingEnkelvoudigInformatieObjectId: id,
             isPartialUpdate: false,
             apiVersie: 1.0M,
@@ -496,7 +484,6 @@ public class EnkelvoudigInformatieObjectBusinessRuleTests
 
         var valid = await svc.ValidateAsync(
             enkelvoudigInformatieObjectVersie,
-            ignoreInformatieObjectTypeValidation: false,
             existingEnkelvoudigInformatieObjectId: null,
             isPartialUpdate: false,
             apiVersie: 1.0M,
@@ -554,7 +541,6 @@ public class EnkelvoudigInformatieObjectBusinessRuleTests
 
         var valid = await svc.ValidateAsync(
             enkelvoudigInformatieObjectVersie,
-            ignoreInformatieObjectTypeValidation: false,
             existingEnkelvoudigInformatieObjectId: null,
             isPartialUpdate: false,
             apiVersie: 1.0M,
@@ -605,7 +591,6 @@ public class EnkelvoudigInformatieObjectBusinessRuleTests
 
         var valid = await svc.ValidateAsync(
             enkelvoudigInformatieObjectVersie,
-            ignoreInformatieObjectTypeValidation: false,
             existingEnkelvoudigInformatieObjectId: null,
             isPartialUpdate: false,
             apiVersie: 1.0M,
@@ -658,7 +643,6 @@ public class EnkelvoudigInformatieObjectBusinessRuleTests
 
         var valid = await svc.ValidateAsync(
             enkelvoudigInformatieObjectVersie,
-            ignoreInformatieObjectTypeValidation: false,
             existingEnkelvoudigInformatieObjectId: null,
             isPartialUpdate: false,
             apiVersie: 1.0M,
@@ -718,7 +702,6 @@ public class EnkelvoudigInformatieObjectBusinessRuleTests
 
         var valid = await svc.ValidateAsync(
             enkelvoudigInformatieObjectVersie,
-            ignoreInformatieObjectTypeValidation: false,
             existingEnkelvoudigInformatieObjectId: null,
             isPartialUpdate: false,
             apiVersie: 1.0M,
@@ -726,6 +709,89 @@ public class EnkelvoudigInformatieObjectBusinessRuleTests
         );
 
         Assert.True(valid);
+    }
+
+    private const string ExistingInformatieObjectType =
+        "http://catalogi.user.local:5011/api/v1/informatieobjecttypen/bddcbdcc-c4ac-45df-984f-eec70134c1d2";
+    private const string NewInformatieObjectType =
+        "http://catalogi.user.local:5011/api/v1/informatieobjecttypen/47078cf1-5614-430f-ab84-127d7ad1ff0c";
+
+    private static readonly Guid CatalogusDocumentId = new("a1a1a1a1-0000-4000-8000-000000000001");
+    private static readonly Guid LegacyDocumentWithoutCatalogusId = new("a1a1a1a1-0000-4000-8000-000000000002");
+    private static readonly Guid ExistingCatalogusId = new("c4c4c4c4-0000-4000-8000-000000000001");
+
+    [Fact]
+    public async Task Update_With_Changed_InformatieObjectType_In_Same_Catalogus_Should_Be_Valid()
+    {
+        var (valid, errors) = await ValidateTypeChangeAsync(CatalogusDocumentId, newCatalogusId: ExistingCatalogusId);
+
+        Assert.True(valid);
+        Assert.Empty(errors);
+    }
+
+    [Fact]
+    public async Task Update_With_Changed_InformatieObjectType_From_Other_Catalogus_Should_Be_Invalid()
+    {
+        var (valid, errors) = await ValidateTypeChangeAsync(CatalogusDocumentId, newCatalogusId: Guid.NewGuid());
+
+        Assert.False(valid);
+        var error = Assert.Single(errors);
+        Assert.Equal("informatieobjecttype", error.Name);
+        Assert.Equal(ErrorCode.UpdateNotAllowed, error.Code);
+    }
+
+    [Fact]
+    public async Task Update_With_Changed_InformatieObjectType_Of_Document_Without_Catalogus_Should_Be_Valid()
+    {
+        // A (legacy) document without catalogus id can not be compared, so the same-catalogus check is skipped
+        var (valid, errors) = await ValidateTypeChangeAsync(LegacyDocumentWithoutCatalogusId, newCatalogusId: Guid.NewGuid());
+
+        Assert.True(valid);
+        Assert.Empty(errors);
+    }
+
+    private static async Task<(bool Valid, List<ValidationError> Errors)> ValidateTypeChangeAsync(Guid existingDocumentId, Guid newCatalogusId)
+    {
+        var mockCatalogiServiceAgent = new Mock<ICatalogiServiceAgent>();
+        mockCatalogiServiceAgent
+            .Setup(m => m.GetInformatieObjectTypeByUrlAsync(NewInformatieObjectType, null))
+            .ReturnsAsync(
+                new ServiceAgentResponse<InformatieObjectTypeResponseDto>(
+                    new InformatieObjectTypeResponseDto
+                    {
+                        Concept = false,
+                        BeginGeldigheid = DateTime.Today.AddDays(-5).ToShortDateString(),
+                        EindeGeldigheid = DateTime.Today.AddDays(5).ToShortDateString(),
+                        Catalogus = $"http://catalogi.user.local:5011/api/v1/catalogussen/{newCatalogusId}",
+                    }
+                )
+            );
+
+        var svc = await CreateEnkelvoudigInformatieObjectBusinessRuleService(mockCatalogiServiceAgent);
+
+        var versie = new EnkelvoudigInformatieObjectVersie
+        {
+            InformatieObjectType = NewInformatieObjectType,
+            InformatieObject = new EnkelvoudigInformatieObject
+            {
+                LatestInformatieObjectType = ExistingInformatieObjectType,
+                Locked = true,
+                Lock = "e205101a45ab4fb082a35231d63f4151",
+            },
+            Owner = "999993653",
+        };
+
+        var errors = new List<ValidationError>();
+
+        var valid = await svc.ValidateAsync(
+            versie,
+            existingEnkelvoudigInformatieObjectId: existingDocumentId,
+            isPartialUpdate: false,
+            apiVersie: 1.7M,
+            errors
+        );
+
+        return (valid, errors);
     }
 
     private static async Task<DbContextOptions<DrcDbContext>> GetMockedDrcDbContext()
@@ -845,6 +911,34 @@ public class EnkelvoudigInformatieObjectBusinessRuleTests
             }
         );
 
+        // Documents to test changing the informatieobjecttype (same-catalogus rule): one with and one (legacy) without a catalogus id
+        foreach (var (id, catalogusId) in new[] { (CatalogusDocumentId, ExistingCatalogusId), (LegacyDocumentWithoutCatalogusId, Guid.Empty) })
+        {
+            context.EnkelvoudigInformatieObjecten.Add(
+                new EnkelvoudigInformatieObject
+                {
+                    Id = id,
+                    LatestInformatieObjectType = ExistingInformatieObjectType,
+                    CatalogusId = catalogusId,
+                    EnkelvoudigInformatieObjectVersies =
+                    [
+                        new EnkelvoudigInformatieObjectVersie
+                        {
+                            Bronorganisatie = "1234",
+                            Identificatie = $"DOCUMENT-2020-{id.ToString()[^4..]}",
+                            Versie = 1,
+                            Status = Status.in_bewerking,
+                            Taal = string.Empty,
+                            Owner = "999993653",
+                        },
+                    ],
+                    Owner = "999993653",
+                    Locked = true,
+                    Lock = "e205101a45ab4fb082a35231d63f4151",
+                }
+            );
+        }
+
         await context.SaveChangesAsync();
 
         return options;
@@ -857,7 +951,24 @@ public class EnkelvoudigInformatieObjectBusinessRuleTests
     {
         var mockDbContext = new UnitTestDrcDbContext(await GetMockedDrcDbContext());
 
-        mockCatalogiServiceAgent ??= new Mock<ICatalogiServiceAgent>();
+        if (mockCatalogiServiceAgent == null)
+        {
+            // By default every informatieobjecttype is known, published and valid
+            mockCatalogiServiceAgent = new Mock<ICatalogiServiceAgent>();
+            mockCatalogiServiceAgent
+                .Setup(m => m.GetInformatieObjectTypeByUrlAsync(It.IsAny<string>(), null))
+                .ReturnsAsync(
+                    new ServiceAgentResponse<InformatieObjectTypeResponseDto>(
+                        new InformatieObjectTypeResponseDto
+                        {
+                            Concept = false,
+                            BeginGeldigheid = DateTime.Today.AddDays(-5).ToShortDateString(),
+                            EindeGeldigheid = DateTime.Today.AddDays(5).ToShortDateString(),
+                            Catalogus = $"http://catalogi.user.local:5011/api/v1/catalogussen/{Guid.NewGuid()}",
+                        }
+                    )
+                );
+        }
 
         inMemorySettings ??= new Dictionary<string, string> { { "Application:", null } };
 

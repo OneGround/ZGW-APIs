@@ -291,7 +291,7 @@ public class RequestToDomainProfileTests : IDisposable
     }
 
     [Fact]
-    public void UpdateMap_InformatieObjectType_Is_Not_TrimEnd_Slashed()
+    public void UpdateMap_InformatieObjectType_Is_TrimEnd_Slashed()
     {
         // Setup
         var value = UpdateRequestDto();
@@ -300,9 +300,8 @@ public class RequestToDomainProfileTests : IDisposable
         // Act
         var result = _mapper.Map<EnkelvoudigInformatieObjectVersie>(value);
 
-        // Assert: Update-map does NOT trim the trailing slash - this is the deliberate difference
-        // between the Create-map and Update-map InformatieObject construction lambdas.
-        Assert.Equal("https://some-informatieobjecttype/", result.InformatieObjectType);
+        // Assert: the type may be changed on update, so it is normalized like on create (otherwise "x/" would count as a different type than "x")
+        Assert.Equal("https://some-informatieobjecttype", result.InformatieObjectType);
         Assert.Equal(value.Lock, result.InformatieObject.Lock);
     }
 

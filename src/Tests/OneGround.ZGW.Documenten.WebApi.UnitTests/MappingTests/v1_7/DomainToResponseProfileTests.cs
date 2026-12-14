@@ -181,6 +181,19 @@ public class DomainToResponseProfileTests : IDisposable
         Assert.Equal(DrcMapperTestHost.Resolved(versie.InformatieObject), dto.Url);
     }
 
+    [Fact]
+    public void An_update_response_falls_back_on_the_document_informatieobjecttype_when_the_versie_has_none()
+    {
+        // A historic versie that is not yet backfilled has no informatieobjecttype of its own
+        var versie = VersieFor(inhoud: "the-content", bestandsomvang: 11);
+        versie.InformatieObjectType = null;
+        versie.InformatieObject.LatestInformatieObjectType = "https://example.test/informatieobjecttypen/fallback";
+
+        var dto = _mapper.Map<EnkelvoudigInformatieObjectUpdateResponseDto>(versie);
+
+        Assert.Equal("https://example.test/informatieobjecttypen/fallback", dto.InformatieObjectType);
+    }
+
     /// <summary>
     /// The map the PATCH merge reads: an existing entity projected back onto its update-request DTO.
     /// The Lock member is deliberately NOT carried -- the request's own lock value has to be validated,

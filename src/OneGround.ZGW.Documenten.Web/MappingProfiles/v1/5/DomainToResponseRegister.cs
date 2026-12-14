@@ -61,7 +61,7 @@ public class DomainToResponseRegister : IRegister
             .Map(dest => dest.Verschijningsvorm, src => src.Verschijningsvorm)
             .Map(dest => dest.Trefwoorden, src => src.Trefwoorden)
             .Ignore(dest => dest.Inhoud)
-            .Map(dest => dest.InformatieObjectType, src => src.InformatieObjectType)
+            .Map(dest => dest.InformatieObjectType, src => src.InformatieObjectType ?? src.InformatieObject.LatestInformatieObjectType)
             .AfterMapping((src, dest) => MapDownloadLink(src, dest, MapContext.Current.GetService<IEntityUriService>()));
 
         config
@@ -79,7 +79,7 @@ public class DomainToResponseRegister : IRegister
             .Map(dest => dest.Verschijningsvorm, src => src.Verschijningsvorm)
             .Map(dest => dest.Trefwoorden, src => src.Trefwoorden)
             .Ignore(dest => dest.Inhoud)
-            .Map(dest => dest.InformatieObjectType, src => src.InformatieObjectType)
+            .Map(dest => dest.InformatieObjectType, src => src.InformatieObjectType ?? src.InformatieObject.LatestInformatieObjectType)
             .AfterMapping((src, dest) => MapDownloadLink(src, dest, MapContext.Current.GetService<IEntityUriService>()));
 
         // Note: This map is used to merge an existing ENKELVOUDIGINFORMATIEOBJECT(+VERSIE) with the PATCH operation

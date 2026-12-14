@@ -8,7 +8,6 @@ public class ApplicationConfiguration
     public int EnkelvoudigInformatieObjectenPageSize { get; set; } = 100;
     public int VerzendingenPageSize { get; set; } = 100;
     public bool IgnoreBusinessRuleDrc010 { get; set; }
-    public bool IgnoreInformatieObjectTypeValidation { get; set; }
     public bool IgnoreZaakAndBesluitValidation { get; set; }
     public string DefaultDocumentenService { get; set; }
     public int UploadLargeDocumentChunkSizeMB { get; set; } = 128;

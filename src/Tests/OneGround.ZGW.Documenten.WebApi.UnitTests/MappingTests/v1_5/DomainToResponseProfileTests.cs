@@ -583,4 +583,29 @@ public class DomainToResponseProfileTests : IDisposable
         Assert.Equal(value.MijnOverheid, result.MijnOverheid);
         Assert.Equal(value.Telefoonnummer, result.Telefoonnummer);
     }
+
+    [Fact]
+    public void EnkelvoudigInformatieObjectVersie_Maps_To_UpdateResponseDto_InformatieObjectType_Falls_Back_On_Document_When_Versie_Has_None()
+    {
+        // A historic versie that is not yet backfilled has no informatieobjecttype of its own
+        var informatieObject = new EnkelvoudigInformatieObject
+        {
+            Id = Guid.NewGuid(),
+            LatestInformatieObjectType = "https://example.test/informatieobjecttypen/fallback",
+            Locked = true,
+            Lock = "lock-token",
+        };
+
+        var value = new EnkelvoudigInformatieObjectVersie
+        {
+            Id = Guid.NewGuid(),
+            Versie = 1,
+            InformatieObjectType = null,
+            InformatieObject = informatieObject,
+        };
+
+        var result = _mapper.Map<EnkelvoudigInformatieObjectUpdateResponseDto>(value);
+
+        Assert.Equal("https://example.test/informatieobjecttypen/fallback", result.InformatieObjectType);
+    }
 }

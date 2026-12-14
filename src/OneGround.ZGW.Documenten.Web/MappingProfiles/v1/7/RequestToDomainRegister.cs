@@ -163,7 +163,7 @@ public class RequestToDomainRegister : IRegister
             .Map(dest => dest.Status, src => StatusFromString(src.Status))
             .Map(dest => dest.Verschijningsvorm, src => src.Verschijningsvorm)
             .Map(dest => dest.Trefwoorden, src => src.Trefwoorden)
-            .Map(dest => dest.InformatieObjectType, src => src.InformatieObjectType)
+            .Map(dest => dest.InformatieObjectType, src => src.InformatieObjectType == null ? null : src.InformatieObjectType.TrimEnd('/'))
             .Ignore(dest => dest.Versie)
             .Map(dest => dest.Taal, src => ProfileHelper.Convert2letterTo3Letter(src.Taal, ProfileHelper.Taal2letterTo3LetterMap))
             .Ignore(dest => dest.BeginRegistratie)

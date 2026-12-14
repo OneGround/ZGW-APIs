@@ -98,7 +98,6 @@ public class CreateEnkelvoudigInformatieObjectCommandHandler
 
         await _enkelvoudigInformatieObjectBusinessRuleService.ValidateAsync(
             versie,
-            _applicationConfiguration.IgnoreInformatieObjectTypeValidation,
             existingEnkelvoudigInformatieObjectId: null,
             isPartialUpdate: false,
             apiVersie: 1.5M,

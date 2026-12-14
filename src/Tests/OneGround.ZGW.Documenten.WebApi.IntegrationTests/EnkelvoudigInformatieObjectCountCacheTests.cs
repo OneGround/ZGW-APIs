@@ -155,7 +155,7 @@ public class EnkelvoudigInformatieObjectCountCacheTests
                     Id = Guid.NewGuid(),
                     Owner = rsin,
                     CreationTime = now,
-                    InformatieObjectType = iot,
+                    LatestInformatieObjectType = iot,
                     CatalogusId = Guid.NewGuid(),
                     LatestVertrouwelijkheidAanduiding = VertrouwelijkheidAanduiding.openbaar,
                 };
@@ -167,6 +167,7 @@ public class EnkelvoudigInformatieObjectCountCacheTests
                         Id = Guid.NewGuid(),
                         Owner = rsin,
                         CreationTime = now,
+                        InformatieObjectType = iot,
                         Identificatie = $"DOC-{rsin}-{i:D4}",
                         Bronorganisatie = rsin,
                         Titel = title,
@@ -314,7 +315,7 @@ public class EnkelvoudigInformatieObjectCountCacheTests
                 Id = Guid.NewGuid(),
                 Owner = rsin,
                 CreationTime = now,
-                InformatieObjectType = i < typeA ? IotA : IotB,
+                LatestInformatieObjectType = i < typeA ? IotA : IotB,
                 CatalogusId = Guid.NewGuid(),
                 LatestVertrouwelijkheidAanduiding = VertrouwelijkheidAanduiding.openbaar,
             };
@@ -348,7 +349,7 @@ public class EnkelvoudigInformatieObjectCountCacheTests
                 Id = Guid.NewGuid(),
                 Owner = rsin,
                 CreationTime = now,
-                InformatieObjectType = iot,
+                LatestInformatieObjectType = iot,
                 CatalogusId = Guid.NewGuid(),
                 LatestVertrouwelijkheidAanduiding = VertrouwelijkheidAanduiding.openbaar,
             };
@@ -357,6 +358,7 @@ public class EnkelvoudigInformatieObjectCountCacheTests
                 Id = Guid.NewGuid(),
                 Owner = rsin,
                 CreationTime = now,
+                InformatieObjectType = iot,
                 Identificatie = $"DOC-{rsin}-{i:D4}",
                 Bronorganisatie = rsin,
                 Titel = iot == IotA ? $"type-A document {i}" : $"type-B document {i}",

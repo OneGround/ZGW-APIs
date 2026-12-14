@@ -42,7 +42,6 @@ public class TestMocksFixture : IDisposable
         var inMemorySettings = new Dictionary<string, string>
         {
             { "Application:SkipMigrationsAtStartup", "true" },
-            { "Application:IgnoreInformatieObjectTypeValidation", "true" },
             { "Application:IgnoreZaakAndBesluitValidation", "true" },
             { "Application:DontSendNotificaties", "false" },
             { "Application:EnkelvoudigInformatieObjectenPageSize", "50" },
