@@ -44,6 +44,11 @@
       "matchUpdateTypes": ["minor", "patch", "pin", "digest"]
     },
     {
+      "description": "Major updates are not handled by Renovate yet.",
+      "matchUpdateTypes": ["major"],
+      "enabled": false
+    },
+    {
       "description": "Major PostgreSQL upgrades need a data migration.",
       "matchDatasources": ["docker"],
       "matchPackageNames": ["postgres"],
