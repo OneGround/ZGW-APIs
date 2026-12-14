@@ -7,6 +7,7 @@ using OneGround.ZGW.Documenten.Contracts.v1._5;
 using OneGround.ZGW.Documenten.Contracts.v1._5.Requests;
 using OneGround.ZGW.Documenten.Contracts.v1._5.Responses;
 using OneGround.ZGW.Documenten.DataModel;
+using OneGround.ZGW.Documenten.Web.Extensions;
 
 namespace OneGround.ZGW.Documenten.Web.MappingProfiles.v1._5;
 
@@ -61,7 +62,7 @@ public class DomainToResponseRegister : IRegister
             .Map(dest => dest.Verschijningsvorm, src => src.Verschijningsvorm)
             .Map(dest => dest.Trefwoorden, src => src.Trefwoorden)
             .Ignore(dest => dest.Inhoud)
-            .Map(dest => dest.InformatieObjectType, src => src.InformatieObjectType ?? src.InformatieObject.LatestInformatieObjectType)
+            .Map(dest => dest.InformatieObjectType, src => src.EffectiveInformatieObjectType())
             .AfterMapping((src, dest) => MapDownloadLink(src, dest, MapContext.Current.GetService<IEntityUriService>()));
 
         config
@@ -79,7 +80,7 @@ public class DomainToResponseRegister : IRegister
             .Map(dest => dest.Verschijningsvorm, src => src.Verschijningsvorm)
             .Map(dest => dest.Trefwoorden, src => src.Trefwoorden)
             .Ignore(dest => dest.Inhoud)
-            .Map(dest => dest.InformatieObjectType, src => src.InformatieObjectType ?? src.InformatieObject.LatestInformatieObjectType)
+            .Map(dest => dest.InformatieObjectType, src => src.EffectiveInformatieObjectType())
             .AfterMapping((src, dest) => MapDownloadLink(src, dest, MapContext.Current.GetService<IEntityUriService>()));
 
         // Note: This map is used to merge an existing ENKELVOUDIGINFORMATIEOBJECT(+VERSIE) with the PATCH operation
@@ -210,8 +211,7 @@ public class DomainToResponseRegister : IRegister
         dest.Ondertekening = EnkelvoudigInformatieObjectVersieMapperHelper.CreateOptionalOndertekeningDto(latestVersion, true);
         dest.Integriteit = EnkelvoudigInformatieObjectVersieMapperHelper.CreateOptionalIntegriteitDto(latestVersion, true);
 
-        // TODO: Remove the fallback to LatestInformatieObjectType when the database is fully migrated (versie.InformatieObjectType is always filled)
-        dest.InformatieObjectType = latestVersion.InformatieObjectType ?? latestVersion.LatestInformatieObject.LatestInformatieObjectType;
+        dest.InformatieObjectType = latestVersion.EffectiveInformatieObjectType();
         dest.IndicatieGebruiksrecht = latestVersion.LatestInformatieObject.IndicatieGebruiksrecht;
         dest.Locked = latestVersion.LatestInformatieObject.Locked;
 
@@ -280,8 +280,7 @@ public class DomainToResponseRegister : IRegister
         dest.VerzendDatum = ProfileHelper.StringDateFromDate(latestVersion.VerzendDatum);
         dest.Ondertekening = EnkelvoudigInformatieObjectVersieMapperHelper.CreateOptionalOndertekeningDto(latestVersion, false);
         dest.Integriteit = EnkelvoudigInformatieObjectVersieMapperHelper.CreateOptionalIntegriteitDto(latestVersion, false);
-        // TODO: Remove the fallback to LatestInformatieObjectType when the database is fully migrated (versie.InformatieObjectType is always filled)
-        dest.InformatieObjectType = latestVersion.InformatieObjectType ?? latestVersion.LatestInformatieObject.LatestInformatieObjectType;
+        dest.InformatieObjectType = latestVersion.EffectiveInformatieObjectType();
         dest.IndicatieGebruiksrecht = latestVersion.LatestInformatieObject.IndicatieGebruiksrecht;
 
         dest.Verschijningsvorm = latestVersion.Verschijningsvorm;

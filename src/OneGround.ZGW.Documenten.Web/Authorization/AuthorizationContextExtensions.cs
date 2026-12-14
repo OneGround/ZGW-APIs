@@ -3,6 +3,7 @@ using System.Linq;
 using OneGround.ZGW.Common.DataModel;
 using OneGround.ZGW.Common.Web.Authorization;
 using OneGround.ZGW.Documenten.DataModel;
+using OneGround.ZGW.Documenten.Web.Extensions;
 
 namespace OneGround.ZGW.Documenten.Web.Authorization;
 
@@ -11,9 +12,8 @@ public static class AuthorizationContextExtensions
     public static bool IsAuthorized(this AuthorizationContext context, EnkelvoudigInformatieObjectVersie informatieObject)
     {
         // The informatieobjecttype lives on the version (a historic version can have another type than the latest one).
-        // TODO: Remove the fallback to LatestInformatieObjectType when the database is fully migrated (versie.InformatieObjectType is always filled)
         return context.IsAuthorized(
-            informatieObject.InformatieObjectType ?? informatieObject.InformatieObject.LatestInformatieObjectType,
+            informatieObject.EffectiveInformatieObjectType(),
             informatieObject.Vertrouwelijkheidaanduiding,
             context.RequestedScopes
         );

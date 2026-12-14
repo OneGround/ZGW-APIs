@@ -12,6 +12,7 @@ using OneGround.ZGW.Common.Exceptions;
 using OneGround.ZGW.Common.Web.Helpers;
 using OneGround.ZGW.Documenten.DataModel;
 using OneGround.ZGW.Documenten.Web.Configuration;
+using OneGround.ZGW.Documenten.Web.Extensions;
 using OneGround.ZGW.Documenten.Web.Services.FileValidation;
 
 namespace OneGround.ZGW.Documenten.Web.BusinessRules.v1;
@@ -199,8 +200,8 @@ public class EnkelvoudigInformatieObjectBusinessRuleService : IEnkelvoudigInform
             }
 
             // Note: The informatieobjecttype may be changed when adding a new version (drc-010 no longer forbids it), so validate the (new) type like on create (drc-001)
-            // TODO: Remove the fallback to InformatieObject.LatestInformatieObjectType when the database is fully migrated (versie.InformatieObjectType is always filled)
-            var existingInformatieObjectType = (existing.InformatieObjectType ?? existing.InformatieObject.LatestInformatieObjectType)?.TrimEnd('/');
+            // Note: The same definition of the existing type as the handlers use to decide whether the type changed (see GetCurrentInformatieObjectType)
+            var existingInformatieObjectType = existing.GetCurrentInformatieObjectType();
             if (enkelvoudigInformatieObjectVersie.InformatieObjectType != existingInformatieObjectType)
             {
                 // Note: The informatieobjecttype may NOT be changed to one from another catalogus

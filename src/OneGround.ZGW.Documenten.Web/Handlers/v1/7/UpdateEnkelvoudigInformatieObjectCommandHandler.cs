@@ -199,18 +199,9 @@ public class UpdateEnkelvoudigInformatieObjectCommandHandler
         versie.SetLinkToNullWhenInvalid();
         versie.EscapeBestandsNaamWhenInvalid();
 
-        // The informatieobjecttype is stored without trailing slash (an older stored value may still have one)
-        versie.InformatieObjectType = versie.InformatieObjectType?.TrimEnd('/');
-        var existingInformatieObjectType = existingEnkelvoudigInformatieObject.LatestInformatieObjectType?.TrimEnd('/');
-
-        // The informatieobjecttype may be changed: the caller must at least be authorized for the new type. This is checked before the validation
-        // so no information (existence, concept, catalogus) about types the caller has no rights on is leaked by validation errors.
-        var informatieObjectTypeChanged =
-            !string.IsNullOrEmpty(versie.InformatieObjectType) && versie.InformatieObjectType != existingInformatieObjectType;
-        if (
-            informatieObjectTypeChanged
-            && !_authorizationContext.IsAuthorized(versie.InformatieObjectType, null, AuthorizationScopes.Documenten.Update)
-        )
+        // The informatieobjecttype may be changed: the caller must at least be authorized for the new type (checked before the validation)
+        var informatieObjectTypeChanged = IsInformatieObjectTypeChanged(versie, currentVersie, out var existingInformatieObjectType);
+        if (informatieObjectTypeChanged && !IsAuthorizedForNewInformatieObjectType(versie, withVertrouwelijkheidaanduiding: false))
         {
             return new CommandResult<EnkelvoudigInformatieObjectVersie>(null, CommandStatus.Forbidden);
         }
@@ -233,31 +224,14 @@ public class UpdateEnkelvoudigInformatieObjectCommandHandler
         await SetVertrouwelijkheidAanduidingAsync(versie);
 
         // The caller must also be authorized for the new type with the (possibly derived) vertrouwelijkheidaanduiding
-        if (
-            informatieObjectTypeChanged
-            && !_authorizationContext.IsAuthorized(
-                versie.InformatieObjectType,
-                versie.Vertrouwelijkheidaanduiding,
-                AuthorizationScopes.Documenten.Update
-            )
-        )
+        if (informatieObjectTypeChanged && !IsAuthorizedForNewInformatieObjectType(versie, withVertrouwelijkheidaanduiding: true))
         {
             return new CommandResult<EnkelvoudigInformatieObjectVersie>(null, CommandStatus.Forbidden);
         }
 
         if (informatieObjectTypeChanged)
         {
-            // Historic versions that are not yet backfilled have no informatieobjecttype of their own and fall back on the type of the document.
-            // Stamp them with the current type first, so they keep it after the type of the document is changed (saved in the same transaction).
-            var notBackfilledVersies = await _context
-                .EnkelvoudigInformatieObjectVersies.Where(v =>
-                    v.EnkelvoudigInformatieObjectId == existingEnkelvoudigInformatieObject.Id && v.InformatieObjectType == null
-                )
-                .ToListAsync(cancellationToken);
-            foreach (var notBackfilledVersie in notBackfilledVersies)
-            {
-                notBackfilledVersie.InformatieObjectType = existingInformatieObjectType;
-            }
+            await StampNotBackfilledVersiesAsync(_context, existingEnkelvoudigInformatieObject.Id, existingInformatieObjectType, cancellationToken);
         }
 
         using (var audittrail = _auditTrailFactory.Create(AuditTrailOptions, currentVersie.LatestInformatieObject.LegacyAuditTrail))

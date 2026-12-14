@@ -7,6 +7,22 @@ namespace OneGround.ZGW.Documenten.Web.Extensions;
 
 public static class EnkelvoudigInformatieObjectVersieExtension
 {
+    /// <summary>
+    /// The informatieobjecttype a version effectively has: its own, and for a version that is not backfilled yet the one of its document. This is the ONE place
+    /// of that fallback: use it everywhere (authorization, business rules, response mapping) instead of writing the fallback out.
+    /// Precondition: for a version without a type of its own the document (InformatieObject or LatestInformatieObject) must be loaded, otherwise the result is null.
+    /// </summary>
+    // TODO: Remove the fallback to InformatieObject.LatestInformatieObjectType when the database is fully migrated (versie.InformatieObjectType is always filled)
+    public static string EffectiveInformatieObjectType(this EnkelvoudigInformatieObjectVersie versie) =>
+        versie.InformatieObjectType ?? (versie.InformatieObject ?? versie.LatestInformatieObject)?.LatestInformatieObjectType;
+
+    /// <summary>
+    /// The effective informatieobjecttype (see <see cref="EffectiveInformatieObjectType"/>) without trailing slash: used by the handlers and the business
+    /// rules to decide whether an update changes the type.
+    /// </summary>
+    public static string GetCurrentInformatieObjectType(this EnkelvoudigInformatieObjectVersie versie) =>
+        versie.EffectiveInformatieObjectType()?.TrimEnd('/');
+
     public static void SetLinkToNullWhenInvalid(this EnkelvoudigInformatieObjectVersie versie)
     {
         if (!string.IsNullOrEmpty(versie.Link) && !Uri.IsWellFormedUriString(versie.Link, UriKind.Absolute))

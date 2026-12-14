@@ -32,8 +32,8 @@ namespace OneGround.ZGW.Documenten.DataModel.Migrations
             );
 
             // Nullable for now: the data (all versions get the informatieobjecttype of their parent) is NOT backfilled here, because updating this very large
-            // table in one migration transaction is not feasible. It is backfilled in batches by a separate data migration that is run after this schema
-            // migration. Until then the code falls back on latest_informatieobjecttype of the document, and stamps the versions of a document when its type changes.
+            // table in one migration transaction is not feasible. It is backfilled in batches (a commit per batch) by a separate script that is run after this schema
+            // migration: docs/drc/backfill_informatieobjecttype_versies.sql. Until then the code falls back on latest_informatieobjecttype of the document, and stamps the versions of a document when its type changes.
             migrationBuilder.AddColumn<string>(
                 name: "informatieobjecttype",
                 table: "enkelvoudiginformatieobjectversies",
