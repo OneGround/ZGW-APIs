@@ -1,6 +1,8 @@
 using System;
+using System.Linq;
 using System.Threading;
 using System.Threading.Tasks;
+using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.Logging;
 using OneGround.ZGW.Common.Helpers;
@@ -10,7 +12,9 @@ using OneGround.ZGW.Common.Web.Services;
 using OneGround.ZGW.Common.Web.Services.UriServices;
 using OneGround.ZGW.DataAccess;
 using OneGround.ZGW.Documenten.DataModel;
+using OneGround.ZGW.Documenten.Web.Authorization;
 using OneGround.ZGW.Documenten.Web.Configuration;
+using OneGround.ZGW.Documenten.Web.Extensions;
 using OneGround.ZGW.Documenten.Web.Notificaties;
 
 namespace OneGround.ZGW.Documenten.Web.Handlers;
@@ -55,6 +59,58 @@ public abstract class DocumentenBaseHandler<T> : ZGWBaseHandler
         : this(logger, configuration, uriService, authorizationContextAccessor, documentKenmerkenResolver)
     {
         _notificatieService = notificatieService;
+    }
+
+    /// <summary>
+    /// Trims the trailing slash of the (new) informatieobjecttype of the version (it is stored without trailing slash, an older stored value may still have
+    /// one) and determines whether the version changes the informatieobjecttype of the latest version of the document (the same definition as the business rules use).
+    /// </summary>
+    protected static bool IsInformatieObjectTypeChanged(
+        EnkelvoudigInformatieObjectVersie versie,
+        EnkelvoudigInformatieObjectVersie currentVersie,
+        out string existingInformatieObjectType
+    )
+    {
+        versie.InformatieObjectType = versie.InformatieObjectType?.TrimEnd('/');
+        existingInformatieObjectType = currentVersie.GetCurrentInformatieObjectType();
+
+        return !string.IsNullOrEmpty(versie.InformatieObjectType) && versie.InformatieObjectType != existingInformatieObjectType;
+    }
+
+    /// <summary>
+    /// Checks that the caller is authorized (scope Update) for the new informatieobjecttype of a version. Without the vertrouwelijkheidaanduiding it is
+    /// checked before validation, so no information (existence, concept, catalogus) about types the caller has no rights on is leaked by validation errors;
+    /// with it, it is checked again with the (possibly derived) vertrouwelijkheidaanduiding.
+    /// </summary>
+    protected bool IsAuthorizedForNewInformatieObjectType(EnkelvoudigInformatieObjectVersie versie, bool withVertrouwelijkheidaanduiding) =>
+        _authorizationContext.IsAuthorized(
+            versie.InformatieObjectType,
+            withVertrouwelijkheidaanduiding ? versie.Vertrouwelijkheidaanduiding : null,
+            AuthorizationScopes.Documenten.Update
+        );
+
+    // TODO: Remove when the database is fully migrated (all versions have an informatieobjecttype of their own)
+    /// <summary>
+    /// Historic versions that are not yet backfilled have no informatieobjecttype of their own and fall back on the type of the document. Stamp them with the
+    /// current type, so they keep it after the type of the document is changed (saved with the next SaveChanges, so in the same transaction).
+    /// </summary>
+    protected static async Task StampNotBackfilledVersiesAsync(
+        DrcDbContext context,
+        Guid enkelvoudigInformatieObjectId,
+        string existingInformatieObjectType,
+        CancellationToken cancellationToken
+    )
+    {
+        var notBackfilledVersies = await context
+            .EnkelvoudigInformatieObjectVersies.Where(v =>
+                v.EnkelvoudigInformatieObjectId == enkelvoudigInformatieObjectId && v.InformatieObjectType == null
+            )
+            .ToListAsync(cancellationToken);
+
+        foreach (var notBackfilledVersie in notBackfilledVersies)
+        {
+            notBackfilledVersie.InformatieObjectType = existingInformatieObjectType;
+        }
     }
 
     /// <summary>

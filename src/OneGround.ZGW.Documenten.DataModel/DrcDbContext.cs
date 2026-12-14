@@ -123,7 +123,7 @@ public class DrcDbContext : BaseDbContext, IDbContextWithAuditTrail, IDataMigrat
             .HasIndex(e => new
             {
                 e.Owner,
-                e.InformatieObjectType,
+                e.LatestInformatieObjectType,
                 e.LatestVertrouwelijkheidAanduiding,
             })
             .HasDatabaseName("t3b_IX_eio_owner_iot_latest_vha");
@@ -159,7 +159,7 @@ public class DrcDbContext : BaseDbContext, IDbContextWithAuditTrail, IDataMigrat
         modelBuilder
             .Entity<EnkelvoudigInformatieObject>()
             .HasIndex(e => new { e.Owner, e.Id })
-            .IncludeProperties(e => new { e.InformatieObjectType, e.LatestVertrouwelijkheidAanduiding })
+            .IncludeProperties(e => new { e.LatestInformatieObjectType, e.LatestVertrouwelijkheidAanduiding })
             .HasDatabaseName("t3b_IX_eio_owner_id_incl_type_latest_vha");
 
         // Covering index for cursor-based pagination on (CreationTime DESC, Id ASC).
@@ -174,7 +174,7 @@ public class DrcDbContext : BaseDbContext, IDbContextWithAuditTrail, IDataMigrat
                 e.Id,
             })
             .IsDescending(false, true, false)
-            .IncludeProperties(e => new { e.InformatieObjectType, e.LatestVertrouwelijkheidAanduiding })
+            .IncludeProperties(e => new { e.LatestInformatieObjectType, e.LatestVertrouwelijkheidAanduiding })
             .HasDatabaseName("t3b_IX_eio_owner_creationtime_id_incl_type_vha");
 
         // Define 1:N relation between EnkelvoudigInformatieObject and EnkelvoudigInformatieObjectVersie

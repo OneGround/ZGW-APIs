@@ -6,6 +6,7 @@ using OneGround.ZGW.Common.Web.Services.UriServices;
 using OneGround.ZGW.Documenten.Contracts.v1._7.Requests;
 using OneGround.ZGW.Documenten.Contracts.v1._7.Responses;
 using OneGround.ZGW.Documenten.DataModel;
+using OneGround.ZGW.Documenten.Web.Extensions;
 
 namespace OneGround.ZGW.Documenten.Web.MappingProfiles.v1._7;
 
@@ -46,6 +47,7 @@ public class DomainToResponseRegister : IRegister
             .Ignore(dest => dest.InhoudIsVervallen)
             // Populated after mapping by ExpandEngine.ResolveAsync/ResolveListAsync, never by Mapster.
             .Ignore(dest => dest.Expand)
+            .Ignore(dest => dest.InformatieObjectType) // Set in the AfterMapping below (from the version)
             .AfterMapping((src, dest) => MapLatestVersieToGetResponse(src, dest, MapContext.Current.GetService<IEntityUriService>()));
 
         config
@@ -63,7 +65,7 @@ public class DomainToResponseRegister : IRegister
             .Map(dest => dest.Verschijningsvorm, src => src.Verschijningsvorm)
             .Map(dest => dest.Trefwoorden, src => src.Trefwoorden)
             .Ignore(dest => dest.Inhoud)
-            .Map(dest => dest.InformatieObjectType, src => src.InformatieObject.InformatieObjectType)
+            .Map(dest => dest.InformatieObjectType, src => src.EffectiveInformatieObjectType())
             .AfterMapping((src, dest) => MapDownloadLink(src, dest, MapContext.Current.GetService<IEntityUriService>()));
 
         config
@@ -81,7 +83,7 @@ public class DomainToResponseRegister : IRegister
             .Map(dest => dest.Verschijningsvorm, src => src.Verschijningsvorm)
             .Map(dest => dest.Trefwoorden, src => src.Trefwoorden)
             .Ignore(dest => dest.Inhoud)
-            .Map(dest => dest.InformatieObjectType, src => src.InformatieObject.InformatieObjectType)
+            .Map(dest => dest.InformatieObjectType, src => src.EffectiveInformatieObjectType())
             .AfterMapping((src, dest) => MapDownloadLink(src, dest, MapContext.Current.GetService<IEntityUriService>()));
 
         // Note: This map is used to merge an existing ENKELVOUDIGINFORMATIEOBJECT(+VERSIE) with the PATCH operation
@@ -113,6 +115,7 @@ public class DomainToResponseRegister : IRegister
             .Ignore(dest => dest.Verschijningsvorm)
             .Ignore(dest => dest.InhoudIsVervallen)
             .Ignore(dest => dest.Trefwoorden)
+            .Ignore(dest => dest.InformatieObjectType) // Set in the AfterMapping below (from the version)
             .AfterMapping((src, dest) => MapLatestVersieToUpdateRequest(src, dest));
 
         config
@@ -193,7 +196,7 @@ public class DomainToResponseRegister : IRegister
         dest.Ondertekening = EnkelvoudigInformatieObjectVersieMapperHelper.CreateOptionalOndertekeningDto(latestVersion, true);
         dest.Integriteit = EnkelvoudigInformatieObjectVersieMapperHelper.CreateOptionalIntegriteitDto(latestVersion, true);
 
-        dest.InformatieObjectType = latestVersion.LatestInformatieObject.InformatieObjectType;
+        dest.InformatieObjectType = latestVersion.EffectiveInformatieObjectType();
         dest.IndicatieGebruiksrecht = latestVersion.LatestInformatieObject.IndicatieGebruiksrecht;
         dest.Locked = latestVersion.LatestInformatieObject.Locked;
 
@@ -264,7 +267,7 @@ public class DomainToResponseRegister : IRegister
         dest.VerzendDatum = ProfileHelper.StringDateFromDate(latestVersion.VerzendDatum);
         dest.Ondertekening = EnkelvoudigInformatieObjectVersieMapperHelper.CreateOptionalOndertekeningDto(latestVersion, false);
         dest.Integriteit = EnkelvoudigInformatieObjectVersieMapperHelper.CreateOptionalIntegriteitDto(latestVersion, false);
-        dest.InformatieObjectType = latestVersion.LatestInformatieObject.InformatieObjectType;
+        dest.InformatieObjectType = latestVersion.EffectiveInformatieObjectType();
         dest.IndicatieGebruiksrecht = latestVersion.LatestInformatieObject.IndicatieGebruiksrecht;
 
         dest.Verschijningsvorm = latestVersion.Verschijningsvorm;

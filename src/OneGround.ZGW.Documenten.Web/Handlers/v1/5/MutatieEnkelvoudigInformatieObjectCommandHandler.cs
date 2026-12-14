@@ -164,7 +164,7 @@ public abstract class MutatieEnkelvoudigInformatieObjectCommandHandler<T> : Docu
         {
             // This value is guaranteed to be read from the cache (when validation is enabled which is normally the case of course!)
             var informatieObjectType = await _catalogiServiceAgent.GetInformatieObjectTypeByUrlAsync(
-                enkelvoudigInformatieObjectVersie.InformatieObject.InformatieObjectType
+                enkelvoudigInformatieObjectVersie.InformatieObjectType
             );
 
             if (

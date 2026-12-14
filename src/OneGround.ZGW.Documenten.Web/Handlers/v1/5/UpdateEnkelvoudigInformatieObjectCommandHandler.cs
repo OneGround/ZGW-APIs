@@ -178,9 +178,15 @@ public class UpdateEnkelvoudigInformatieObjectCommandHandler
         versie.SetLinkToNullWhenInvalid();
         versie.EscapeBestandsNaamWhenInvalid();
 
+        // The informatieobjecttype may be changed: the caller must at least be authorized for the new type (checked before the validation)
+        var informatieObjectTypeChanged = IsInformatieObjectTypeChanged(versie, currentVersie, out var existingInformatieObjectType);
+        if (informatieObjectTypeChanged && !IsAuthorizedForNewInformatieObjectType(versie, withVertrouwelijkheidaanduiding: false))
+        {
+            return new CommandResult<EnkelvoudigInformatieObjectVersie>(null, CommandStatus.Forbidden);
+        }
+
         await _enkelvoudigInformatieObjectBusinessRuleService.ValidateAsync(
             versie,
-            _applicationConfiguration.IgnoreInformatieObjectTypeValidation,
             request.ExistingEnkelvoudigInformatieObjectId,
             isPartialUpdate,
             apiVersie: 1.5M,
@@ -196,12 +202,21 @@ public class UpdateEnkelvoudigInformatieObjectCommandHandler
         // Note: Vertrouwelijkheidaanduiding van een informatieobject (drc-007) => get from request or get from Catalogi.InformatieObjectType
         await SetVertrouwelijkheidAanduidingAsync(versie);
 
+        // The caller must also be authorized for the new type with the (possibly derived) vertrouwelijkheidaanduiding
+        if (informatieObjectTypeChanged && !IsAuthorizedForNewInformatieObjectType(versie, withVertrouwelijkheidaanduiding: true))
+        {
+            return new CommandResult<EnkelvoudigInformatieObjectVersie>(null, CommandStatus.Forbidden);
+        }
+
+        if (informatieObjectTypeChanged)
+        {
+            await StampNotBackfilledVersiesAsync(_context, existingEnkelvoudigInformatieObject.Id, existingInformatieObjectType, cancellationToken);
+        }
+
         using (var audittrail = _auditTrailFactory.Create(AuditTrailOptions, currentVersie.LatestInformatieObject.LegacyAuditTrail))
         {
             // Add a new version of the existing EnkelvoudigInformatieObject
             audittrail.SetOld<EnkelvoudigInformatieObjectGetResponseDto>(existingEnkelvoudigInformatieObject);
-
-            var informatieObjectType = versie.InformatieObject.InformatieObjectType;
 
             var indicatieGebruiksrecht = versie.InformatieObject.IndicatieGebruiksrecht;
 
@@ -209,7 +224,6 @@ public class UpdateEnkelvoudigInformatieObjectCommandHandler
             versie.EnkelvoudigInformatieObjectId = request.ExistingEnkelvoudigInformatieObjectId;
             // Clone the EnkelvoudigInformatieObject from previous version
             versie.InformatieObject = existingEnkelvoudigInformatieObject;
-            versie.InformatieObject.InformatieObjectType = informatieObjectType;
             versie.InformatieObject.IndicatieGebruiksrecht = indicatieGebruiksrecht;
 
             // Depending on the specified inhoud and bestandsomvang verschillende manieren om documenten toe te voegen....
@@ -261,6 +275,8 @@ public class UpdateEnkelvoudigInformatieObjectCommandHandler
             versie.InformatieObject.LatestEnkelvoudigInformatieObjectVersieId = versie.Id;
             versie.InformatieObject.LatestEnkelvoudigInformatieObjectVersie = versie;
             versie.InformatieObject.LatestVertrouwelijkheidAanduiding = versie.Vertrouwelijkheidaanduiding;
+            versie.InformatieObject.LatestInformatieObjectType = versie.InformatieObjectType;
+
             versie.LatestInformatieObject = versie.InformatieObject;
 
             audittrail.SetNew<EnkelvoudigInformatieObjectGetResponseDto>(versie.InformatieObject);

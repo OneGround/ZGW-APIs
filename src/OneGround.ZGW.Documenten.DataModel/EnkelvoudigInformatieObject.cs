@@ -32,11 +32,6 @@ public class EnkelvoudigInformatieObject : OwnedEntity, IAuditableEntity, IUrlEn
     [Column("modifiedby")]
     public string ModifiedBy { get; set; }
 
-    [Required]
-    [MaxLength(200)]
-    [Column("informatieobjecttype")]
-    public string InformatieObjectType { get; set; }
-
     [Column("indicatiegebruiksrecht")]
     public bool? IndicatieGebruiksrecht { get; set; }
 
@@ -51,6 +46,11 @@ public class EnkelvoudigInformatieObject : OwnedEntity, IAuditableEntity, IUrlEn
 
     [Column("latest_vertrouwelijkheidaanduiding")]
     public VertrouwelijkheidAanduiding? LatestVertrouwelijkheidAanduiding { get; set; }
+
+    // Nullable (like LatestVertrouwelijkheidAanduiding): the circular relation with the latest versie means the EIO is inserted before the versie exists
+    [MaxLength(200)]
+    [Column("latest_informatieobjecttype")]
+    public string LatestInformatieObjectType { get; set; }
 
     public EnkelvoudigInformatieObjectVersie LatestEnkelvoudigInformatieObjectVersie { get; set; }
 

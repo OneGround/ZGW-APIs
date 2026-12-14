@@ -40,7 +40,6 @@ internal static class DrcAuthorizationTestSupport
                 new Dictionary<string, string>
                 {
                     { "Application:SkipMigrationsAtStartup", "true" },
-                    { "Application:IgnoreInformatieObjectTypeValidation", "true" },
                     { "Application:IgnoreZaakAndBesluitValidation", "true" },
                     { "Application:DontSendNotificaties", "true" },
                     { "Application:EnkelvoudigInformatieObjectenPageSize", "50" },
@@ -82,7 +81,7 @@ internal static class DrcAuthorizationTestSupport
             {
                 Id = documentId,
                 Owner = CurrentTenant,
-                InformatieObjectType = informatieObjectType,
+                LatestInformatieObjectType = informatieObjectType,
                 LatestVertrouwelijkheidAanduiding = vertrouwelijkheid,
                 LatestEnkelvoudigInformatieObjectVersieId = versieId,
                 CatalogusId = Guid.NewGuid(),

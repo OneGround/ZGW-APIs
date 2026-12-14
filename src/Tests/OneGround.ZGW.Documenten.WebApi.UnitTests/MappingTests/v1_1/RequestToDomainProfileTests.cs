@@ -130,7 +130,7 @@ public class RequestToDomainProfileTests : IDisposable
         Assert.Equal(value.Integriteit.Datum, result.Integriteit_Datum.Value.ToString("yyyy-MM-dd"));
         // Create-map InformatieObject: InformatieObjectType is TrimEnd('/')'d - source has no trailing slash here,
         // dedicated trim-behavior test below proves the trimming itself.
-        Assert.Equal(value.InformatieObjectType, result.InformatieObject.InformatieObjectType);
+        Assert.Equal(value.InformatieObjectType, result.InformatieObjectType);
     }
 
     [Fact]
@@ -177,11 +177,11 @@ public class RequestToDomainProfileTests : IDisposable
         var result = _mapper.Map<EnkelvoudigInformatieObjectVersie>(value);
 
         // Assert: Create-map trims the trailing slash.
-        Assert.Equal("https://some-informatieobjecttype", result.InformatieObject.InformatieObjectType);
+        Assert.Equal("https://some-informatieobjecttype", result.InformatieObjectType);
     }
 
     [Fact]
-    public void UpdateMap_InformatieObjectType_Is_Not_TrimEnd_Slashed()
+    public void UpdateMap_InformatieObjectType_Is_TrimEnd_Slashed()
     {
         // Setup
         var value = UpdateRequestDto();
@@ -190,9 +190,8 @@ public class RequestToDomainProfileTests : IDisposable
         // Act
         var result = _mapper.Map<EnkelvoudigInformatieObjectVersie>(value);
 
-        // Assert: Update-map does NOT trim the trailing slash - this is the deliberate difference
-        // between the Create-map and Update-map InformatieObject construction lambdas.
-        Assert.Equal("https://some-informatieobjecttype/", result.InformatieObject.InformatieObjectType);
+        // Assert: the type may be changed on update, so it is normalized like on create (otherwise "x/" would count as a different type than "x")
+        Assert.Equal("https://some-informatieobjecttype", result.InformatieObjectType);
         Assert.Equal(value.Lock, result.InformatieObject.Lock);
     }
 

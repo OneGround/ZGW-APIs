@@ -61,10 +61,11 @@ public class CreateEnkelvoudigInformatieObjectVersionsTests : EnkelvoudigInforma
                 Formaat = "raw",
                 Taal = "eng",
                 Vertrouwelijkheidaanduiding = Common.DataModel.VertrouwelijkheidAanduiding.openbaar,
+                InformatieObjectType = "http://catalogi.user.local:5011/api/v1/informatieobjecttypen/7ce6dd03-a386-4771-834c-1f4c4deb0f8f",
                 // Parent EnkelvoudigInformatieObject
                 InformatieObject = new EnkelvoudigInformatieObject
                 {
-                    InformatieObjectType = "http://catalogi.user.local:5011/api/v1/informatieobjecttypen/7ce6dd03-a386-4771-834c-1f4c4deb0f8f",
+                    LatestInformatieObjectType = "http://catalogi.user.local:5011/api/v1/informatieobjecttypen/7ce6dd03-a386-4771-834c-1f4c4deb0f8f",
                 },
             },
         };
@@ -121,10 +122,11 @@ public class CreateEnkelvoudigInformatieObjectVersionsTests : EnkelvoudigInforma
                 Taal = "eng",
                 Vertrouwelijkheidaanduiding = Common.DataModel.VertrouwelijkheidAanduiding.openbaar,
 
+                InformatieObjectType = "http://catalogi.user.local:5011/api/v1/informatieobjecttypen/7ce6dd03-a386-4771-834c-1f4c4deb0f8f",
                 // Parent EnkelvoudigInformatieObject
                 InformatieObject = new EnkelvoudigInformatieObject
                 {
-                    InformatieObjectType = "http://catalogi.user.local:5011/api/v1/informatieobjecttypen/7ce6dd03-a386-4771-834c-1f4c4deb0f8f",
+                    LatestInformatieObjectType = "http://catalogi.user.local:5011/api/v1/informatieobjecttypen/7ce6dd03-a386-4771-834c-1f4c4deb0f8f",
                 },
             },
         };
@@ -171,10 +173,11 @@ public class CreateEnkelvoudigInformatieObjectVersionsTests : EnkelvoudigInforma
                 Formaat = "raw",
                 Taal = "eng",
                 Vertrouwelijkheidaanduiding = Common.DataModel.VertrouwelijkheidAanduiding.openbaar,
+                InformatieObjectType = "http://catalogi.user.local:5011/api/v1/informatieobjecttypen/7ce6dd03-a386-4771-834c-1f4c4deb0f8f",
                 // Parent EnkelvoudigInformatieObject
                 InformatieObject = new EnkelvoudigInformatieObject
                 {
-                    InformatieObjectType = "http://catalogi.user.local:5011/api/v1/informatieobjecttypen/7ce6dd03-a386-4771-834c-1f4c4deb0f8f",
+                    LatestInformatieObjectType = "http://catalogi.user.local:5011/api/v1/informatieobjecttypen/7ce6dd03-a386-4771-834c-1f4c4deb0f8f",
                 },
             },
         };
@@ -228,10 +231,11 @@ public class CreateEnkelvoudigInformatieObjectVersionsTests : EnkelvoudigInforma
                 Formaat = "raw",
                 Taal = "eng",
                 Vertrouwelijkheidaanduiding = Common.DataModel.VertrouwelijkheidAanduiding.openbaar,
+                InformatieObjectType = "http://catalogi.user.local:5011/api/v1/informatieobjecttypen/7ce6dd03-a386-4771-834c-1f4c4deb0f8f",
                 // Parent EnkelvoudigInformatieObject
                 InformatieObject = new EnkelvoudigInformatieObject
                 {
-                    InformatieObjectType = "http://catalogi.user.local:5011/api/v1/informatieobjecttypen/7ce6dd03-a386-4771-834c-1f4c4deb0f8f",
+                    LatestInformatieObjectType = "http://catalogi.user.local:5011/api/v1/informatieobjecttypen/7ce6dd03-a386-4771-834c-1f4c4deb0f8f",
                 },
             },
         };
@@ -305,10 +309,11 @@ public class CreateEnkelvoudigInformatieObjectVersionsTests : EnkelvoudigInforma
                 Taal = "eng",
                 Vertrouwelijkheidaanduiding = Common.DataModel.VertrouwelijkheidAanduiding.openbaar,
 
+                InformatieObjectType = "http://catalogi.user.local:5011/api/v1/informatieobjecttypen/7ce6dd03-a386-4771-834c-1f4c4deb0f8f",
                 // Parent EnkelvoudigInformatieObject
                 InformatieObject = new EnkelvoudigInformatieObject
                 {
-                    InformatieObjectType = "http://catalogi.user.local:5011/api/v1/informatieobjecttypen/7ce6dd03-a386-4771-834c-1f4c4deb0f8f",
+                    LatestInformatieObjectType = "http://catalogi.user.local:5011/api/v1/informatieobjecttypen/7ce6dd03-a386-4771-834c-1f4c4deb0f8f",
                 },
             },
         };
@@ -372,10 +377,11 @@ public class CreateEnkelvoudigInformatieObjectVersionsTests : EnkelvoudigInforma
                 Formaat = "raw",
                 Taal = "eng",
                 Vertrouwelijkheidaanduiding = Common.DataModel.VertrouwelijkheidAanduiding.openbaar,
+                InformatieObjectType = "http://catalogi.user.local:5011/api/v1/informatieobjecttypen/7ce6dd03-a386-4771-834c-1f4c4deb0f8f",
                 // Parent EnkelvoudigInformatieObject
                 InformatieObject = new EnkelvoudigInformatieObject
                 {
-                    InformatieObjectType = "http://catalogi.user.local:5011/api/v1/informatieobjecttypen/7ce6dd03-a386-4771-834c-1f4c4deb0f8f",
+                    LatestInformatieObjectType = "http://catalogi.user.local:5011/api/v1/informatieobjecttypen/7ce6dd03-a386-4771-834c-1f4c4deb0f8f",
                 },
             },
         };
@@ -433,9 +439,10 @@ public class CreateEnkelvoudigInformatieObjectVersionsTests : EnkelvoudigInforma
                 Formaat = "raw",
                 Taal = "eng",
                 Vertrouwelijkheidaanduiding = VertrouwelijkheidAanduiding.intern,
+                InformatieObjectType = "http://catalogi.user.local:5011/api/v1/informatieobjecttypen/7ce6dd03-a386-4771-834c-1f4c4deb0f8f",
                 InformatieObject = new EnkelvoudigInformatieObject
                 {
-                    InformatieObjectType = "http://catalogi.user.local:5011/api/v1/informatieobjecttypen/7ce6dd03-a386-4771-834c-1f4c4deb0f8f",
+                    LatestInformatieObjectType = "http://catalogi.user.local:5011/api/v1/informatieobjecttypen/7ce6dd03-a386-4771-834c-1f4c4deb0f8f",
                 },
             },
         };
@@ -465,9 +472,10 @@ public class CreateEnkelvoudigInformatieObjectVersionsTests : EnkelvoudigInforma
                 Formaat = "raw",
                 Taal = "eng",
                 Vertrouwelijkheidaanduiding = VertrouwelijkheidAanduiding.intern,
+                InformatieObjectType = "http://catalogi.user.local:5011/api/v1/informatieobjecttypen/7ce6dd03-a386-4771-834c-1f4c4deb0f8f",
                 InformatieObject = new EnkelvoudigInformatieObject
                 {
-                    InformatieObjectType = "http://catalogi.user.local:5011/api/v1/informatieobjecttypen/7ce6dd03-a386-4771-834c-1f4c4deb0f8f",
+                    LatestInformatieObjectType = "http://catalogi.user.local:5011/api/v1/informatieobjecttypen/7ce6dd03-a386-4771-834c-1f4c4deb0f8f",
                 },
             },
         };
@@ -477,6 +485,38 @@ public class CreateEnkelvoudigInformatieObjectVersionsTests : EnkelvoudigInforma
         Assert.Equal(CommandStatus.OK, result.Status);
         var savedEio = _mockDbContext.EnkelvoudigInformatieObjecten.Single(e => e.Id == result.Result.InformatieObject.Id);
         Assert.Equal(VertrouwelijkheidAanduiding.intern, savedEio.LatestVertrouwelijkheidAanduiding);
+    }
+
+    [Fact]
+    public async Task CreateV1_7_SetsLatestInformatieObjectType_ToVersieValue()
+    {
+        await SetupMocksAsync();
+
+        var handler = BuildV1_7CreateHandler();
+
+        var command = new CreateV1_7Command
+        {
+            EnkelvoudigInformatieObjectVersie = new EnkelvoudigInformatieObjectVersie
+            {
+                Inhoud = null,
+                Bestandsomvang = 0,
+                Bestandsnaam = "type_test_v1_7.txt",
+                Bronorganisatie = "999990482",
+                Formaat = "raw",
+                Taal = "eng",
+                Vertrouwelijkheidaanduiding = VertrouwelijkheidAanduiding.intern,
+                InformatieObjectType = "http://catalogi.user.local:5011/api/v1/informatieobjecttypen/7ce6dd03-a386-4771-834c-1f4c4deb0f8f",
+                // The (temporary) parent the request mapping creates; the handler fills its latest type from the version
+                InformatieObject = new EnkelvoudigInformatieObject(),
+            },
+        };
+
+        var result = await handler.Handle(command, CancellationToken.None);
+
+        Assert.Equal(CommandStatus.OK, result.Status);
+        var savedEio = _mockDbContext.EnkelvoudigInformatieObjecten.Single(e => e.Id == result.Result.InformatieObject.Id);
+        Assert.Equal(result.Result.InformatieObjectType, savedEio.LatestInformatieObjectType);
+        Assert.False(string.IsNullOrEmpty(savedEio.LatestInformatieObjectType));
     }
 
     [Fact]
@@ -505,9 +545,10 @@ public class CreateEnkelvoudigInformatieObjectVersionsTests : EnkelvoudigInforma
                 InhoudIsVervallen = true,
                 IsGereedVoorPublicatie = true,
                 TonenAanInitiator = true,
+                InformatieObjectType = "http://catalogi.user.local:5011/api/v1/informatieobjecttypen/7ce6dd03-a386-4771-834c-1f4c4deb0f8f",
                 InformatieObject = new EnkelvoudigInformatieObject
                 {
-                    InformatieObjectType = "http://catalogi.user.local:5011/api/v1/informatieobjecttypen/7ce6dd03-a386-4771-834c-1f4c4deb0f8f",
+                    LatestInformatieObjectType = "http://catalogi.user.local:5011/api/v1/informatieobjecttypen/7ce6dd03-a386-4771-834c-1f4c4deb0f8f",
                 },
             },
         };
@@ -542,9 +583,10 @@ public class CreateEnkelvoudigInformatieObjectVersionsTests : EnkelvoudigInforma
                 Formaat = "raw",
                 Taal = "eng",
                 Vertrouwelijkheidaanduiding = VertrouwelijkheidAanduiding.intern,
+                InformatieObjectType = "http://catalogi.user.local:5011/api/v1/informatieobjecttypen/7ce6dd03-a386-4771-834c-1f4c4deb0f8f",
                 InformatieObject = new EnkelvoudigInformatieObject
                 {
-                    InformatieObjectType = "http://catalogi.user.local:5011/api/v1/informatieobjecttypen/7ce6dd03-a386-4771-834c-1f4c4deb0f8f",
+                    LatestInformatieObjectType = "http://catalogi.user.local:5011/api/v1/informatieobjecttypen/7ce6dd03-a386-4771-834c-1f4c4deb0f8f",
                 },
             },
         };
@@ -554,6 +596,38 @@ public class CreateEnkelvoudigInformatieObjectVersionsTests : EnkelvoudigInforma
         Assert.Equal(CommandStatus.OK, result.Status);
         var savedEio = _mockDbContext.EnkelvoudigInformatieObjecten.Single(e => e.Id == result.Result.InformatieObject.Id);
         Assert.Equal(VertrouwelijkheidAanduiding.intern, savedEio.LatestVertrouwelijkheidAanduiding);
+    }
+
+    [Fact]
+    public async Task CreateV1_5_SetsLatestInformatieObjectType_ToVersieValue()
+    {
+        await SetupMocksAsync();
+
+        var handler = BuildV1_5CreateHandler();
+
+        var command = new CreateV1_5Command
+        {
+            EnkelvoudigInformatieObjectVersie = new EnkelvoudigInformatieObjectVersie
+            {
+                Inhoud = null,
+                Bestandsomvang = 0,
+                Bestandsnaam = "type_test_v1_5.txt",
+                Bronorganisatie = "999990482",
+                Formaat = "raw",
+                Taal = "eng",
+                Vertrouwelijkheidaanduiding = VertrouwelijkheidAanduiding.intern,
+                InformatieObjectType = "http://catalogi.user.local:5011/api/v1/informatieobjecttypen/7ce6dd03-a386-4771-834c-1f4c4deb0f8f",
+                // The (temporary) parent the request mapping creates; the handler fills its latest type from the version
+                InformatieObject = new EnkelvoudigInformatieObject(),
+            },
+        };
+
+        var result = await handler.Handle(command, CancellationToken.None);
+
+        Assert.Equal(CommandStatus.OK, result.Status);
+        var savedEio = _mockDbContext.EnkelvoudigInformatieObjecten.Single(e => e.Id == result.Result.InformatieObject.Id);
+        Assert.Equal(result.Result.InformatieObjectType, savedEio.LatestInformatieObjectType);
+        Assert.False(string.IsNullOrEmpty(savedEio.LatestInformatieObjectType));
     }
 
     private CreateEnkelvoudigInformatieObjectCommandHandler CreateHandler()
