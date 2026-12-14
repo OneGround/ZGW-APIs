@@ -54,6 +54,9 @@ internal static class NotificatiesRequests
     public static HttpRequestMessage PartialUpdateAbonnement(Guid id, string auth, string clientId, string rsin) =>
         Create(HttpMethod.Patch, Path(ApiRoutes.Abonnement.Update, id), clientId, rsin, new { auth });
 
+    public static HttpRequestMessage PartialUpdateAbonnement(Guid id, object body, string clientId, string rsin) =>
+        Create(HttpMethod.Patch, Path(ApiRoutes.Abonnement.Update, id), clientId, rsin, body);
+
     public static HttpRequestMessage DeleteAbonnement(Guid id, string clientId, string rsin) =>
         Create(HttpMethod.Delete, Path(ApiRoutes.Abonnement.Delete, id), clientId, rsin);
 

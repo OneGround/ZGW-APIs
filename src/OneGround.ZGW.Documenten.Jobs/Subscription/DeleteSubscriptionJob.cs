@@ -46,7 +46,7 @@ public class DeleteSubscriptionJob : SubscriptionJobBase<DeleteSubscriptionJob>
             var result = await _notificatieServiceAgent.GetAllAbonnementenAsync();
             if (result.Success)
             {
-                var organisationSubscribers = result.Response.Where(a => a.Owner == rsin && IsDocumentListenerSubscription(a.CallbackUrl));
+                var organisationSubscribers = result.Response.Where(a => a.Owner == rsin && IsDocumentListenerSubscription(a.CallbackUrl, rsin));
                 foreach (var subscriber in organisationSubscribers)
                 {
                     var deleteResult = await _notificatieServiceAgent.DeleteAbonnementByIdAsync(subscriber.Id);
