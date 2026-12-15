@@ -1,8 +1,11 @@
 using System;
+using System.Linq;
 using System.Threading.Tasks;
 using FluentValidation;
 using Microsoft.AspNetCore.Mvc.Filters;
+using OneGround.ZGW.Common.Contracts.v1;
 using OneGround.ZGW.Common.Web.Services;
+using OneGround.ZGW.Common.Web.Validations;
 
 namespace OneGround.ZGW.Common.Web.Filters;
 
@@ -45,7 +48,11 @@ public class OneGroundFluentValidationActionFilter : IAsyncActionFilter
             if (result is not { IsValid: false })
                 continue;
 
-            context.Result = _errorResponseBuilder.BadRequest(result);
+            // The standard requires a 404 when an expand parameter is not a valid attribute of the requested resource.
+            // Any other validation error takes precedence, so the caller is told about everything that is wrong with a 400.
+            context.Result = result.Errors.All(e => e.ErrorCode == ErrorCode.InvalidExpandField)
+                ? _errorResponseBuilder.NotFound(result.ToValidationErrors())
+                : _errorResponseBuilder.BadRequest(result);
 
             return;
         }
