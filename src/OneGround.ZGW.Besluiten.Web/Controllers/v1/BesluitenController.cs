@@ -268,6 +268,11 @@ public class BesluitenController : ZGWControllerBase
             return _errorResponseBuilder.NotFound();
         }
 
+        if (resultGet.Status == QueryStatus.Forbidden)
+        {
+            return _errorResponseBuilder.Forbidden();
+        }
+
         BesluitRequestDto mergedBesluitRequest = _requestMerger.MergePartialUpdateToObjectRequest<BesluitRequestDto, Besluit>(
             resultGet.Result,
             partialBesluitRequest
