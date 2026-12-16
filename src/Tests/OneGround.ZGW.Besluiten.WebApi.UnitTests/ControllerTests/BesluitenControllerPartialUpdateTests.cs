@@ -57,7 +57,7 @@ public class BesluitenControllerPartialUpdateTests
             m => m.MergePartialUpdateToObjectRequest<BesluitRequestDto, Besluit>(It.IsAny<Besluit>(), It.IsAny<JObject>()),
             Times.Never
         );
-        validatorService.Verify(v => v.IsValid(It.IsAny<object>(), out It.Ref<ValidationResult>.IsAny), Times.Never);
+        validatorService.Verify(v => v.IsValid(It.IsAny<BesluitRequestDto>(), out It.Ref<ValidationResult>.IsAny), Times.Never);
         mediator.Verify(m => m.Send(It.IsAny<IRequest<CommandResult<Besluit>>>(), It.IsAny<CancellationToken>()), Times.Never);
     }
 }
