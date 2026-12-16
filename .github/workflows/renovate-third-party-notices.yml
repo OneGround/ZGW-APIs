@@ -54,7 +54,7 @@ jobs:
       - name: Detect changes
         id: changes
         run: |
-          if [ -n "$(git status --porcelain --untracked-files=all -- THIRD-PARTY-NOTICES.md third-party-licenses)" ]; then
+          if [ -n "$(git status --porcelain --untracked-files=all -- THIRD-PARTY-NOTICES.md third-party-licenses/nuget)" ]; then
             echo "changed=true" >> "$GITHUB_OUTPUT"
           else
             echo "Third-party notices are up to date."

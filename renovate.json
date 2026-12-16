@@ -44,6 +44,12 @@
       "matchUpdateTypes": ["minor", "patch", "pin", "digest"]
     },
     {
+      "description": "PostgreSQL-licensed packages need a license file saved by hand, see Update-ThirdPartyNotices.ps1.",
+      "groupName": "Npgsql",
+      "matchPackageNames": ["Npgsql*"],
+      "matchUpdateTypes": ["minor", "patch"]
+    },
+    {
       "description": "Major updates are not handled by Renovate yet.",
       "matchUpdateTypes": ["major"],
       "enabled": false
