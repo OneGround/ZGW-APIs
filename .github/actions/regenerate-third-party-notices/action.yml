@@ -1,0 +1,23 @@
+name: 'Regenerate third-party notices'
+description: 'Install the tools and regenerate THIRD-PARTY-NOTICES.md and third-party-licenses/.'
+
+runs:
+  using: 'composite'
+  steps:
+    - name: Setup .NET
+      uses: actions/setup-dotnet@v5
+      with:
+        dotnet-version: 10.0.x
+
+    - name: Install PowerShell
+      uses: PSModule/install-powershell@159c2929fac34e3c7fc55d75e8997fb27fc7f75a # v1.2.0
+      with:
+        Version: 7.6.6
+
+    - name: Install nuget-license
+      shell: bash
+      run: dotnet tool install --global nuget-license --version 4.0.18
+
+    - name: Regenerate notices
+      shell: pwsh
+      run: ./.github/scripts/Update-ThirdPartyNotices.ps1

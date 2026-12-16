@@ -1,0 +1,81 @@
+name: Renovate
+
+on:
+  schedule:
+    - cron: '0 5 * * *'
+  workflow_dispatch:
+    inputs:
+      dry-run:
+        description: Renovate dry run
+        type: choice
+        default: none
+        options:
+          - none
+          - full
+
+permissions:
+  contents: read
+
+concurrency:
+  group: renovate
+  cancel-in-progress: false
+
+jobs:
+  renovate:
+    name: Renovate
+    if: github.repository == 'OneGround/ZGW-APIs'
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+
+    env:
+      RENOVATE_IMAGE: renovate/renovate:45.19.2@sha256:d336f4437be755d01b251d05b8fbf0f88176d9702157a4399079c0ee50c4d386
+
+    steps:
+      - name: Create GitHub App token
+        id: app-token
+        uses: actions/create-github-app-token@v3
+        with:
+          client-id: ${{ vars.RENOVATE_APP_CLIENT_ID }}
+          private-key: ${{ secrets.RENOVATE_APP_PRIVATE_KEY }}
+          permission-contents: write
+          permission-pull-requests: write
+          permission-workflows: write
+          permission-statuses: write
+          permission-checks: read
+
+      - name: Run Renovate
+        env:
+          RENOVATE_TOKEN: ${{ steps.app-token.outputs.token }}
+          RENOVATE_REPOSITORIES: ${{ github.repository }}
+          DRY_RUN: ${{ inputs.dry-run || 'none' }}
+          LOG_DIR: ${{ runner.temp }}/renovate-log
+        run: |
+          set -euo pipefail
+          mkdir -p "$LOG_DIR"
+          chmod 0777 "$LOG_DIR"
+          dry_run_args=()
+          if [ "$DRY_RUN" = "full" ]; then
+            dry_run_args=(-e RENOVATE_DRY_RUN=full)
+          fi
+          # The token is passed as a bare '-e NAME' so its value never appears on the command line.
+          docker run --rm \
+            -v "$LOG_DIR:/renovate-log" \
+            -e RENOVATE_TOKEN \
+            -e RENOVATE_REPOSITORIES \
+            -e RENOVATE_PLATFORM=github \
+            -e RENOVATE_ONBOARDING=false \
+            -e RENOVATE_REQUIRE_CONFIG=required \
+            -e RENOVATE_PLATFORM_COMMIT=enabled \
+            -e RENOVATE_LOG_FILE=/renovate-log/renovate.ndjson \
+            -e RENOVATE_LOG_FILE_LEVEL=info \
+            -e LOG_LEVEL=info \
+            ${dry_run_args[@]+"${dry_run_args[@]}"} \
+            "$RENOVATE_IMAGE"
+
+      - name: Upload Renovate log
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: renovate-log
+          path: ${{ runner.temp }}/renovate-log
+          if-no-files-found: ignore

@@ -1,0 +1,88 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "extends": ["config:recommended"],
+  "dependencyDashboard": { "enabled": false },
+  "enabledManagers": ["nuget", "dockerfile", "docker-compose", "custom.regex"],
+  "ignorePaths": ["**/node_modules/**"],
+  "prConcurrentLimit": 5,
+  "prHourlyLimit": 0,
+  "automerge": false,
+  "platformAutomerge": false,
+  "gitIgnoredAuthors": ["41898282+github-actions[bot]@users.noreply.github.com"],
+  "customManagers": [
+    {
+      "customType": "regex",
+      "managerFilePatterns": ["/^\\.github/workflows/renovate\\.yml$/"],
+      "matchStrings": ["renovate/renovate:(?<currentValue>[^@\\s']+)@(?<currentDigest>sha256:[0-9a-f]{64})"],
+      "datasourceTemplate": "docker",
+      "depNameTemplate": "renovate/renovate"
+    }
+  ],
+  "packageRules": [
+    {
+      "description": "Holds back a new release until it has been public for a while.",
+      "matchDatasources": ["nuget"],
+      "minimumReleaseAge": "3 days"
+    },
+    {
+      "matchPackageNames": ["renovate/renovate"],
+      "schedule": ["before 7am on monday"]
+    },
+    {
+      "groupName": "Serilog",
+      "matchUpdateTypes": ["major"],
+      "matchPackageNames": ["Serilog*"]
+    },
+    {
+      "groupName": "Backend",
+      "matchFileNames": ["src/**"],
+      "matchUpdateTypes": ["minor", "patch", "pin", "digest"]
+    },
+    {
+      "groupName": "Local development",
+      "matchFileNames": ["localdev/**", "getting-started/**", "tools/**"],
+      "matchUpdateTypes": ["minor", "patch", "pin", "digest"]
+    },
+    {
+      "description": "PostgreSQL-licensed packages need a license file saved by hand, see Update-ThirdPartyNotices.ps1.",
+      "groupName": "Npgsql",
+      "matchPackageNames": ["Npgsql*"],
+      "matchUpdateTypes": ["minor", "patch"]
+    },
+    {
+      "description": "Major updates are not handled by Renovate yet.",
+      "matchUpdateTypes": ["major"],
+      "enabled": false
+    },
+    {
+      "description": "Major PostgreSQL upgrades need a data migration.",
+      "matchDatasources": ["docker"],
+      "matchPackageNames": ["postgres"],
+      "matchUpdateTypes": ["major"],
+      "enabled": false
+    },
+    {
+      "description": "A .NET major upgrade also changes the target framework, so it is done by hand.",
+      "extends": ["monorepo:dotnet"],
+      "matchUpdateTypes": ["major"],
+      "enabled": false
+    },
+    {
+      "description": "Npgsql's EF Core provider follows the EF Core major version.",
+      "matchPackageNames": ["Npgsql.EntityFrameworkCore*"],
+      "matchUpdateTypes": ["major"],
+      "enabled": false
+    },
+    {
+      "description": "This project's own images follow the API versions.",
+      "matchDatasources": ["docker"],
+      "matchPackageNames": ["ghcr.io/oneground/**"],
+      "enabled": false
+    },
+    {
+      "description": "Later versions are commercially licensed.",
+      "matchPackageNames": ["MediatR", "MassTransit*"],
+      "enabled": false
+    }
+  ]
+}
