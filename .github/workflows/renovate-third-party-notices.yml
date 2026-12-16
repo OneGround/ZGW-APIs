@@ -24,9 +24,6 @@ jobs:
     outputs:
       changed: ${{ steps.changes.outputs.changed }}
 
-    env:
-      NUGET_LICENSE_VERSION: '4.0.18'
-
     steps:
       - name: Checkout Renovate branch
         uses: actions/checkout@v5
@@ -34,22 +31,8 @@ jobs:
           ref: ${{ github.event.pull_request.head.sha }}
           persist-credentials: false
 
-      - name: Setup .NET
-        uses: actions/setup-dotnet@v5
-        with:
-          dotnet-version: 10.0.x
-
-      - name: Install PowerShell
-        uses: PSModule/install-powershell@159c2929fac34e3c7fc55d75e8997fb27fc7f75a # v1.2.0
-        with:
-          Version: 7.6.6
-
-      - name: Install nuget-license
-        run: dotnet tool install --global nuget-license --version ${{ env.NUGET_LICENSE_VERSION }}
-
       - name: Regenerate notices
-        shell: pwsh
-        run: ./.github/scripts/Update-ThirdPartyNotices.ps1
+        uses: ./.github/actions/regenerate-third-party-notices
 
       - name: Detect changes
         id: changes
