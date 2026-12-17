@@ -94,6 +94,32 @@ public class OneGroundFluentValidationActionFilterTests
         Assert.Equal(ErrorCode.DisabledExpand, Assert.Single(response.InvalidParams.ToList()).Code);
     }
 
+    [Fact]
+    public async Task An_unknown_expand_on_an_operation_with_expand_disabled_is_answered_with_a_404()
+    {
+        // Same rule order as the real query validators: the unknown-field check runs first and stops the cascade,
+        // so the disabled-expand rule never adds a second error that would turn the answer into a 400.
+        var (filter, context) = Create(new CascadedQuery { Expand = "onbekend" });
+
+        await Execute(filter, context);
+
+        var result = Assert.IsType<NotFoundObjectResult>(context.Result);
+        var response = Assert.IsType<ErrorResponse>(result.Value);
+        Assert.Equal(ErrorCode.InvalidExpandField, Assert.Single(response.InvalidParams.ToList()).Code);
+    }
+
+    [Fact]
+    public async Task A_known_expand_on_an_operation_with_expand_disabled_is_still_answered_with_a_400()
+    {
+        var (filter, context) = Create(new CascadedQuery { Expand = "zaaktype" });
+
+        await Execute(filter, context);
+
+        var result = Assert.IsType<BadRequestObjectResult>(context.Result);
+        var response = Assert.IsType<ErrorResponse>(result.Value);
+        Assert.Equal(ErrorCode.DisabledExpand, Assert.Single(response.InvalidParams.ToList()).Code);
+    }
+
     private static (OneGroundFluentValidationActionFilter, ActionExecutingContext) Create(object argument)
     {
         var httpContext = new DefaultHttpContext();
@@ -103,6 +129,7 @@ public class OneGroundFluentValidationActionFilterTests
         var services = new ServiceCollection();
         services.AddSingleton<IValidator<TestQuery>, TestQueryValidator>();
         services.AddSingleton<IValidator<DisabledExpandQuery>, DisabledExpandQueryValidator>();
+        services.AddSingleton<IValidator<CascadedQuery>, CascadedQueryValidator>();
         var serviceProvider = services.BuildServiceProvider();
 
         var actionContext = new ActionContext(httpContext, new RouteData(), new ActionDescriptor());
@@ -143,6 +170,19 @@ public class OneGroundFluentValidationActionFilterTests
         {
             RuleFor(x => x.Naam).NotEmpty();
             RuleFor(x => x.Expand).ExpandsValid(["zaaktype"]);
+        }
+    }
+
+    private class CascadedQuery : IExpandParameter
+    {
+        public string Expand { get; set; }
+    }
+
+    private class CascadedQueryValidator : ZGWValidator<CascadedQuery>
+    {
+        public CascadedQueryValidator()
+        {
+            CascadeRuleFor(x => x.Expand).ExpandsValid(["zaaktype"]).IsExpandEnabled("none");
         }
     }
 
