@@ -201,7 +201,7 @@ public class UpdateEnkelvoudigInformatieObjectCommandHandler
 
         // The informatieobjecttype may be changed: the caller must at least be authorized for the new type (checked before the validation)
         var informatieObjectTypeChanged = IsInformatieObjectTypeChanged(versie, currentVersie, out var existingInformatieObjectType);
-        if (informatieObjectTypeChanged && !IsAuthorizedForNewInformatieObjectType(versie, withVertrouwelijkheidaanduiding: false))
+        if (informatieObjectTypeChanged && !IsAuthorizedForNewInformatieObjectType(versie))
         {
             return new CommandResult<EnkelvoudigInformatieObjectVersie>(null, CommandStatus.Forbidden);
         }
@@ -223,8 +223,8 @@ public class UpdateEnkelvoudigInformatieObjectCommandHandler
         // Note: Vertrouwelijkheidaanduiding van een informatieobject (drc-007) => get from request or get from Catalogi.InformatieObjectType
         await SetVertrouwelijkheidAanduidingAsync(versie);
 
-        // The caller must also be authorized for the new type with the (possibly derived) vertrouwelijkheidaanduiding
-        if (informatieObjectTypeChanged && !IsAuthorizedForNewInformatieObjectType(versie, withVertrouwelijkheidaanduiding: true))
+        // The caller must also be authorized for the new version with the (possibly derived) vertrouwelijkheidaanduiding, also when the type did not change
+        if (!IsAuthorizedForNewVersie(versie, informatieObjectTypeChanged, existingEnkelvoudigInformatieObject))
         {
             return new CommandResult<EnkelvoudigInformatieObjectVersie>(null, CommandStatus.Forbidden);
         }
