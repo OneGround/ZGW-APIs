@@ -37,7 +37,8 @@
         "\\$nugetLicenseVersion = '(?<currentValue>\\d+\\.\\d+\\.\\d+)'"
       ],
       "datasourceTemplate": "nuget",
-      "depNameTemplate": "nuget-license"
+      "depNameTemplate": "nuget-license",
+      "versioningTemplate": "semver"
     }
   ],
   "packageRules": [
