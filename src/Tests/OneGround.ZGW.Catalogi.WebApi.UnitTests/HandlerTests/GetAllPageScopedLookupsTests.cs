@@ -141,16 +141,13 @@ public class GetAllPageScopedLookupsTests
         // 'DEEL' itself is a zaaktype of the catalogus too: only the five that carry the relations are asserted
         var withRelations = all.Where(z => z.Identificatie.StartsWith("ZT")).ToList();
         Assert.Equal(5, withRelations.Count);
-        Assert.All(
-            withRelations,
-            z =>
-            {
-                var besluitType = Assert.Single(z.ZaakTypeBesluitTypen);
-                Assert.Equal("Besluit", besluitType.BesluitType?.Omschrijving);
-                var deelZaakType = Assert.Single(z.ZaakTypeDeelZaakTypen);
-                Assert.Equal("DEEL", deelZaakType.DeelZaakType?.Identificatie);
-            }
-        );
+        Assert.All(withRelations, z =>
+        {
+            var besluitType = Assert.Single(z.ZaakTypeBesluitTypen);
+            Assert.Equal("Besluit", besluitType.BesluitType?.Omschrijving);
+            var deelZaakType = Assert.Single(z.ZaakTypeDeelZaakTypen);
+            Assert.Equal("DEEL", deelZaakType.DeelZaakType?.Identificatie);
+        });
     }
 
     [Fact]
@@ -204,13 +201,10 @@ public class GetAllPageScopedLookupsTests
         }
 
         Assert.Equal(5, all.Count);
-        Assert.All(
-            all,
-            b =>
-            {
-                var relation = Assert.Single(b.BesluitTypeZaakTypen);
-                Assert.Equal("ZT", relation.ZaakType?.Identificatie);
-            }
-        );
+        Assert.All(all, b =>
+        {
+            var relation = Assert.Single(b.BesluitTypeZaakTypen);
+            Assert.Equal("ZT", relation.ZaakType?.Identificatie);
+        });
     }
 }

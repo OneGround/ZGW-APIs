@@ -331,18 +331,15 @@ internal static class IQueryableExtension
         }
 
         return zaaktypen
-            .WhereIf(
-                filter.Status != ConceptStatus.alles,
-                z => filter.Status == ConceptStatus.concept && z.Concept == true || filter.Status == ConceptStatus.definitief && z.Concept == false
+            .WhereIf(filter.Status != ConceptStatus.alles, z =>
+                filter.Status == ConceptStatus.concept && z.Concept == true || filter.Status == ConceptStatus.definitief && z.Concept == false
             )
             .WhereIf(filter.Catalogus != null, z => z.Catalogus.Id == catalogusId)
             .WhereIf(filter.Identificatie != null, z => z.Identificatie == filter.Identificatie)
             .WhereIf(filter.Trefwoorden.Length != 0, z => z.Trefwoorden.Any(x => filter.Trefwoorden.Any(y => y == x)))
-            .WhereIf(
-                filter.DatumGeldigheid.HasValue,
-                z =>
-                    filter.DatumGeldigheid.Value >= z.BeginGeldigheid && !z.EindeGeldigheid.HasValue
-                    || filter.DatumGeldigheid.Value >= z.BeginGeldigheid && filter.DatumGeldigheid.Value <= z.EindeGeldigheid.Value
+            .WhereIf(filter.DatumGeldigheid.HasValue, z =>
+                filter.DatumGeldigheid.Value >= z.BeginGeldigheid && !z.EindeGeldigheid.HasValue
+                || filter.DatumGeldigheid.Value >= z.BeginGeldigheid && filter.DatumGeldigheid.Value <= z.EindeGeldigheid.Value
             );
     }
 }

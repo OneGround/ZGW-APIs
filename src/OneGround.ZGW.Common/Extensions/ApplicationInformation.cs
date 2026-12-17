@@ -19,8 +19,7 @@ public static class ApplicationInformation
         }
 
         var assembly = GetAssembly();
-        _cachedApplicationVersion =
-            assembly.GetCustomAttribute<AssemblyInformationalVersionAttribute>()?.InformationalVersion
+        _cachedApplicationVersion = assembly.GetCustomAttribute<AssemblyInformationalVersionAttribute>()?.InformationalVersion
             ?? assembly.GetName().Version.ToVersionString()
             ?? "1.0.0-localdev";
 

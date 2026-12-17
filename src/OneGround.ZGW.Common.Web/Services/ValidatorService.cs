@@ -23,16 +23,16 @@ public class ValidatorService : IValidatorService
 
     public bool IsValid<T>(T instance, out ValidationResult result)
     {
-        var validator =
-            _serviceProvider.GetService<IValidator<T>>() ?? throw new InvalidOperationException($"IValidator<{typeof(T)}> is not registered.)");
+        var validator = _serviceProvider.GetService<IValidator<T>>()
+            ?? throw new InvalidOperationException($"IValidator<{typeof(T)}> is not registered.)");
         result = validator.Validate(instance);
         return result.IsValid;
     }
 
     public bool IsValid<T>(object instance, out ValidationResult result)
     {
-        var validator =
-            _serviceProvider.GetService<IValidator<T>>() ?? throw new InvalidOperationException($"IValidator<{typeof(T)}> is not registered.)");
+        var validator = _serviceProvider.GetService<IValidator<T>>()
+            ?? throw new InvalidOperationException($"IValidator<{typeof(T)}> is not registered.)");
         if (instance is not JObject objectRequest)
         {
             throw new InvalidOperationException($"{instance} is not JObject");

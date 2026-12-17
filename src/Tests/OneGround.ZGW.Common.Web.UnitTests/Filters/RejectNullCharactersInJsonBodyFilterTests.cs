@@ -130,14 +130,11 @@ public class RejectNullCharactersInJsonBodyFilterTests
     private static async Task<bool> Execute(RejectNullCharactersInJsonBodyFilter filter, ResourceExecutingContext context)
     {
         var nextCalled = false;
-        await filter.OnResourceExecutionAsync(
-            context,
-            () =>
-            {
-                nextCalled = true;
-                return Task.FromResult<ResourceExecutedContext>(null);
-            }
-        );
+        await filter.OnResourceExecutionAsync(context, () =>
+        {
+            nextCalled = true;
+            return Task.FromResult<ResourceExecutedContext>(null);
+        });
         return nextCalled;
     }
 

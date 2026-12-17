@@ -186,28 +186,25 @@ public class SendNotificatiesConsumer : ConsumerBase<SendNotificatiesConsumer>, 
 
     private async Task<List<Abonnement>> GetCachedAbonnementenAsync(string rsin, CancellationToken cancellationToken)
     {
-        return await _memoryCache.GetOrCreate(
-            $"abonnementen_{rsin}",
-            async e =>
-            {
-                e.AbsoluteExpirationRelativeToNow = _applicationOptions.Value.AbonnementenCacheExpirationTime;
+        return await _memoryCache.GetOrCreate($"abonnementen_{rsin}", async e =>
+        {
+            e.AbsoluteExpirationRelativeToNow = _applicationOptions.Value.AbonnementenCacheExpirationTime;
 
-                var dbContext = _serviceProvider.GetRequiredService<NrcDbContext>();
+            var dbContext = _serviceProvider.GetRequiredService<NrcDbContext>();
 
-                var _abonnementen = await dbContext
-                    .Abonnementen.AsNoTracking()
-                    .Where(a => a.Owner == rsin && !a.Blocked)
-                    .Include(a => a.AbonnementKanalen)
-                        .ThenInclude(a => a.Kanaal)
-                    .Include(a => a.AbonnementKanalen)
-                        .ThenInclude(a => a.Filters)
-                    .ToListAsync(cancellationToken);
+            var _abonnementen = await dbContext
+                .Abonnementen.AsNoTracking()
+                .Where(a => a.Owner == rsin && !a.Blocked)
+                .Include(a => a.AbonnementKanalen)
+                    .ThenInclude(a => a.Kanaal)
+                .Include(a => a.AbonnementKanalen)
+                    .ThenInclude(a => a.Filters)
+                .ToListAsync(cancellationToken);
 
-                Logger.LogDebug("{Count} abonnementen retrieved and cached for {Rsin}", _abonnementen.Count, rsin);
+            Logger.LogDebug("{Count} abonnementen retrieved and cached for {Rsin}", _abonnementen.Count, rsin);
 
-                return _abonnementen;
-            }
-        );
+            return _abonnementen;
+        });
     }
 
     private bool Filter(IReadOnlyDictionary<string, string> kenmerken, KeyValuePair<string, string> filter, ref string resolvedKenmerkBronnen)

@@ -85,15 +85,12 @@ internal static class IZaakObjectTypeQueryableExtension
             .WhereIf(filter.ObjectType != null, r => r.ObjectType == filter.ObjectType)
             .WhereIf(filter.RelatieOmschrijving != null, r => r.RelatieOmschrijving == filter.RelatieOmschrijving)
             .WhereIf(filter.DatumBeginGeldigheid.HasValue, z => filter.DatumBeginGeldigheid.Value >= z.BeginGeldigheid)
-            .WhereIf(
-                filter.DatumEindeGeldigheid.HasValue,
-                z => !z.EindeGeldigheid.HasValue || filter.DatumEindeGeldigheid.Value <= z.EindeGeldigheid.Value
+            .WhereIf(filter.DatumEindeGeldigheid.HasValue, z =>
+                !z.EindeGeldigheid.HasValue || filter.DatumEindeGeldigheid.Value <= z.EindeGeldigheid.Value
             )
-            .WhereIf(
-                filter.DatumGeldigheid.HasValue,
-                z =>
-                    filter.DatumGeldigheid.Value >= z.BeginGeldigheid && !z.EindeGeldigheid.HasValue
-                    || filter.DatumGeldigheid.Value >= z.BeginGeldigheid && filter.DatumGeldigheid.Value <= z.EindeGeldigheid.Value
+            .WhereIf(filter.DatumGeldigheid.HasValue, z =>
+                filter.DatumGeldigheid.Value >= z.BeginGeldigheid && !z.EindeGeldigheid.HasValue
+                || filter.DatumGeldigheid.Value >= z.BeginGeldigheid && filter.DatumGeldigheid.Value <= z.EindeGeldigheid.Value
             );
     }
 }

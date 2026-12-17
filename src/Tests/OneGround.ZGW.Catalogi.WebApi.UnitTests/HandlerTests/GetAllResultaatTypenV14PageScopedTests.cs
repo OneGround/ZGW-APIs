@@ -148,13 +148,10 @@ public class GetAllResultaatTypenV14PageScopedTests
         }
 
         Assert.Equal(5, all.Count);
-        Assert.All(
-            all,
-            r =>
-            {
-                Assert.Equal("Besluit", Assert.Single(r.ResultaatTypeBesluitTypen).BesluitType?.Omschrijving);
-                Assert.Equal("Factuur", Assert.Single(r.ResultaatTypeInformatieObjectTypen).InformatieObjectType?.Omschrijving);
-            }
-        );
+        Assert.All(all, r =>
+        {
+            Assert.Equal("Besluit", Assert.Single(r.ResultaatTypeBesluitTypen).BesluitType?.Omschrijving);
+            Assert.Equal("Factuur", Assert.Single(r.ResultaatTypeInformatieObjectTypen).InformatieObjectType?.Omschrijving);
+        });
     }
 }

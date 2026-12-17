@@ -43,9 +43,8 @@ public class ZaakObjectZaakObjectTypeResolver : IExpandResolver<ZaakObjectRespon
             return null;
         }
 
-        return await _zaakObjectTypeCache.GetOrCacheAndGetAsync(
-            $"key_{entity.ZaakObjectType}",
-            async () => (await _catalogiServiceAgent.GetZaakObjectTypeByUrlAsync(entity.ZaakObjectType)).Response
+        return await _zaakObjectTypeCache.GetOrCacheAndGetAsync($"key_{entity.ZaakObjectType}", async () =>
+            (await _catalogiServiceAgent.GetZaakObjectTypeByUrlAsync(entity.ZaakObjectType)).Response
         );
     }
 }

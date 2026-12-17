@@ -252,19 +252,16 @@ internal static class IQueryableExtension
             .WhereIf(filter.Uuid__in.Any(), z => filter.Uuid__in.Contains(z.Id))
             .WhereIf(filter.Zaaktype__in.Any(), z => filter.Zaaktype__in.Contains(z.Zaaktype))
             .WhereIf(filter.Bronorganisatie__in.Any(), z => filter.Bronorganisatie__in.Contains(z.Bronorganisatie))
-            .WhereIf(
-                filter.Archiefactiedatum__isnull.HasValue,
-                z =>
-                    (filter.Archiefactiedatum__isnull.Value && z.Archiefactiedatum == null)
-                    || (!filter.Archiefactiedatum__isnull.Value && z.Archiefactiedatum != null)
+            .WhereIf(filter.Archiefactiedatum__isnull.HasValue, z =>
+                (filter.Archiefactiedatum__isnull.Value && z.Archiefactiedatum == null)
+                || (!filter.Archiefactiedatum__isnull.Value && z.Archiefactiedatum != null)
             )
             .WhereIf(filter.Registratiedatum != null, z => z.Registratiedatum == filter.Registratiedatum)
             .WhereIf(filter.Einddatum != null, z => z.Einddatum == filter.Einddatum)
             .WhereIf(filter.Einddatum__gt != null, z => z.Einddatum > filter.Einddatum__gt)
             .WhereIf(filter.Einddatum__lt != null, z => z.Einddatum < filter.Einddatum__lt)
-            .WhereIf(
-                filter.Einddatum__isnull.HasValue,
-                z => (filter.Einddatum__isnull.Value && z.Einddatum == null) || (!filter.Einddatum__isnull.Value && z.Einddatum != null)
+            .WhereIf(filter.Einddatum__isnull.HasValue, z =>
+                (filter.Einddatum__isnull.Value && z.Einddatum == null) || (!filter.Einddatum__isnull.Value && z.Einddatum != null)
             )
             .WhereIf(filter.Registratiedatum__gt != null, z => z.Registratiedatum > filter.Registratiedatum__gt)
             .WhereIf(filter.Registratiedatum__lt != null, z => z.Registratiedatum < filter.Registratiedatum__lt)
@@ -277,70 +274,53 @@ internal static class IQueryableExtension
             .WhereIf(filter.Rol__betrokkeneType != null, z => z.ZaakRollen.Any(r => r.BetrokkeneType == filter.Rol__betrokkeneType))
             .WhereIf(filter.Rol__betrokkene != null, z => z.ZaakRollen.Any(r => r.Betrokkene == filter.Rol__betrokkene))
             .WhereIf(filter.Rol__omschrijvingGeneriek != null, z => z.ZaakRollen.Any(r => r.OmschrijvingGeneriek == filter.Rol__omschrijvingGeneriek))
-            .WhereIf(
-                filter.MaximaleVertrouwelijkheidaanduiding != null,
-                z => z.VertrouwelijkheidAanduiding <= filter.MaximaleVertrouwelijkheidaanduiding
+            .WhereIf(filter.MaximaleVertrouwelijkheidaanduiding != null, z =>
+                z.VertrouwelijkheidAanduiding <= filter.MaximaleVertrouwelijkheidaanduiding
             )
-            .WhereIf(
-                bsnHashes != null,
-                z =>
-                    z.ZaakRollen.Any(r => r.BetrokkeneType == BetrokkeneType.natuurlijk_persoon && bsnHashes.Contains(r.NatuurlijkPersoon.InpBsnHash))
+            .WhereIf(bsnHashes != null, z =>
+                z.ZaakRollen.Any(r => r.BetrokkeneType == BetrokkeneType.natuurlijk_persoon && bsnHashes.Contains(r.NatuurlijkPersoon.InpBsnHash))
             )
-            .WhereIf(
-                filter.Rol__betrokkeneIdentificatie__natuurlijkPersoon__anpIdentificatie != null,
-                z =>
-                    z.ZaakRollen.Any(r =>
-                        r.BetrokkeneType == BetrokkeneType.natuurlijk_persoon
-                        && r.NatuurlijkPersoon.AnpIdentificatie == filter.Rol__betrokkeneIdentificatie__natuurlijkPersoon__anpIdentificatie
-                    )
+            .WhereIf(filter.Rol__betrokkeneIdentificatie__natuurlijkPersoon__anpIdentificatie != null, z =>
+                z.ZaakRollen.Any(r =>
+                    r.BetrokkeneType == BetrokkeneType.natuurlijk_persoon
+                    && r.NatuurlijkPersoon.AnpIdentificatie == filter.Rol__betrokkeneIdentificatie__natuurlijkPersoon__anpIdentificatie
+                )
             )
-            .WhereIf(
-                filter.Rol__betrokkeneIdentificatie__natuurlijkPersoon__inpA_nummer != null,
-                z =>
-                    z.ZaakRollen.Any(r =>
-                        r.BetrokkeneType == BetrokkeneType.natuurlijk_persoon
-                        && r.NatuurlijkPersoon.InpANummer == filter.Rol__betrokkeneIdentificatie__natuurlijkPersoon__inpA_nummer
-                    )
+            .WhereIf(filter.Rol__betrokkeneIdentificatie__natuurlijkPersoon__inpA_nummer != null, z =>
+                z.ZaakRollen.Any(r =>
+                    r.BetrokkeneType == BetrokkeneType.natuurlijk_persoon
+                    && r.NatuurlijkPersoon.InpANummer == filter.Rol__betrokkeneIdentificatie__natuurlijkPersoon__inpA_nummer
+                )
             )
-            .WhereIf(
-                filter.Rol__betrokkeneIdentificatie__nietNatuurlijkPersoon__innNnpId != null,
-                z =>
-                    z.ZaakRollen.Any(r =>
-                        r.BetrokkeneType == BetrokkeneType.niet_natuurlijk_persoon
-                        && r.NietNatuurlijkPersoon.InnNnpId == filter.Rol__betrokkeneIdentificatie__nietNatuurlijkPersoon__innNnpId
-                    )
+            .WhereIf(filter.Rol__betrokkeneIdentificatie__nietNatuurlijkPersoon__innNnpId != null, z =>
+                z.ZaakRollen.Any(r =>
+                    r.BetrokkeneType == BetrokkeneType.niet_natuurlijk_persoon
+                    && r.NietNatuurlijkPersoon.InnNnpId == filter.Rol__betrokkeneIdentificatie__nietNatuurlijkPersoon__innNnpId
+                )
             )
-            .WhereIf(
-                filter.Rol__betrokkeneIdentificatie__nietNatuurlijkPersoon__annIdentificatie != null,
-                z =>
-                    z.ZaakRollen.Any(r =>
-                        r.BetrokkeneType == BetrokkeneType.niet_natuurlijk_persoon
-                        && r.NietNatuurlijkPersoon.AnnIdentificatie == filter.Rol__betrokkeneIdentificatie__nietNatuurlijkPersoon__annIdentificatie
-                    )
+            .WhereIf(filter.Rol__betrokkeneIdentificatie__nietNatuurlijkPersoon__annIdentificatie != null, z =>
+                z.ZaakRollen.Any(r =>
+                    r.BetrokkeneType == BetrokkeneType.niet_natuurlijk_persoon
+                    && r.NietNatuurlijkPersoon.AnnIdentificatie == filter.Rol__betrokkeneIdentificatie__nietNatuurlijkPersoon__annIdentificatie
+                )
             )
-            .WhereIf(
-                filter.Rol__betrokkeneIdentificatie__vestiging__vestigingsNummer != null,
-                z =>
-                    z.ZaakRollen.Any(r =>
-                        r.BetrokkeneType == BetrokkeneType.vestiging
-                        && r.Vestiging.VestigingsNummer == filter.Rol__betrokkeneIdentificatie__vestiging__vestigingsNummer
-                    )
+            .WhereIf(filter.Rol__betrokkeneIdentificatie__vestiging__vestigingsNummer != null, z =>
+                z.ZaakRollen.Any(r =>
+                    r.BetrokkeneType == BetrokkeneType.vestiging
+                    && r.Vestiging.VestigingsNummer == filter.Rol__betrokkeneIdentificatie__vestiging__vestigingsNummer
+                )
             )
-            .WhereIf(
-                filter.Rol__betrokkeneIdentificatie__medewerker__identificatie != null,
-                z =>
-                    z.ZaakRollen.Any(r =>
-                        r.BetrokkeneType == BetrokkeneType.medewerker
-                        && r.Medewerker.Identificatie == filter.Rol__betrokkeneIdentificatie__medewerker__identificatie
-                    )
+            .WhereIf(filter.Rol__betrokkeneIdentificatie__medewerker__identificatie != null, z =>
+                z.ZaakRollen.Any(r =>
+                    r.BetrokkeneType == BetrokkeneType.medewerker
+                    && r.Medewerker.Identificatie == filter.Rol__betrokkeneIdentificatie__medewerker__identificatie
+                )
             )
-            .WhereIf(
-                filter.Rol__betrokkeneIdentificatie__organisatorischeEenheid__identificatie != null,
-                z =>
-                    z.ZaakRollen.Any(r =>
-                        r.BetrokkeneType == BetrokkeneType.organisatorische_eenheid
-                        && r.OrganisatorischeEenheid.Identificatie == filter.Rol__betrokkeneIdentificatie__organisatorischeEenheid__identificatie
-                    )
+            .WhereIf(filter.Rol__betrokkeneIdentificatie__organisatorischeEenheid__identificatie != null, z =>
+                z.ZaakRollen.Any(r =>
+                    r.BetrokkeneType == BetrokkeneType.organisatorische_eenheid
+                    && r.OrganisatorischeEenheid.Identificatie == filter.Rol__betrokkeneIdentificatie__organisatorischeEenheid__identificatie
+                )
             );
     }
 

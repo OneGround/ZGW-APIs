@@ -35,9 +35,8 @@ public class ResultaatResultaatTypeResolver : IExpandResolver<ResultaatResponseD
         IReadOnlySet<string> requestedPaths
     )
     {
-        return await _resultaattypeCache.GetOrCacheAndGetAsync(
-            $"key_{entity.ResultaatType}",
-            async () => (await _catalogiServiceAgent.GetResultaatTypeByUrlAsync(entity.ResultaatType)).Response
+        return await _resultaattypeCache.GetOrCacheAndGetAsync($"key_{entity.ResultaatType}", async () =>
+            (await _catalogiServiceAgent.GetResultaatTypeByUrlAsync(entity.ResultaatType)).Response
         );
     }
 }

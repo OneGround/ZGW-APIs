@@ -67,34 +67,29 @@ public class Startup
 
         services.AddZGWDbContext<ZrcDbContext>(Configuration);
 
-        services.AddZGWApi(
-            "Zaken",
-            Configuration,
-            Api.LatestVersion_1_7,
-            c =>
+        services.AddZGWApi("Zaken", Configuration, Api.LatestVersion_1_7, c =>
+        {
+            c.NewtonsoftJsonOptions = (o) =>
             {
-                c.NewtonsoftJsonOptions = (o) =>
-                {
-                    o.SerializerSettings.Converters.Add(new Contracts.v1.Converters.ZaakObjectRequestDtoJsonConverter());
-                    o.SerializerSettings.Converters.Add(new Contracts.v1.Converters.ZaakRolRequestDtoJsonConverter());
-                    o.SerializerSettings.Converters.Add(new Contracts.v1._5.Converters.ZaakObjectRequestDtoJsonConverter());
-                    o.SerializerSettings.Converters.Add(new Contracts.v1._5.Converters.ZaakRolRequestDtoJsonConverter());
-                    o.SerializerSettings.Converters.Add(new GeometryJsonConverter());
-                };
+                o.SerializerSettings.Converters.Add(new Contracts.v1.Converters.ZaakObjectRequestDtoJsonConverter());
+                o.SerializerSettings.Converters.Add(new Contracts.v1.Converters.ZaakRolRequestDtoJsonConverter());
+                o.SerializerSettings.Converters.Add(new Contracts.v1._5.Converters.ZaakObjectRequestDtoJsonConverter());
+                o.SerializerSettings.Converters.Add(new Contracts.v1._5.Converters.ZaakRolRequestDtoJsonConverter());
+                o.SerializerSettings.Converters.Add(new GeometryJsonConverter());
+            };
 
-                c.SwaggerGenOptions = (o) =>
-                {
-                    o.OperationFilter<RequiresAcceptCrsHeaderOperationFilter>();
-                    o.OperationFilter<RequiresContentCrsHeaderOperationFilter>();
-                    o.OperationFilter<IfNoneMatchHeaderOperationFilter>();
-                    o.OperationFilter<RemoveApiVersionHeaderOperationFilter>();
-                    o.OperationFilter<ExpandQueryOperationFilter>();
-                    o.OperationFilter<DeprecatedOperationFilter>();
-                };
+            c.SwaggerGenOptions = (o) =>
+            {
+                o.OperationFilter<RequiresAcceptCrsHeaderOperationFilter>();
+                o.OperationFilter<RequiresContentCrsHeaderOperationFilter>();
+                o.OperationFilter<IfNoneMatchHeaderOperationFilter>();
+                o.OperationFilter<RemoveApiVersionHeaderOperationFilter>();
+                o.OperationFilter<ExpandQueryOperationFilter>();
+                o.OperationFilter<DeprecatedOperationFilter>();
+            };
 
-                c.ApiServiceSettings.RegisterSharedAudittrailHandlers = true;
-            }
-        );
+            c.ApiServiceSettings.RegisterSharedAudittrailHandlers = true;
+        });
 
         services.AddOneGroundHealthChecks().AddRedisCheck();
 
@@ -134,15 +129,11 @@ public class Startup
             x.UsingRabbitMq(
                 (bus, conf) =>
                 {
-                    conf.Host(
-                        _rabbitMqConfiguration.HostName,
-                        _rabbitMqConfiguration.VirtualHost,
-                        h =>
-                        {
-                            h.Username(_rabbitMqConfiguration.UserName);
-                            h.Password(_rabbitMqConfiguration.Password);
-                        }
-                    );
+                    conf.Host(_rabbitMqConfiguration.HostName, _rabbitMqConfiguration.VirtualHost, h =>
+                    {
+                        h.Username(_rabbitMqConfiguration.UserName);
+                        h.Password(_rabbitMqConfiguration.Password);
+                    });
                     conf.UseSendFilter(typeof(BatchIdSendingFilter<>), bus);
                     conf.UsePublishFilter(typeof(BatchIdPublishFilter<>), bus);
                 }

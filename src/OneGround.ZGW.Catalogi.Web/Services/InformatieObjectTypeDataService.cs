@@ -287,17 +287,14 @@ static class IQueryableInformatieObjectTypeExtension
         }
 
         return informatieobjecttypen
-            .WhereIf(
-                filter.Status != ConceptStatus.alles,
-                i => filter.Status == ConceptStatus.concept && i.Concept == true || filter.Status == ConceptStatus.definitief && i.Concept == false
+            .WhereIf(filter.Status != ConceptStatus.alles, i =>
+                filter.Status == ConceptStatus.concept && i.Concept == true || filter.Status == ConceptStatus.definitief && i.Concept == false
             )
             .WhereIf(filter.Omschrijving != null, i => i.Omschrijving == filter.Omschrijving)
             .WhereIf(filter.Catalogus != null, i => i.Catalogus.Id == catalogusId)
-            .WhereIf(
-                filter.DatumGeldigheid.HasValue,
-                i =>
-                    filter.DatumGeldigheid.Value >= i.BeginGeldigheid && !i.EindeGeldigheid.HasValue
-                    || filter.DatumGeldigheid.Value >= i.BeginGeldigheid && filter.DatumGeldigheid.Value <= i.EindeGeldigheid.Value
+            .WhereIf(filter.DatumGeldigheid.HasValue, i =>
+                filter.DatumGeldigheid.Value >= i.BeginGeldigheid && !i.EindeGeldigheid.HasValue
+                || filter.DatumGeldigheid.Value >= i.BeginGeldigheid && filter.DatumGeldigheid.Value <= i.EindeGeldigheid.Value
             );
     }
 }

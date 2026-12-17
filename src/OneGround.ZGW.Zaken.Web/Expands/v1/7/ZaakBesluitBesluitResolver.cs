@@ -41,9 +41,8 @@ public class ZaakBesluitBesluitResolver : IExpandResolver<ZaakBesluitResponseDto
     {
         // Note: once per request and url (the user-authenticated agent has no cache of its own). Only an exception is not kept; a response that is
         // not a success is, so every caller must handle it as below (403/404 => nothing to expand, anything else => the request fails).
-        var result = await _besluitCache.GetOrCacheAndGetAsync(
-            $"besluit_{entity.Besluit}",
-            () => _besluitenServiceAgent.GetBesluitByUrlAsync(entity.Besluit)
+        var result = await _besluitCache.GetOrCacheAndGetAsync($"besluit_{entity.Besluit}", () =>
+            _besluitenServiceAgent.GetBesluitByUrlAsync(entity.Besluit)
         );
 
         if (!result.Success || result.Response == null)

@@ -61,9 +61,8 @@ public class ZaakInformatieObjectStatusResolver : IExpandResolver<ZaakInformatie
 
         // Note: several documents are filed at the same status, and GetZaakStatusQuery also loads all documents of the zaak: once per request
         var statusId = UriHelper.GetResourceId(entity.Status);
-        var result = await _statusCache.GetOrCacheAndGetAsync(
-            $"status_{statusId}",
-            () => _mediator.Send(new Handlers.v1._5.GetZaakStatusQuery { Id = statusId })
+        var result = await _statusCache.GetOrCacheAndGetAsync($"status_{statusId}", () =>
+            _mediator.Send(new Handlers.v1._5.GetZaakStatusQuery { Id = statusId })
         );
 
         if (!ExpandQueryStatus.IsAvailable(result.Status, Path))

@@ -113,9 +113,8 @@ public class ZakenCountCacheTests
         Assert.Equal(0, r.results);
         var entry = Assert.Single(entries);
         Assert.Contains(expectedHash, entry.Toelichting);
-        Assert.DoesNotContain(
-            context.AuditTrailDeltas.AsEnumerable().Where(a => a.ApplicatieId == client),
-            a => (a.ActieWeergave + a.Toelichting + a.ResourceUrl + a.ResourceWeergave + a.DeltaJson).Contains(BsnWithoutZaken)
+        Assert.DoesNotContain(context.AuditTrailDeltas.AsEnumerable().Where(a => a.ApplicatieId == client), a =>
+            (a.ActieWeergave + a.Toelichting + a.ResourceUrl + a.ResourceWeergave + a.DeltaJson).Contains(BsnWithoutZaken)
         );
     }
 

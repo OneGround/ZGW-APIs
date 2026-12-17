@@ -42,9 +42,8 @@ public class EnkelvoudigInformatieObjectInformatieObjectTypeResolver : IExpandRe
         IReadOnlySet<string> requestedPaths
     )
     {
-        return await _informatieobjecttypeCache.GetOrCacheAndGetAsync(
-            $"key_{entity.InformatieObjectType}",
-            async () => (await _catalogiServiceAgent.GetInformatieObjectTypeByUrlAsync(entity.InformatieObjectType)).Response
+        return await _informatieobjecttypeCache.GetOrCacheAndGetAsync($"key_{entity.InformatieObjectType}", async () =>
+            (await _catalogiServiceAgent.GetInformatieObjectTypeByUrlAsync(entity.InformatieObjectType)).Response
         );
     }
 }

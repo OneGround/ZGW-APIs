@@ -62,11 +62,9 @@ public class ZaakInformatieObjectenQueryParametersValidatorTests
         var services = new ServiceCollection();
         services.AddValidatorsFromAssembly(typeof(ZaakInformatieObjectenQueryParametersValidator).Assembly);
 
-        Assert.Contains(
-            services,
-            d =>
-                d.ServiceType == typeof(IValidator<GetAllZaakInformatieObjectenQueryParameters>)
-                && d.ImplementationType == typeof(ZaakInformatieObjectenQueryParametersValidator)
+        Assert.Contains(services, d =>
+            d.ServiceType == typeof(IValidator<GetAllZaakInformatieObjectenQueryParameters>)
+            && d.ImplementationType == typeof(ZaakInformatieObjectenQueryParametersValidator)
         );
     }
 }

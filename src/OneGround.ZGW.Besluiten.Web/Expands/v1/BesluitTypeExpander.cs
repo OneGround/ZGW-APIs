@@ -30,36 +30,30 @@ public class BesluitTypeExpander : IObjectExpander<string>
     {
         object error = null;
 
-        var besluitTypeDto = await _besluitTypeCache.GetOrCacheAndGetAsync(
-            $"key_{besluitType}",
-            async () =>
+        var besluitTypeDto = await _besluitTypeCache.GetOrCacheAndGetAsync($"key_{besluitType}", async () =>
+        {
+            var besluitTypeResponse = await _catalogiServiceAgent.GetBesluitTypeByUrlAsync(besluitType);
+            if (!besluitTypeResponse.Success)
             {
-                var besluitTypeResponse = await _catalogiServiceAgent.GetBesluitTypeByUrlAsync(besluitType);
-                if (!besluitTypeResponse.Success)
-                {
-                    error = ExpandError.Create(besluitTypeResponse.Error);
-                    return null;
-                }
-                return besluitTypeResponse.Response;
+                error = ExpandError.Create(besluitTypeResponse.Error);
+                return null;
             }
-        );
+            return besluitTypeResponse.Response;
+        });
 
         if (expandLookup.ContainsAnyOf(ExpandQueries.BesluitType_Catalogus) && besluitTypeDto != null)
         {
-            var catalogusDto = await _catalogusCache.GetOrCacheAndGetAsync(
-                $"key_{besluitTypeDto.Catalogus}",
-                async () =>
-                {
-                    var catalogusResponse = await _catalogiServiceAgent.GetCatalogusAsync(besluitTypeDto.Catalogus);
+            var catalogusDto = await _catalogusCache.GetOrCacheAndGetAsync($"key_{besluitTypeDto.Catalogus}", async () =>
+            {
+                var catalogusResponse = await _catalogiServiceAgent.GetCatalogusAsync(besluitTypeDto.Catalogus);
 
-                    if (!catalogusResponse.Success)
-                    {
-                        error = ExpandError.Create(catalogusResponse.Error);
-                        return null;
-                    }
-                    return catalogusResponse.Response;
+                if (!catalogusResponse.Success)
+                {
+                    error = ExpandError.Create(catalogusResponse.Error);
+                    return null;
                 }
-            );
+                return catalogusResponse.Response;
+            });
 
             var besluitTypeDtoExpanded = DtoExpander.Merge(
                 besluitTypeDto,

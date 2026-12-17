@@ -469,8 +469,7 @@ public class CephDocumentServices : IDocumentService
     {
         var key = "CephDocumentServicesSettings";
 
-        var settings =
-            configuration.GetSection(key).Get<CephDocumentServicesSettings>()
+        var settings = configuration.GetSection(key).Get<CephDocumentServicesSettings>()
             ?? throw new InvalidOperationException($"{key} section not found in appsettings.");
         return settings;
     }

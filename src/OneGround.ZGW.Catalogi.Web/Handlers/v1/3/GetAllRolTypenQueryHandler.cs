@@ -68,20 +68,16 @@ internal static class IRolTypeQueryableExtension
         }
 
         return roltypen
-            .WhereIf(
-                filter.Status != ConceptStatus.alles,
-                r =>
-                    filter.Status == ConceptStatus.concept && r.ZaakType.Concept == true
-                    || filter.Status == ConceptStatus.definitief && r.ZaakType.Concept == false
+            .WhereIf(filter.Status != ConceptStatus.alles, r =>
+                filter.Status == ConceptStatus.concept && r.ZaakType.Concept == true
+                || filter.Status == ConceptStatus.definitief && r.ZaakType.Concept == false
             )
             .WhereIf(filter.ZaakType != null, r => r.ZaakType.Id == zaakTypeId)
             .WhereIf(filter.ZaaktypeIdentificatie != null, r => r.ZaakType.Identificatie == filter.ZaaktypeIdentificatie)
             .WhereIf(filter.OmschrijvingGeneriek.HasValue, r => r.OmschrijvingGeneriek == filter.OmschrijvingGeneriek)
-            .WhereIf(
-                filter.DatumGeldigheid.HasValue,
-                z =>
-                    filter.DatumGeldigheid.Value >= z.BeginGeldigheid && !z.EindeGeldigheid.HasValue
-                    || filter.DatumGeldigheid.Value >= z.BeginGeldigheid && filter.DatumGeldigheid.Value <= z.EindeGeldigheid.Value
+            .WhereIf(filter.DatumGeldigheid.HasValue, z =>
+                filter.DatumGeldigheid.Value >= z.BeginGeldigheid && !z.EindeGeldigheid.HasValue
+                || filter.DatumGeldigheid.Value >= z.BeginGeldigheid && filter.DatumGeldigheid.Value <= z.EindeGeldigheid.Value
             );
     }
 }

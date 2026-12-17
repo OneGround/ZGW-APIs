@@ -49,17 +49,16 @@ public sealed class RetryQueueAttribute : JobFilterAttribute, IApplyStateFilter,
         var retryAttempt = context.GetJobParameter<int>(RetryCountKey);
 
         // Get from current job the max attempts querying AutomaticRetryAttribute filter
-        var retryQueueFilter =
-            JobFilterProviders
-                .Providers.SelectMany(p => p.GetFilters(context.BackgroundJob.Job))
-                .Where(f => f.Instance is AutomaticRetryAttribute)
-                .Select(f => new
-                {
-                    Filter = (AutomaticRetryAttribute)f.Instance,
-                    f.Scope,
-                    f.Order,
-                })
-                .SingleOrDefault()
+        var retryQueueFilter = JobFilterProviders
+            .Providers.SelectMany(p => p.GetFilters(context.BackgroundJob.Job))
+            .Where(f => f.Instance is AutomaticRetryAttribute)
+            .Select(f => new
+            {
+                Filter = (AutomaticRetryAttribute)f.Instance,
+                f.Scope,
+                f.Order,
+            })
+            .SingleOrDefault()
             ?? throw new InvalidOperationException($"{nameof(AutomaticRetryAttribute)} not found on current job ({context.BackgroundJob.Id}).");
 
         // Check if we've exceeded max retries

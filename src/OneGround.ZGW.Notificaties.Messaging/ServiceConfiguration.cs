@@ -66,51 +66,48 @@ public class ServiceConfiguration
 
         services
             .AddHttpClient<INotificationSender, NotificationSender>()
-            .AddResilienceHandler(
-                serviceName,
-                (builder, context) =>
-                {
-                    // Enable dynamic reloads of this pipeline whenever the named ResiliencePipelineNotificaties change
-                    context.EnableReloads<HttpResiliencePipelineOptions>("PollyConfig:NotificatiesSender");
+            .AddResilienceHandler(serviceName, (builder, context) =>
+            {
+                // Enable dynamic reloads of this pipeline whenever the named ResiliencePipelineNotificaties change
+                context.EnableReloads<HttpResiliencePipelineOptions>("PollyConfig:NotificatiesSender");
 
-                    // Retrieve the named options
-                    var options = context.GetOptions<HttpResiliencePipelineOptions>("PollyConfig:NotificatiesSender");
+                // Retrieve the named options
+                var options = context.GetOptions<HttpResiliencePipelineOptions>("PollyConfig:NotificatiesSender");
 
-                    builder.AddRetry(
-                        new RetryStrategyOptions<HttpResponseMessage>
+                builder.AddRetry(
+                    new RetryStrategyOptions<HttpResponseMessage>
+                    {
+                        MaxRetryAttempts = options.Retry.MaxRetryAttempts,
+                        BackoffType = options.Retry.BackoffType,
+                        UseJitter = options.Retry.UseJitter,
+                        Delay = options.Retry.Delay,
+                        ShouldHandle = arg =>
                         {
-                            MaxRetryAttempts = options.Retry.MaxRetryAttempts,
-                            BackoffType = options.Retry.BackoffType,
-                            UseJitter = options.Retry.UseJitter,
-                            Delay = options.Retry.Delay,
-                            ShouldHandle = arg =>
+                            if (arg.Outcome.Result == null) // This flow is when service did not respond at all (gives no HTTP statuscode)
                             {
-                                if (arg.Outcome.Result == null) // This flow is when service did not respond at all (gives no HTTP statuscode)
-                                {
-                                    // Always retry on this flow
-                                    return ValueTask.FromResult(true);
-                                }
+                                // Always retry on this flow
+                                return ValueTask.FromResult(true);
+                            }
 
-                                // Retry depending on the HTTP status code
-                                var shouldRetry = DefaultRetryOnHttpStatusCodes
-                                    .Concat(HttpStatusCodesStringToEnumerable(options.AddRetryOnHttpStatusCodes))
-                                    .Any(statuscode => arg.Outcome.Result.StatusCode == statuscode);
+                            // Retry depending on the HTTP status code
+                            var shouldRetry = DefaultRetryOnHttpStatusCodes
+                                .Concat(HttpStatusCodesStringToEnumerable(options.AddRetryOnHttpStatusCodes))
+                                .Any(statuscode => arg.Outcome.Result.StatusCode == statuscode);
 
-                                return ValueTask.FromResult(shouldRetry);
-                            },
-                            OnRetry = arg =>
-                            {
-                                LogRetry(context, arg);
+                            return ValueTask.FromResult(shouldRetry);
+                        },
+                        OnRetry = arg =>
+                        {
+                            LogRetry(context, arg);
 
-                                // Event handlers can be asynchronous; here, we return an empty ValueTask.
-                                return default;
-                            },
-                        }
-                    );
+                            // Event handlers can be asynchronous; here, we return an empty ValueTask.
+                            return default;
+                        },
+                    }
+                );
 
-                    builder.AddTimeout(options.Timeout);
-                }
-            );
+                builder.AddTimeout(options.Timeout);
+            });
 
         services.Configure<MassTransitHostOptions>(options =>
         {
@@ -121,8 +118,8 @@ public class ServiceConfiguration
 
         services.AddMassTransit(x =>
         {
-            var eventbusConfiguration =
-                _configuration.GetSection("Eventbus").Get<NotificatiesEventBusConfiguration>() ?? new NotificatiesEventBusConfiguration();
+            var eventbusConfiguration = _configuration.GetSection("Eventbus").Get<NotificatiesEventBusConfiguration>()
+                ?? new NotificatiesEventBusConfiguration();
 
             x.DisableUsageTelemetry();
             x.SetKebabCaseEndpointNameFormatter();
@@ -132,25 +129,18 @@ public class ServiceConfiguration
             x.UsingRabbitMq(
                 (context, cfg) =>
                 {
-                    cfg.Host(
-                        eventbusConfiguration.HostName,
-                        eventbusConfiguration.VirtualHost,
-                        h =>
-                        {
-                            h.Username(eventbusConfiguration.UserName);
-                            h.Password(eventbusConfiguration.Password);
-                        }
-                    );
+                    cfg.Host(eventbusConfiguration.HostName, eventbusConfiguration.VirtualHost, h =>
+                    {
+                        h.Username(eventbusConfiguration.UserName);
+                        h.Password(eventbusConfiguration.Password);
+                    });
 
-                    cfg.ReceiveEndpoint(
-                        "notificatie",
-                        e =>
-                        {
-                            e.PrefetchCount = eventbusConfiguration.ReceivePrefetchCount;
-                            e.EnablePriority(2);
-                            e.ConfigureConsumer<SendNotificatiesConsumer>(context);
-                        }
-                    );
+                    cfg.ReceiveEndpoint("notificatie", e =>
+                    {
+                        e.PrefetchCount = eventbusConfiguration.ReceivePrefetchCount;
+                        e.EnablePriority(2);
+                        e.ConfigureConsumer<SendNotificatiesConsumer>(context);
+                    });
 
                     cfg.UseConsumeFilter(typeof(RsinFilter<>), context);
                     cfg.UseConsumeFilter(typeof(CorrelationIdFilter<>), context);

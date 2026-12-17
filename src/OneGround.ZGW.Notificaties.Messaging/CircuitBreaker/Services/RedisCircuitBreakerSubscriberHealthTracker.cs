@@ -153,8 +153,7 @@ public class RedisCircuitBreakerSubscriberHealthTracker(
     {
         try
         {
-            var state =
-                await GetHealthStateAsync(abonnementId, cancellationToken)
+            var state = await GetHealthStateAsync(abonnementId, cancellationToken)
                 ?? new CircuitBreakerSubscriberHealthState { AbonnementId = abonnementId, Url = url };
 
             // Detect if we're failing during HALF-OPEN (monitoring) state:

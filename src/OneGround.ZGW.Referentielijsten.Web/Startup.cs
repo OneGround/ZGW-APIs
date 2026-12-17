@@ -34,20 +34,15 @@ public class Startup
     {
         services.AddSingleton(Serilog.Log.Logger);
 
-        services.AddZGWApi(
-            "Referentielijsten",
-            Configuration,
-            Api.LatestVersion_1_0,
-            c =>
+        services.AddZGWApi("Referentielijsten", Configuration, Api.LatestVersion_1_0, c =>
+        {
+            c.SwaggerGenOptions = (o) =>
             {
-                c.SwaggerGenOptions = (o) =>
-                {
-                    o.OperationFilter<RemoveApiVersionHeaderOperationFilter>();
-                };
+                o.OperationFilter<RemoveApiVersionHeaderOperationFilter>();
+            };
 
-                c.ApiServiceSettings.RegisterSharedAudittrailHandlers = false;
-            }
-        );
+            c.ApiServiceSettings.RegisterSharedAudittrailHandlers = false;
+        });
 
         services.AddOneGroundHealthChecks();
 

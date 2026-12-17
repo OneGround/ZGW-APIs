@@ -48,35 +48,29 @@ public class ZaakResultaatExpander : IObjectExpander<string>
         if (string.IsNullOrEmpty(zaak)) // Note: This can be happen when this Expander is used within the context of a hoofdzaak (which is mostly of the time not the case)
             return new object(); // Note: VNG return {} instead of null so create a empty object
 
-        var resultaatDto = await _zaakresultaatCache.GetOrCacheAndGetAsync(
-            $"key_zaakresultaat_{zaak}",
-            async () =>
+        var resultaatDto = await _zaakresultaatCache.GetOrCacheAndGetAsync($"key_zaakresultaat_{zaak}", async () =>
+        {
+            var (response, _error) = await GetZaakResultaatAsync(zaak);
+            if (_error != null)
             {
-                var (response, _error) = await GetZaakResultaatAsync(zaak);
-                if (_error != null)
-                {
-                    error = _error;
-                    return null;
-                }
-                return response;
+                error = _error;
+                return null;
             }
-        );
+            return response;
+        });
 
         if (expandLookup.ContainsIgnoreCase("resultaat.resultaattype") && resultaatDto?.ResultaatType != null)
         {
-            var resultaattypeResponse = await _resultaattypeCache.GetOrCacheAndGetAsync(
-                $"key_{resultaatDto.ResultaatType}",
-                async () =>
+            var resultaattypeResponse = await _resultaattypeCache.GetOrCacheAndGetAsync($"key_{resultaatDto.ResultaatType}", async () =>
+            {
+                var _resultaattypeResponse = await _catalogiServiceAgent.GetResultaatTypeByUrlAsync(resultaatDto.ResultaatType);
+                if (!_resultaattypeResponse.Success)
                 {
-                    var _resultaattypeResponse = await _catalogiServiceAgent.GetResultaatTypeByUrlAsync(resultaatDto.ResultaatType);
-                    if (!_resultaattypeResponse.Success)
-                    {
-                        error = ExpandError.Create(_resultaattypeResponse.Error);
-                        return null;
-                    }
-                    return _resultaattypeResponse.Response;
+                    error = ExpandError.Create(_resultaattypeResponse.Error);
+                    return null;
                 }
-            );
+                return _resultaattypeResponse.Response;
+            });
 
             var resultaatDtoExpanded = DtoExpander.Merge(
                 resultaatDto,

@@ -53,9 +53,8 @@ public class ZaakInformatieObjectInformatieObjectResolver : IExpandResolver<Zaak
         // Note: once per request and url (the user-authenticated agent has no cache of its own): a list filtered on one informatieobject, or a
         // document that is linked more than once, would otherwise call DRC for every row. Only an exception is not kept; a response that is not
         // a success is, so every caller must handle it as below (403/404 => nothing to expand, anything else => the request fails).
-        var result = await _documentCache.GetOrCacheAndGetAsync(
-            $"informatieobject_{entity.InformatieObject}",
-            () => _documentenServiceAgent.GetEnkelvoudigInformatieObjectByUrlAsync(entity.InformatieObject)
+        var result = await _documentCache.GetOrCacheAndGetAsync($"informatieobject_{entity.InformatieObject}", () =>
+            _documentenServiceAgent.GetEnkelvoudigInformatieObjectByUrlAsync(entity.InformatieObject)
         );
 
         if (!result.Success || result.Response == null)

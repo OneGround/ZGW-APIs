@@ -21,19 +21,16 @@ public class AbonnementService(
 {
     public async Task<Abonnement> GetByIdAsync(Guid id, CancellationToken cancellationToken = default)
     {
-        var abonnementen = await memoryCache.GetOrCreateAsync(
-            $"{nameof(AbonnementService)}_abonnementen",
-            async e =>
-            {
-                e.AbsoluteExpirationRelativeToNow = applicationOptions.Value.AbonnementenCacheExpirationTime;
+        var abonnementen = await memoryCache.GetOrCreateAsync($"{nameof(AbonnementService)}_abonnementen", async e =>
+        {
+            e.AbsoluteExpirationRelativeToNow = applicationOptions.Value.AbonnementenCacheExpirationTime;
 
-                var q = await dbContext.Abonnementen.AsNoTracking().ToDictionaryAsync(k => k.Id, v => v, cancellationToken);
+            var q = await dbContext.Abonnementen.AsNoTracking().ToDictionaryAsync(k => k.Id, v => v, cancellationToken);
 
-                logger.LogDebug("{Count} abonnementen retrieved and all cached", q.Count);
+            logger.LogDebug("{Count} abonnementen retrieved and all cached", q.Count);
 
-                return q;
-            }
-        );
+            return q;
+        });
 
         if (abonnementen != null && abonnementen.TryGetValue(id, out var abonnement))
         {

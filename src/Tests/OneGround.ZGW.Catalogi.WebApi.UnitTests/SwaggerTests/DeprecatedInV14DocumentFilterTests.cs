@@ -106,9 +106,8 @@ public class DeprecatedInV14DocumentFilterTests
 
         Assert.False(IsDeprecated(document, ZaakObjectTypeResponse, "beginGeldigheid"));
         Assert.False(IsDeprecated(document, ZaakObjectTypeRequest, "beginGeldigheid"));
-        Assert.All(
-            document.Paths["/zaakobjecttypen"].Operations[HttpMethod.Get].Parameters.Cast<OpenApiParameter>(),
-            p => Assert.False(p.Deprecated)
+        Assert.All(document.Paths["/zaakobjecttypen"].Operations[HttpMethod.Get].Parameters.Cast<OpenApiParameter>(), p =>
+            Assert.False(p.Deprecated)
         );
     }
 

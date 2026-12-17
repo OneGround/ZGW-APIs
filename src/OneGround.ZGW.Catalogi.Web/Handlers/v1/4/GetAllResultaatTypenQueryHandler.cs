@@ -227,18 +227,14 @@ internal static class IResultaatQueryableExtension
         var datumGeldigheid = filter.DatumGeldigheid;
 
         return resultaten
-            .WhereIf(
-                filter.Status != ConceptStatus.alles,
-                r =>
-                    (filter.Status == ConceptStatus.concept && r.ZaakType.Concept)
-                    || (filter.Status == ConceptStatus.definitief && !r.ZaakType.Concept)
+            .WhereIf(filter.Status != ConceptStatus.alles, r =>
+                (filter.Status == ConceptStatus.concept && r.ZaakType.Concept) || (filter.Status == ConceptStatus.definitief && !r.ZaakType.Concept)
             )
             .WhereIf(filter.ZaakType != null, r => r.ZaakType.Id == zaakTypeId)
             .WhereIf(filter.ZaaktypeIdentificatie != null, r => r.ZaakType.Identificatie == filter.ZaaktypeIdentificatie)
             // Note: Compared as nullable values (only applied when a datumGeldigheid is given), so nothing is dereferenced that may be null
-            .WhereIf(
-                datumGeldigheid.HasValue,
-                z => datumGeldigheid >= z.BeginGeldigheid && (z.EindeGeldigheid == null || datumGeldigheid <= z.EindeGeldigheid)
+            .WhereIf(datumGeldigheid.HasValue, z =>
+                datumGeldigheid >= z.BeginGeldigheid && (z.EindeGeldigheid == null || datumGeldigheid <= z.EindeGeldigheid)
             );
     }
 }

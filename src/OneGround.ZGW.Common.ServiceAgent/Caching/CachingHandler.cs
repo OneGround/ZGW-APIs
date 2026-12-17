@@ -46,8 +46,9 @@ public class CachingHandler<T> : DelegatingHandler
             return await base.SendAsync(request, cancellationToken);
         }
 
-        string apiVersion =
-            request.Headers.SingleOrDefault(h => string.Equals(h.Key, "Api-Version", StringComparison.OrdinalIgnoreCase)).Value?.FirstOrDefault()
+        string apiVersion = request
+            .Headers.SingleOrDefault(h => string.Equals(h.Key, "Api-Version", StringComparison.OrdinalIgnoreCase))
+            .Value?.FirstOrDefault()
             ?? "1.0";
 
         // only cache configured requests

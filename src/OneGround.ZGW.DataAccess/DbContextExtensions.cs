@@ -38,14 +38,11 @@ public static class DbContextExtensions
         services.AddDbContext<TDbContext>(
             (serviceProvider, dbContextOptionsBuilder) =>
             {
-                dbContextOptionsBuilder.UseNpgsql(
-                    npgsqlDataSource,
-                    o =>
-                    {
-                        o.UseNodaTime();
-                        o.UseNetTopologySuite();
-                    }
-                );
+                dbContextOptionsBuilder.UseNpgsql(npgsqlDataSource, o =>
+                {
+                    o.UseNodaTime();
+                    o.UseNetTopologySuite();
+                });
                 var hostEnvironment = serviceProvider.GetRequiredService<IHostEnvironment>();
                 if (hostEnvironment.IsLocal())
                 {
