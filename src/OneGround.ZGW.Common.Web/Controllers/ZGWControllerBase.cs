@@ -181,10 +181,9 @@ public abstract class ZGWControllerBase : ControllerBase
         if (expandError is not null)
         {
             expandPaths = [];
-            return _errorResponseBuilder.BadRequest(
-                new[] { new ValidationError("expand", ErrorCode.Invalid, expandError) },
-                title: "Ongeldige expand parameter"
-            );
+
+            // The standard requires a 404 when an expand parameter is not a valid attribute of the requested resource
+            return _errorResponseBuilder.NotFound([new ValidationError("expand", ErrorCode.InvalidExpandField, expandError)]);
         }
 
         expandPaths = paths;
