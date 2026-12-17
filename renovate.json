@@ -72,6 +72,11 @@
       "matchUpdateTypes": ["minor", "patch", "pin", "digest"]
     },
     {
+      "description": "CI stays on the PowerShell 7.6 LTS line.",
+      "matchPackageNames": ["PowerShell/PowerShell"],
+      "allowedVersions": "/^7\\.6\\./"
+    },
+    {
       "description": "PostgreSQL-licensed packages need a license file saved by hand, see Update-ThirdPartyNotices.ps1.",
       "groupName": "Npgsql",
       "matchPackageNames": ["Npgsql*"],
