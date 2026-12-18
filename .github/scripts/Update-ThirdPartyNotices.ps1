@@ -50,11 +50,30 @@ foreach ($row in Get-Content $noticesFile | Select-Object -Skip 2) {
     }
     if ($cells[4] -eq 'PostgreSQL') {
         $repoUrl = $cells[8].TrimEnd('/')
-        $upstreamFile = Join-Path $upstreamDir "$(Split-Path $repoUrl -Leaf)__${version}.LICENSE"
+        $repo = Split-Path $repoUrl -Leaf
+        $upstreamFile = Join-Path $upstreamDir "${repo}__${version}.LICENSE"
         if (-not (Test-Path $upstreamFile)) {
-            Write-Error "$id $version has a project-specific license text that its package does not ship. Save $($repoUrl -replace '^https://github.com/', 'https://raw.githubusercontent.com/')/v$version/LICENSE as $upstreamFile."
+            $licenseUrl = "$($repoUrl -replace '^https://github.com/', 'https://raw.githubusercontent.com/')/v$version/LICENSE"
+            $saveHint = "$id $version has a project-specific license text that its package does not ship. Check $licenseUrl and save it as $upstreamFile."
+            try {
+                $downloaded = [Net.Http.HttpClient]::new().GetByteArrayAsync($licenseUrl).GetAwaiter().GetResult()
+            } catch {
+                Write-Error "$saveHint Download failed: $($_.Exception.GetBaseException().Message)"
+            }
+            # Only an unchanged text is saved unattended; a change (often the copyright year) needs a person to check it.
+            $previous = Get-ChildItem $upstreamDir -Filter "${repo}__*.LICENSE" |
+                Sort-Object { [version]($_.BaseName -replace '^.*__', '') } |
+                Select-Object -Last 1
+            if (-not $previous) {
+                Write-Error "$saveHint There is no earlier license file of $repo to compare it with."
+            }
+            if (-not [Linq.Enumerable]::SequenceEqual($downloaded, [IO.File]::ReadAllBytes($previous.FullName))) {
+                Write-Error "$saveHint Its text differs from $($previous.Name)."
+            }
+            [IO.File]::WriteAllBytes($upstreamFile, $downloaded)
+            Write-Host "Saved $upstreamFile, unchanged from $($previous.Name)."
         }
     }
 }
 
-Write-Host "Updated $noticesFile and $packagesDir. Commit both."
+Write-Host "Updated $noticesFile, $packagesDir and $upstreamDir. Commit all three."
