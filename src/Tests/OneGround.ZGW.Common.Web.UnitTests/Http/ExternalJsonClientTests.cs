@@ -385,9 +385,21 @@ public class ExternalJsonClientTests
         await cts.CancelAsync();
         await Assert.ThrowsAnyAsync<OperationCanceledException>(() => leaver);
         release.SetResult(); // the fetch now fails, with nobody waiting for it any more
-        await Task.Delay(250); // the fetch removes itself on its own thread of continuations, give that time to finish
 
-        var result = await client.GetJsonObjectAsync(Url);
+        // Note: the fetch removes itself on its own thread; a caller that comes earlier joins it and gets its failure, so retry until a deadline.
+        JObject result = null;
+        var deadline = DateTime.UtcNow.AddSeconds(10);
+        while (result == null)
+        {
+            try
+            {
+                result = await client.GetJsonObjectAsync(Url);
+            }
+            catch (InvalidOperationException) when (DateTime.UtcNow < deadline)
+            {
+                await Task.Delay(10);
+            }
+        }
 
         Assert.Equal("x", (string)result["naam"]);
         Assert.Equal(2, handler.Calls);
