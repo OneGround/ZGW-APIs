@@ -1,3 +1,39 @@
+function Get-UpstreamLicense([string]$Url) {
+    [Net.Http.HttpClient]::new().GetByteArrayAsync($Url).GetAwaiter().GetResult()
+}
+
+function Save-UpstreamLicense([string]$Id, [string]$Version, [string]$RepoUrl, [string]$UpstreamDir) {
+    $repo = Split-Path $RepoUrl -Leaf
+    $upstreamFile = Join-Path $UpstreamDir "${repo}__${Version}.LICENSE"
+    if (Test-Path $upstreamFile) {
+        return
+    }
+    $licenseUrl = "$($RepoUrl -replace '^https://github.com/', 'https://raw.githubusercontent.com/')/v$Version/LICENSE"
+    $saveHint = "$Id $Version has a project-specific license text that its package does not ship. Check $licenseUrl and save it as $upstreamFile."
+    try {
+        $downloaded = Get-UpstreamLicense $licenseUrl
+    } catch {
+        throw "$saveHint Download failed: $($_.Exception.GetBaseException().Message)"
+    }
+    # Only an unchanged text is saved unattended; a change (often the copyright year) needs a person to check it.
+    $previous = Get-ChildItem $UpstreamDir -Filter "${repo}__*.LICENSE" |
+        Sort-Object { [version]($_.BaseName -replace '^.*__', '') } |
+        Select-Object -Last 1
+    if (-not $previous) {
+        throw "$saveHint There is no earlier license file of $repo to compare it with."
+    }
+    if (-not [Linq.Enumerable]::SequenceEqual([byte[]]$downloaded, [IO.File]::ReadAllBytes($previous.FullName))) {
+        throw "$saveHint Its text differs from $($previous.Name)."
+    }
+    [IO.File]::WriteAllBytes($upstreamFile, $downloaded)
+    Write-Host "Saved $upstreamFile, unchanged from $($previous.Name)."
+}
+
+# Dot-sourcing loads only the functions above, so the tests can run them without a restore.
+if ($MyInvocation.InvocationName -eq '.') {
+    return
+}
+
 $ErrorActionPreference = 'Stop'
 
 $nugetLicenseVersion = '4.0.18'
@@ -49,12 +85,8 @@ foreach ($row in Get-Content $noticesFile | Select-Object -Skip 2) {
         [IO.File]::WriteAllBytes((Join-Path $packagesDir "${id}__${version}.$($file.Name)"), [IO.File]::ReadAllBytes($file.FullName))
     }
     if ($cells[4] -eq 'PostgreSQL') {
-        $repoUrl = $cells[8].TrimEnd('/')
-        $upstreamFile = Join-Path $upstreamDir "$(Split-Path $repoUrl -Leaf)__${version}.LICENSE"
-        if (-not (Test-Path $upstreamFile)) {
-            Write-Error "$id $version has a project-specific license text that its package does not ship. Save $($repoUrl -replace '^https://github.com/', 'https://raw.githubusercontent.com/')/v$version/LICENSE as $upstreamFile."
-        }
+        Save-UpstreamLicense -Id $id -Version $version -RepoUrl $cells[8].TrimEnd('/') -UpstreamDir $upstreamDir
     }
 }
 
-Write-Host "Updated $noticesFile and $packagesDir. Commit both."
+Write-Host "Updated $noticesFile, $packagesDir and $upstreamDir. Commit all three."

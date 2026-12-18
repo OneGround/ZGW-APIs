@@ -1,6 +1,6 @@
 name: CI Skill Validation Tests
 
-# Runs every *.Tests.ps1 under .claude/skills, so a new skill's script tests need no workflow change.
+# Runs every *.Tests.ps1 under .claude/skills and .github/scripts, so new script tests there need no workflow change.
 # Path-filtered, so do not make this a required status check: a skipped required check blocks PRs.
 on:
   push:
@@ -8,6 +8,7 @@ on:
       - main
     paths:
       - '.claude/skills/**'
+      - '.github/scripts/**'
       - '.github/pull_request_template.md'
       - '.github/workflows/ci-skill-validation-tests.yml'
   pull_request:
@@ -15,6 +16,7 @@ on:
       - main
     paths:
       - '.claude/skills/**'
+      - '.github/scripts/**'
       - '.github/pull_request_template.md'
       - '.github/workflows/ci-skill-validation-tests.yml'
   workflow_dispatch:
@@ -46,4 +48,4 @@ jobs:
         shell: pwsh
         run: |
           Import-Module Pester -RequiredVersion 6.2.0
-          Invoke-Pester -Path ./.claude/skills -CI
+          Invoke-Pester -Path ./.claude/skills, ./.github/scripts -CI

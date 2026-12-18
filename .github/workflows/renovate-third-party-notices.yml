@@ -37,7 +37,7 @@ jobs:
       - name: Detect changes
         id: changes
         run: |
-          if [ -n "$(git status --porcelain --untracked-files=all -- THIRD-PARTY-NOTICES.md third-party-licenses/nuget)" ]; then
+          if [ -n "$(git status --porcelain --untracked-files=all -- THIRD-PARTY-NOTICES.md third-party-licenses/nuget third-party-licenses/upstream)" ]; then
             echo "changed=true" >> "$GITHUB_OUTPUT"
           else
             echo "Third-party notices are up to date."
@@ -52,6 +52,7 @@ jobs:
           path: |
             THIRD-PARTY-NOTICES.md
             third-party-licenses/nuget/
+            third-party-licenses/upstream/
           retention-days: 1
 
   # Runs no code from the branch, so the write token is never exposed to package build scripts.
@@ -90,8 +91,9 @@ jobs:
           rm -rf third-party-licenses/nuget
           cp "$NOTICES_DIR/THIRD-PARTY-NOTICES.md" THIRD-PARTY-NOTICES.md
           cp -r "$NOTICES_DIR/third-party-licenses/nuget" third-party-licenses/nuget
+          cp "$NOTICES_DIR"/third-party-licenses/upstream/* third-party-licenses/upstream/
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -A -- THIRD-PARTY-NOTICES.md third-party-licenses/nuget
+          git add -A -- THIRD-PARTY-NOTICES.md third-party-licenses/nuget third-party-licenses/upstream
           git commit -m "Regenerate third-party notices"
           git push origin "HEAD:refs/heads/$GITHUB_HEAD_REF"
