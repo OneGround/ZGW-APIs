@@ -77,6 +77,18 @@
       "allowedVersions": "/^7\\.6\\./"
     },
     {
+      "description": "HAProxy's even minor versions are its long-term support releases; odd ones are unmaintained within a year.",
+      "matchDatasources": ["docker"],
+      "matchPackageNames": ["haproxy"],
+      "allowedVersions": "/^[0-9]+\\.[0-9]*[02468]-alpine$/"
+    },
+    {
+      "description": "Keycloak 26.8 and later need PostgreSQL 14 or later, and the local stacks run PostgreSQL 13: upgrade PostgreSQL before lifting this rule.",
+      "matchDatasources": ["docker"],
+      "matchPackageNames": ["quay.io/keycloak/keycloak"],
+      "allowedVersions": "/^26\\.7\\./"
+    },
+    {
       "description": "PostgreSQL-licensed packages need a license file saved by hand, see Update-ThirdPartyNotices.ps1.",
       "groupName": "Npgsql",
       "matchPackageNames": ["Npgsql*"],
