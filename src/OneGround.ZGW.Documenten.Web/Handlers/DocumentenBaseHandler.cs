@@ -78,14 +78,25 @@ public abstract class DocumentenBaseHandler<T> : ZGWBaseHandler
     }
 
     /// <summary>
-    /// Checks that the caller is authorized (scope Update) for the new informatieobjecttype of a version. Without the vertrouwelijkheidaanduiding it is
-    /// checked before validation, so no information (existence, concept, catalogus) about types the caller has no rights on is leaked by validation errors;
-    /// with it, it is checked again with the (possibly derived) vertrouwelijkheidaanduiding.
+    /// Pre-validation check for a changed informatieobjecttype: the caller must be authorized (scope Update) for the new type. It is checked before
+    /// validation, so no information (existence, concept, catalogus) about types the caller has no rights on is leaked by validation errors.
     /// </summary>
-    protected bool IsAuthorizedForNewInformatieObjectType(EnkelvoudigInformatieObjectVersie versie, bool withVertrouwelijkheidaanduiding) =>
+    protected bool IsAuthorizedForNewInformatieObjectType(EnkelvoudigInformatieObjectVersie versie) =>
+        _authorizationContext.IsAuthorized(versie.InformatieObjectType, null, AuthorizationScopes.Documenten.Update);
+
+    /// <summary>
+    /// Checks the new version with its informatieobjecttype and its (possibly derived) vertrouwelijkheidaanduiding against scope Update, also when the
+    /// type did not change. When the type is unchanged, the type as stored on the document is used (the same string the existing-document check matches;
+    /// an older stored value may end with a slash, while the version has it trimmed).
+    /// </summary>
+    protected bool IsAuthorizedForNewVersie(
+        EnkelvoudigInformatieObjectVersie versie,
+        bool informatieObjectTypeChanged,
+        EnkelvoudigInformatieObject existingEnkelvoudigInformatieObject
+    ) =>
         _authorizationContext.IsAuthorized(
-            versie.InformatieObjectType,
-            withVertrouwelijkheidaanduiding ? versie.Vertrouwelijkheidaanduiding : null,
+            informatieObjectTypeChanged ? versie.InformatieObjectType : existingEnkelvoudigInformatieObject.LatestInformatieObjectType,
+            versie.Vertrouwelijkheidaanduiding,
             AuthorizationScopes.Documenten.Update
         );
 

@@ -1200,6 +1200,145 @@ public class UpdateEnkelvoudigInformatieObjectVersionsTests
         Assert.Equal(OtherInformatieObjectType, savedEio.LatestInformatieObjectType);
     }
 
+    [Fact]
+    public Task UpdateV1_1_WithSameInformatieObjectType_Is_Forbidden_When_Vertrouwelijkheidaanduiding_Exceeds_Maximum() =>
+        AssertRaisedVertrouwelijkheidaanduidingAboveMaximumIsForbiddenAsync<
+            UpdateEnkelvoudigInformatieObjectCommandHandler,
+            UpdateEnkelvoudigInformatieObjectCommand
+        >(
+            (versie, id) =>
+                new UpdateEnkelvoudigInformatieObjectCommand
+                {
+                    EnkelvoudigInformatieObjectVersie = versie,
+                    ExistingEnkelvoudigInformatieObjectId = id,
+                }
+        );
+
+    [Fact]
+    public Task UpdateV1_5_WithSameInformatieObjectType_Is_Forbidden_When_Vertrouwelijkheidaanduiding_Exceeds_Maximum() =>
+        AssertRaisedVertrouwelijkheidaanduidingAboveMaximumIsForbiddenAsync<UpdateV1_5Handler, UpdateV1_5Command>(
+            (versie, id) => new UpdateV1_5Command { EnkelvoudigInformatieObjectVersie = versie, ExistingEnkelvoudigInformatieObjectId = id }
+        );
+
+    [Fact]
+    public Task UpdateV1_7_WithSameInformatieObjectType_Is_Forbidden_When_Vertrouwelijkheidaanduiding_Exceeds_Maximum() =>
+        AssertRaisedVertrouwelijkheidaanduidingAboveMaximumIsForbiddenAsync<UpdateV1_7Handler, UpdateV1_7Command>(
+            (versie, id) => new UpdateV1_7Command { EnkelvoudigInformatieObjectVersie = versie, ExistingEnkelvoudigInformatieObjectId = id }
+        );
+
+    [Fact]
+    public Task UpdateV1_1_WithSameInformatieObjectType_Succeeds_When_Vertrouwelijkheidaanduiding_Within_Maximum() =>
+        AssertRaisedVertrouwelijkheidaanduidingWithinMaximumSucceedsAsync<
+            UpdateEnkelvoudigInformatieObjectCommandHandler,
+            UpdateEnkelvoudigInformatieObjectCommand
+        >(
+            (versie, id) =>
+                new UpdateEnkelvoudigInformatieObjectCommand
+                {
+                    EnkelvoudigInformatieObjectVersie = versie,
+                    ExistingEnkelvoudigInformatieObjectId = id,
+                }
+        );
+
+    [Fact]
+    public Task UpdateV1_5_WithSameInformatieObjectType_Succeeds_When_Vertrouwelijkheidaanduiding_Within_Maximum() =>
+        AssertRaisedVertrouwelijkheidaanduidingWithinMaximumSucceedsAsync<UpdateV1_5Handler, UpdateV1_5Command>(
+            (versie, id) => new UpdateV1_5Command { EnkelvoudigInformatieObjectVersie = versie, ExistingEnkelvoudigInformatieObjectId = id }
+        );
+
+    [Fact]
+    public Task UpdateV1_7_WithSameInformatieObjectType_Succeeds_When_Vertrouwelijkheidaanduiding_Within_Maximum() =>
+        AssertRaisedVertrouwelijkheidaanduidingWithinMaximumSucceedsAsync<UpdateV1_7Handler, UpdateV1_7Command>(
+            (versie, id) => new UpdateV1_7Command { EnkelvoudigInformatieObjectVersie = versie, ExistingEnkelvoudigInformatieObjectId = id }
+        );
+
+    private async Task<(
+        EnkelvoudigInformatieObject current,
+        THandler handler,
+        EnkelvoudigInformatieObjectVersie merged
+    )> SetupRaisedVertrouwelijkheidaanduidingAsync<THandler>(string bestandsnaam, VertrouwelijkheidAanduiding raisedTo)
+        where THandler : class
+    {
+        await SetupMocksAsync();
+
+        var current = await SetupCurrentEnkelvoudigInformatieObject(bestandsnaam, currentInhoud: null, currentBestandsomvang: 0);
+
+        // Authorized (update) for the current type up to and including beperkt_openbaar
+        _mockAuthorizationContextAccessor
+            .Setup(m => m.AuthorizationContext)
+            .Returns(
+                new AuthorizationContext(
+                    new AuthorizedApplication
+                    {
+                        Rsin = "999993653",
+                        Authorizations =
+                        [
+                            new AuthorizationPermission
+                            {
+                                InformatieObjectType = current.LatestInformatieObjectType,
+                                MaximumVertrouwelijkheidAanduiding = (int)VertrouwelijkheidAanduiding.beperkt_openbaar,
+                                Scopes = [AuthorizationScopes.Documenten.Update],
+                            },
+                        ],
+                    },
+                    [AuthorizationScopes.Documenten.Update]
+                )
+            );
+
+        var handler = BuildUpdateHandler<THandler>(); // Note: the handler reads the authorization context when created
+
+        var merged = MergeWithCurrentEnkelvoudigInformatieObject(
+            current,
+            partialEnkelvoudigInformatieObjectRequest: JsonConvert.DeserializeObject($"{{ 'vertrouwelijkheidaanduiding': '{raisedTo}' }}")
+        );
+        merged.Vertrouwelijkheidaanduiding = raisedTo;
+
+        return (current, handler, merged);
+    }
+
+    private async Task AssertRaisedVertrouwelijkheidaanduidingAboveMaximumIsForbiddenAsync<THandler, TCommand>(
+        Func<EnkelvoudigInformatieObjectVersie, Guid, TCommand> createCommand
+    )
+        where THandler : class, IRequestHandler<TCommand, CommandResult<EnkelvoudigInformatieObjectVersie>>
+        where TCommand : IRequest<CommandResult<EnkelvoudigInformatieObjectVersie>>
+    {
+        var (current, handler, merged) = await SetupRaisedVertrouwelijkheidaanduidingAsync<THandler>(
+            "vertrouwelijkheid_above_maximum.txt",
+            VertrouwelijkheidAanduiding.geheim
+        );
+        var vertrouwelijkheidBefore = current.LatestVertrouwelijkheidAanduiding;
+
+        var result = await handler.Handle(createCommand(merged, current.Id), CancellationToken.None);
+
+        Assert.Equal(CommandStatus.Forbidden, result.Status);
+        Assert.Single(_mockDbContext.EnkelvoudigInformatieObjectVersies.Where(v => v.EnkelvoudigInformatieObjectId == current.Id));
+        Assert.Equal(
+            vertrouwelijkheidBefore,
+            _mockDbContext.EnkelvoudigInformatieObjecten.Single(e => e.Id == current.Id).LatestVertrouwelijkheidAanduiding
+        );
+        _mockNotificatieService.VerifyNoOtherCalls();
+    }
+
+    private async Task AssertRaisedVertrouwelijkheidaanduidingWithinMaximumSucceedsAsync<THandler, TCommand>(
+        Func<EnkelvoudigInformatieObjectVersie, Guid, TCommand> createCommand
+    )
+        where THandler : class, IRequestHandler<TCommand, CommandResult<EnkelvoudigInformatieObjectVersie>>
+        where TCommand : IRequest<CommandResult<EnkelvoudigInformatieObjectVersie>>
+    {
+        var (current, handler, merged) = await SetupRaisedVertrouwelijkheidaanduidingAsync<THandler>(
+            "vertrouwelijkheid_within_maximum.txt",
+            VertrouwelijkheidAanduiding.beperkt_openbaar
+        );
+
+        var result = await handler.Handle(createCommand(merged, current.Id), CancellationToken.None);
+
+        Assert.Equal(CommandStatus.OK, result.Status);
+        Assert.Equal(
+            VertrouwelijkheidAanduiding.beperkt_openbaar,
+            _mockDbContext.EnkelvoudigInformatieObjecten.Single(e => e.Id == current.Id).LatestVertrouwelijkheidAanduiding
+        );
+    }
+
     private async Task AssertChangedInformatieObjectTypeIsForbiddenAsync<THandler, TCommand>(
         Func<EnkelvoudigInformatieObjectVersie, Guid, TCommand> createCommand
     )
@@ -1355,7 +1494,7 @@ public class UpdateEnkelvoudigInformatieObjectVersionsTests
 
     private UpdateV1_5Handler BuildV1_5UpdateHandler() => BuildUpdateHandler<UpdateV1_5Handler>();
 
-    // The v1.5 and v1.7 update handlers have the same constructor
+    // The v1.1, v1.5 and v1.7 update handlers have the same constructor
     private THandler BuildUpdateHandler<THandler>()
         where THandler : class
     {
