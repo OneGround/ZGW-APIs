@@ -54,28 +54,23 @@ public class Startup
 
         services.AddZGWDbContext<ZtcDbContext>(Configuration);
 
-        services.AddZGWApi(
-            "Catalogi",
-            Configuration,
-            Api.LatestVersion_1_4,
-            c =>
+        services.AddZGWApi("Catalogi", Configuration, Api.LatestVersion_1_4, c =>
+        {
+            c.MvcOptions = o =>
             {
-                c.MvcOptions = o =>
-                {
-                    o.AllowEmptyInputInBodyModelBinding = true;
-                };
+                o.AllowEmptyInputInBodyModelBinding = true;
+            };
 
-                c.SwaggerGenOptions = o =>
-                {
-                    o.OperationFilter<IfNoneMatchHeaderOperationFilter>();
-                    o.OperationFilter<RemoveApiVersionHeaderOperationFilter>();
-                    o.OperationFilter<ExpandQueryOperationFilter>();
-                    o.DocumentFilter<DeprecatedInV14DocumentFilter>();
-                };
+            c.SwaggerGenOptions = o =>
+            {
+                o.OperationFilter<IfNoneMatchHeaderOperationFilter>();
+                o.OperationFilter<RemoveApiVersionHeaderOperationFilter>();
+                o.OperationFilter<ExpandQueryOperationFilter>();
+                o.DocumentFilter<DeprecatedInV14DocumentFilter>();
+            };
 
-                c.ApiServiceSettings.RegisterSharedAudittrailHandlers = true;
-            }
-        );
+            c.ApiServiceSettings.RegisterSharedAudittrailHandlers = true;
+        });
 
         services.AddOneGroundHealthChecks().AddRedisCheck();
 
@@ -93,15 +88,11 @@ public class Startup
             x.UsingRabbitMq(
                 (bus, conf) =>
                 {
-                    conf.Host(
-                        _rabbitMqConfiguration.HostName,
-                        _rabbitMqConfiguration.VirtualHost,
-                        h =>
-                        {
-                            h.Username(_rabbitMqConfiguration.UserName);
-                            h.Password(_rabbitMqConfiguration.Password);
-                        }
-                    );
+                    conf.Host(_rabbitMqConfiguration.HostName, _rabbitMqConfiguration.VirtualHost, h =>
+                    {
+                        h.Username(_rabbitMqConfiguration.UserName);
+                        h.Password(_rabbitMqConfiguration.Password);
+                    });
                     conf.UseSendFilter(typeof(BatchIdSendingFilter<>), bus);
                     conf.UsePublishFilter(typeof(BatchIdPublishFilter<>), bus);
                 }

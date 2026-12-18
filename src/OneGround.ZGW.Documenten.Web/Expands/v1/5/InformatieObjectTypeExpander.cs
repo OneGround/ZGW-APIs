@@ -31,35 +31,29 @@ public class InformatieObjectTypeExpander : IObjectExpander<string>
     {
         object error = null;
 
-        var informatieObjectTypeDto = await _informatieobjecttypeCache.GetOrCacheAndGetAsync(
-            $"key_{informatieObjectType}",
-            async () =>
+        var informatieObjectTypeDto = await _informatieobjecttypeCache.GetOrCacheAndGetAsync($"key_{informatieObjectType}", async () =>
+        {
+            var _informatieObjectTypeResponse = await _catalogiServiceAgent.GetInformatieObjectTypeByUrlAsync(informatieObjectType);
+            if (!_informatieObjectTypeResponse.Success)
             {
-                var _informatieObjectTypeResponse = await _catalogiServiceAgent.GetInformatieObjectTypeByUrlAsync(informatieObjectType);
-                if (!_informatieObjectTypeResponse.Success)
-                {
-                    error = ExpandError.Create(_informatieObjectTypeResponse.Error);
-                    return null;
-                }
-                return _informatieObjectTypeResponse.Response;
+                error = ExpandError.Create(_informatieObjectTypeResponse.Error);
+                return null;
             }
-        );
+            return _informatieObjectTypeResponse.Response;
+        });
 
         if (expandLookup.EndsOfAnyOf($"{ExpandName}.catalogus") && informatieObjectTypeDto != null)
         {
-            var catalogusResponseDto = await _catalogusCache.GetOrCacheAndGetAsync(
-                $"key_{informatieObjectTypeDto.Catalogus}",
-                async () =>
+            var catalogusResponseDto = await _catalogusCache.GetOrCacheAndGetAsync($"key_{informatieObjectTypeDto.Catalogus}", async () =>
+            {
+                var _catalogusResponseDto = await _catalogiServiceAgent.GetCatalogusAsync(informatieObjectTypeDto.Catalogus);
+                if (!_catalogusResponseDto.Success)
                 {
-                    var _catalogusResponseDto = await _catalogiServiceAgent.GetCatalogusAsync(informatieObjectTypeDto.Catalogus);
-                    if (!_catalogusResponseDto.Success)
-                    {
-                        error = ExpandError.Create(_catalogusResponseDto.Error);
-                        return null;
-                    }
-                    return _catalogusResponseDto.Response;
+                    error = ExpandError.Create(_catalogusResponseDto.Error);
+                    return null;
                 }
-            );
+                return _catalogusResponseDto.Response;
+            });
 
             var informatieObjectTypeDtoExpanded = DtoExpander.Merge(
                 informatieObjectTypeDto,

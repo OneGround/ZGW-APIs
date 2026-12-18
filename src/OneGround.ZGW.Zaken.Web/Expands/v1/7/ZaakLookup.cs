@@ -43,9 +43,8 @@ public sealed class ZaakLookup : IZaakLookup
 
     public async Task<Zaak> GetAsync(Guid id, string resource, int srid = ExpandSrid.Default)
     {
-        var result = await _cache.GetOrCacheAndGetAsync(
-            $"zaak_{id}_{srid}",
-            () => _mediator.Send(new Handlers.v1._5.GetZaakQuery { Id = id, SRID = srid })
+        var result = await _cache.GetOrCacheAndGetAsync($"zaak_{id}_{srid}", () =>
+            _mediator.Send(new Handlers.v1._5.GetZaakQuery { Id = id, SRID = srid })
         );
 
         return ExpandQueryStatus.IsAvailable(result.Status, resource) ? result.Result : null;

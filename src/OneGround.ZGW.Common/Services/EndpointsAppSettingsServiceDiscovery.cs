@@ -24,8 +24,7 @@ public class EndpointsAppSettingsServiceDiscovery : IServiceDiscovery
     {
         var currentValue = _endPointConfigurationOptions.CurrentValue;
 
-        var prop =
-            currentValue.GetType().GetProperty(service, BindingFlags.IgnoreCase | BindingFlags.Public | BindingFlags.Instance)
+        var prop = currentValue.GetType().GetProperty(service, BindingFlags.IgnoreCase | BindingFlags.Public | BindingFlags.Instance)
             ?? throw new InvalidOperationException($"Service '{service}' not found in configuration");
         return (DiscoverableService)prop.GetValue(currentValue);
     }

@@ -30,35 +30,29 @@ public class ZaakTypeExpander : IObjectExpander<string>
     {
         object error = null;
 
-        var zaaktypeDto = await _zaaktypeCache.GetOrCacheAndGetAsync(
-            $"key_{zaaktype}",
-            async () =>
+        var zaaktypeDto = await _zaaktypeCache.GetOrCacheAndGetAsync($"key_{zaaktype}", async () =>
+        {
+            var _zaaktypeResponse = await _catalogiServiceAgent.GetZaakTypeByUrlAsync(zaaktype);
+            if (!_zaaktypeResponse.Success)
             {
-                var _zaaktypeResponse = await _catalogiServiceAgent.GetZaakTypeByUrlAsync(zaaktype);
-                if (!_zaaktypeResponse.Success)
-                {
-                    error = ExpandError.Create(_zaaktypeResponse.Error);
-                    return null;
-                }
-                return _zaaktypeResponse.Response;
+                error = ExpandError.Create(_zaaktypeResponse.Error);
+                return null;
             }
-        );
+            return _zaaktypeResponse.Response;
+        });
 
         if (expandLookup.ContainsIgnoreCase($"{ExpandName}.catalogus") && zaaktypeDto != null)
         {
-            var catalogusResponseDto = await _catalogusCache.GetOrCacheAndGetAsync(
-                $"key_{zaaktypeDto.Catalogus}",
-                async () =>
+            var catalogusResponseDto = await _catalogusCache.GetOrCacheAndGetAsync($"key_{zaaktypeDto.Catalogus}", async () =>
+            {
+                var _catalogusResponseDto = await _catalogiServiceAgent.GetCatalogusAsync(zaaktypeDto.Catalogus);
+                if (!_catalogusResponseDto.Success)
                 {
-                    var _catalogusResponseDto = await _catalogiServiceAgent.GetCatalogusAsync(zaaktypeDto.Catalogus);
-                    if (!_catalogusResponseDto.Success)
-                    {
-                        error = ExpandError.Create(_catalogusResponseDto.Error);
-                        return null;
-                    }
-                    return _catalogusResponseDto.Response;
+                    error = ExpandError.Create(_catalogusResponseDto.Error);
+                    return null;
                 }
-            );
+                return _catalogusResponseDto.Response;
+            });
 
             var zaaktypeDtoExpanded = DtoExpander.Merge(
                 zaaktypeDto,

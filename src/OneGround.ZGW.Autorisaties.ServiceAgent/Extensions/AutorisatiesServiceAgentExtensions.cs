@@ -10,13 +10,9 @@ public static class AutorisatiesServiceAgentExtensions
 {
     public static void AddAutorisatiesServiceAgent(this IServiceCollection services, IConfiguration configuration)
     {
-        services.AddServiceAgent<IAutorisatiesServiceAgent, AutorisatiesServiceAgent>(
-            ServiceRoleName.AC,
-            configuration,
-            caching =>
-            {
-                caching.CacheEntities.Add(CacheEntity.Applicatie);
-            }
-        );
+        services.AddServiceAgent<IAutorisatiesServiceAgent, AutorisatiesServiceAgent>(ServiceRoleName.AC, configuration, caching =>
+        {
+            caching.CacheEntities.Add(CacheEntity.Applicatie);
+        });
     }
 }

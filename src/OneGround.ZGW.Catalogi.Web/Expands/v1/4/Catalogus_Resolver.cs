@@ -112,24 +112,21 @@ public class Catalogus_Resolver
         // Types_ResolverBase.
         var id = _uriService.GetId(catalogusUrl);
 
-        return await _catalogusCache.GetOrCacheAndGetAsync(
-            id.ToString(),
-            async () =>
+        return await _catalogusCache.GetOrCacheAndGetAsync(id.ToString(), async () =>
+        {
+            // Note: A scope of its own (so a DbContext of its own) per query, which is only made when the catalogus is not in the cache yet.
+            // The cache belongs to the request, the scope does not.
+            using var scope = _serviceProvider.CreateScope();
+            var mediator = scope.ServiceProvider.GetRequiredService<IMediator>();
+            var mapper = scope.ServiceProvider.GetRequiredService<IMapper>();
+
+            var result = await mediator.Send(new GetCatalogusQuery { Id = id });
+            if (!ExpandQueryStatus.IsAvailable(result.Status, "catalogus"))
             {
-                // Note: A scope of its own (so a DbContext of its own) per query, which is only made when the catalogus is not in the cache yet.
-                // The cache belongs to the request, the scope does not.
-                using var scope = _serviceProvider.CreateScope();
-                var mediator = scope.ServiceProvider.GetRequiredService<IMediator>();
-                var mapper = scope.ServiceProvider.GetRequiredService<IMapper>();
-
-                var result = await mediator.Send(new GetCatalogusQuery { Id = id });
-                if (!ExpandQueryStatus.IsAvailable(result.Status, "catalogus"))
-                {
-                    return null;
-                }
-
-                return mapper.Map<CatalogusResponseDto>(result.Result);
+                return null;
             }
-        );
+
+            return mapper.Map<CatalogusResponseDto>(result.Result);
+        });
     }
 }

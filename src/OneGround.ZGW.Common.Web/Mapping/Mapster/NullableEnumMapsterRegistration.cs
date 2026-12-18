@@ -23,9 +23,10 @@ namespace OneGround.ZGW.Common.Web.Mapping.Mapster;
 /// </remarks>
 public static class NullableEnumMapsterRegistration
 {
-    private static readonly MethodInfo ParseMethod =
-        typeof(NullableEnumMapsterRegistration).GetMethod(nameof(ParseNullableEnum), BindingFlags.NonPublic | BindingFlags.Static)
-        ?? throw new InvalidOperationException($"{nameof(ParseNullableEnum)} method not found via reflection.");
+    private static readonly MethodInfo ParseMethod = typeof(NullableEnumMapsterRegistration).GetMethod(
+        nameof(ParseNullableEnum),
+        BindingFlags.NonPublic | BindingFlags.Static
+    ) ?? throw new InvalidOperationException($"{nameof(ParseNullableEnum)} method not found via reflection.");
 
     /// <summary>
     /// Registers the single global string-&gt;Nullable&lt;enum&gt; rule on <paramref name="config"/>. Call once

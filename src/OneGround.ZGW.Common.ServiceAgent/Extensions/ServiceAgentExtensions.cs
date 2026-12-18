@@ -36,16 +36,13 @@ public static class ServiceAgentExtensions
 
         services.Configure<HttpResiliencePipelineOptions>(optionsKey, configuration.GetSection(optionsKey));
 
-        httpClient.AddResilienceHandler(
-            serviceRoleName,
-            (builder, context) =>
-            {
-                context.EnableReloads<HttpResiliencePipelineOptions>(optionsKey);
-                var options = context.GetOptions<HttpResiliencePipelineOptions>(optionsKey);
+        httpClient.AddResilienceHandler(serviceRoleName, (builder, context) =>
+        {
+            context.EnableReloads<HttpResiliencePipelineOptions>(optionsKey);
+            var options = context.GetOptions<HttpResiliencePipelineOptions>(optionsKey);
 
-                builder.AddRetry(options.Retry).AddTimeout(options.Timeout);
-            }
-        );
+            builder.AddRetry(options.Retry).AddTimeout(options.Timeout);
+        });
 
         if (authorizationType == AuthorizationType.ServiceAccount)
         {

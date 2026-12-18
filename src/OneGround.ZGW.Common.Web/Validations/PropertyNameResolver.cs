@@ -19,25 +19,22 @@ public static class PropertyNameResolver
         if (memberInfo == null)
             return null;
 
-        return _cache.GetOrAdd(
-            (type, memberInfo),
-            _ =>
+        return _cache.GetOrAdd((type, memberInfo), _ =>
+        {
+            // for request model properties annotated with [JsonProperty()]
+            var jsonPropertyAttribute = memberInfo.GetCustomAttribute<JsonPropertyAttribute>();
+            if (jsonPropertyAttribute != null)
             {
-                // for request model properties annotated with [JsonProperty()]
-                var jsonPropertyAttribute = memberInfo.GetCustomAttribute<JsonPropertyAttribute>();
-                if (jsonPropertyAttribute != null)
-                {
-                    return jsonPropertyAttribute.PropertyName ?? memberInfo.Name;
-                }
-                // for request model from querystring annotated with [FromQuery()]
-                var fromQueryAttribute = memberInfo.GetCustomAttribute<FromQueryAttribute>();
-                if (fromQueryAttribute != null)
-                {
-                    return fromQueryAttribute.Name ?? memberInfo.Name;
-                }
-
-                return memberInfo.Name;
+                return jsonPropertyAttribute.PropertyName ?? memberInfo.Name;
             }
-        );
+            // for request model from querystring annotated with [FromQuery()]
+            var fromQueryAttribute = memberInfo.GetCustomAttribute<FromQueryAttribute>();
+            if (fromQueryAttribute != null)
+            {
+                return fromQueryAttribute.Name ?? memberInfo.Name;
+            }
+
+            return memberInfo.Name;
+        });
     }
 }

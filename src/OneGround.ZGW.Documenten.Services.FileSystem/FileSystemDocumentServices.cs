@@ -358,8 +358,7 @@ public class FileSystemDocumentService : IDocumentService
     {
         string key = "FileSystemDocumentServiceSettings";
 
-        var settings =
-            _configuration.GetSection(key).Get<FileSystemDocumentServiceSettings>()
+        var settings = _configuration.GetSection(key).Get<FileSystemDocumentServiceSettings>()
             ?? throw new InvalidOperationException($"{key} section not found in appsettings.");
         return settings;
     }

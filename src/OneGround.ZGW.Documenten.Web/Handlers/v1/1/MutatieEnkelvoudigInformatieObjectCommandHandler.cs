@@ -67,8 +67,8 @@ public abstract class MutatieEnkelvoudigInformatieObjectCommandHandler<T> : Docu
 
     private IDocumentService GetDocumentServiceProvider(IDocumentServicesResolver documentServicesResolver)
     {
-        var documentService =
-            documentServicesResolver.GetDefault() ?? throw new InvalidOperationException("Could not resolve default documentservice provider.");
+        var documentService = documentServicesResolver.GetDefault()
+            ?? throw new InvalidOperationException("Could not resolve default documentservice provider.");
         _logger.LogDebug("Default DMS provider '{ProviderPrefix}' [{documentService}]", documentService.ProviderPrefix, documentService);
 
         return documentService;

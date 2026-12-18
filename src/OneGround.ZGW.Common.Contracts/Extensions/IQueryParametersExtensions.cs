@@ -18,15 +18,12 @@ public static class IQueryParametersExtensions
     /// <returns></returns>
     public static IEnumerable<CachedQueryParameter> GetParameters(this IQueryParameters queryParameters)
     {
-        return Cache.GetOrAdd(
-            queryParameters.GetType(),
-            type =>
-            {
-                return type.GetProperties(BindingFlags.Public | BindingFlags.Instance)
-                    .Where(p => Attribute.IsDefined(p, typeof(FromQueryAttribute)))
-                    .Where(p => p.PropertyType == typeof(string))
-                    .Select(p => new CachedQueryParameter(p));
-            }
-        );
+        return Cache.GetOrAdd(queryParameters.GetType(), type =>
+        {
+            return type.GetProperties(BindingFlags.Public | BindingFlags.Instance)
+                .Where(p => Attribute.IsDefined(p, typeof(FromQueryAttribute)))
+                .Where(p => p.PropertyType == typeof(string))
+                .Select(p => new CachedQueryParameter(p));
+        });
     }
 }

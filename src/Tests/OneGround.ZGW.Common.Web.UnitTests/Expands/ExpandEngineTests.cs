@@ -131,19 +131,12 @@ public class ExpandEngineTests
         var parentValue = new FakeExpandable();
 
         var parent = new FakeResolver("zaaktype", returnValue: parentValue) { CallLog = callLog };
-        var child = new FakeResolver(
-            "zaaktype.statustype",
-            parent: "zaaktype",
-            resolve: (_, resolved, _) =>
-            {
-                // Parent moet al opgelost zijn op het moment dat de child draait.
-                Assert.True(resolved.ContainsKey("zaaktype"));
-                return "Afgerond";
-            }
-        )
+        var child = new FakeResolver("zaaktype.statustype", parent: "zaaktype", resolve: (_, resolved, _) =>
         {
-            CallLog = callLog,
-        };
+            // Parent moet al opgelost zijn op het moment dat de child draait.
+            Assert.True(resolved.ContainsKey("zaaktype"));
+            return "Afgerond";
+        }) { CallLog = callLog };
 
         await Engine(parent, child).ResolveAsync(entity: new FakeExpandable(), ["zaaktype.statustype", "zaaktype"]);
 
@@ -177,14 +170,11 @@ public class ExpandEngineTests
 
         await Engine(new FakeResolver("zaaktype", returnValue: "x")).ResolveListAsync(entities, ["zaaktype"]);
 
-        Assert.All(
-            entities,
-            e =>
-            {
-                Assert.NotNull(e.Expand);
-                Assert.Equal("x", e.Expand!["zaaktype"]);
-            }
-        );
+        Assert.All(entities, e =>
+        {
+            Assert.NotNull(e.Expand);
+            Assert.Equal("x", e.Expand!["zaaktype"]);
+        });
     }
 
     [Fact]

@@ -29,9 +29,8 @@ public class RolRolTypeResolver : IExpandResolver<RolResponseDto>
 
     public async Task<object> ResolveAsync(RolResponseDto entity, IReadOnlyDictionary<string, object> resolved, IReadOnlySet<string> requestedPaths)
     {
-        return await _roltypeCache.GetOrCacheAndGetAsync(
-            $"key_{entity.RolType}",
-            async () => (await _catalogiServiceAgent.GetRolTypeByUrlAsync(entity.RolType)).Response
+        return await _roltypeCache.GetOrCacheAndGetAsync($"key_{entity.RolType}", async () =>
+            (await _catalogiServiceAgent.GetRolTypeByUrlAsync(entity.RolType)).Response
         );
     }
 }

@@ -48,16 +48,13 @@ public class InformatieObjectResolver<TEntity> : IExpandResolver<TEntity>
     {
         // Note: once per request: a list filtered on one informatieobject has N rows that all expand to the same document
         var id = _uriService.GetId(_informatieObjectUrl(entity));
-        var result = await _informatieObjectCache.GetOrCacheAndGetAsync(
-            $"informatieobject_{id}",
-            async () =>
-            {
-                // Note: own scope (so own DbContext) per query: concurrent resolves for entities of one list must not share a scoped DbContext
-                using var scope = _serviceProvider.CreateScope();
+        var result = await _informatieObjectCache.GetOrCacheAndGetAsync($"informatieobject_{id}", async () =>
+        {
+            // Note: own scope (so own DbContext) per query: concurrent resolves for entities of one list must not share a scoped DbContext
+            using var scope = _serviceProvider.CreateScope();
 
-                return await scope.ServiceProvider.GetRequiredService<IMediator>().Send(new GetEnkelvoudigInformatieObjectQuery { Id = id });
-            }
-        );
+            return await scope.ServiceProvider.GetRequiredService<IMediator>().Send(new GetEnkelvoudigInformatieObjectQuery { Id = id });
+        });
         if (!ExpandQueryStatus.IsAvailable(result.Status, "informatieobject"))
         {
             return null;

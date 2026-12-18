@@ -43,9 +43,8 @@ public class ZaakStatusStatusTypeResolver : IExpandResolver<ZaakResponseDto>
             return null;
         }
 
-        return await _statustypeCache.GetOrCacheAndGetAsync(
-            $"key_{status.StatusType}",
-            async () => (await _catalogiServiceAgent.GetStatusTypeByUrlAsync(status.StatusType)).Response
+        return await _statustypeCache.GetOrCacheAndGetAsync($"key_{status.StatusType}", async () =>
+            (await _catalogiServiceAgent.GetStatusTypeByUrlAsync(status.StatusType)).Response
         );
     }
 }

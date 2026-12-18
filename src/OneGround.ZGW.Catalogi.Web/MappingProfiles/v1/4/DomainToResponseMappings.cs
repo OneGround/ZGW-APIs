@@ -55,17 +55,14 @@ internal static class DomainToResponseMappings
             .AfterMapping(
                 (src, dest) =>
                 {
-                    dest.BesluitTypeOmschrijving = Distinct(
-                        src.ZaakTypeBesluitTypen,
-                        b => Resolve(b.BesluitType?.Omschrijving, b.BesluitTypeOmschrijving)
+                    dest.BesluitTypeOmschrijving = Distinct(src.ZaakTypeBesluitTypen, b =>
+                        Resolve(b.BesluitType?.Omschrijving, b.BesluitTypeOmschrijving)
                     );
-                    dest.InformatieObjectTypeOmschrijving = Distinct(
-                        src.ZaakTypeInformatieObjectTypen,
-                        i => Resolve(i.InformatieObjectType?.Omschrijving, i.InformatieObjectTypeOmschrijving)
+                    dest.InformatieObjectTypeOmschrijving = Distinct(src.ZaakTypeInformatieObjectTypen, i =>
+                        Resolve(i.InformatieObjectType?.Omschrijving, i.InformatieObjectTypeOmschrijving)
                     );
-                    dest.DeelZaakTypeIdentificaties = Distinct(
-                        src.ZaakTypeDeelZaakTypen,
-                        d => Resolve(d.DeelZaakType?.Identificatie, d.DeelZaakTypeIdentificatie)
+                    dest.DeelZaakTypeIdentificaties = Distinct(src.ZaakTypeDeelZaakTypen, d =>
+                        Resolve(d.DeelZaakType?.Identificatie, d.DeelZaakTypeIdentificatie)
                     );
 
                     // Built from the source with the same rule as the v1.3 mapping (only the entries with a resolved GerelateerdeZaakType), not from the
@@ -87,13 +84,11 @@ internal static class DomainToResponseMappings
             .AfterMapping(
                 (src, dest) =>
                 {
-                    dest.InformatieObjectTypeOmschrijvingen = Distinct(
-                        src.BesluitTypeInformatieObjectTypen,
-                        i => Resolve(i.InformatieObjectType?.Omschrijving, i.InformatieObjectTypeOmschrijving)
+                    dest.InformatieObjectTypeOmschrijvingen = Distinct(src.BesluitTypeInformatieObjectTypen, i =>
+                        Resolve(i.InformatieObjectType?.Omschrijving, i.InformatieObjectTypeOmschrijving)
                     );
-                    dest.ZaakTypeIdentificaties = Distinct(
-                        src.BesluitTypeZaakTypen,
-                        z => Resolve(z.ZaakType?.Identificatie, z.ZaakTypeIdentificatie)
+                    dest.ZaakTypeIdentificaties = Distinct(src.BesluitTypeZaakTypen, z =>
+                        Resolve(z.ZaakType?.Identificatie, z.ZaakTypeIdentificatie)
                     );
                 }
             );
@@ -175,9 +170,8 @@ internal static class DomainToResponseMappings
     // The lists below are distinct (the response schema says uniqueItems), materialized (see the remarks of the v1.3 mapping) and never null. A null
     // source list (navigation not loaded) gives an empty list; null join entries and entries without a value are left out.
     private static List<string> InformatieObjectTypeOmschrijvingen(ResultaatType resultaatType) =>
-        Distinct(
-            resultaatType.ResultaatTypeInformatieObjectTypen,
-            i => Resolve(i.InformatieObjectType?.Omschrijving, i.InformatieObjectTypeOmschrijving)
+        Distinct(resultaatType.ResultaatTypeInformatieObjectTypen, i =>
+            Resolve(i.InformatieObjectType?.Omschrijving, i.InformatieObjectTypeOmschrijving)
         );
 
     private static List<string> Distinct(IEnumerable<string> values) => values?.Where(v => !string.IsNullOrEmpty(v)).Distinct().ToList() ?? [];

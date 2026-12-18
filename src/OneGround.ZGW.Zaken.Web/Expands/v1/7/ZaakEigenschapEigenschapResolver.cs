@@ -35,9 +35,8 @@ public class ZaakEigenschapEigenschapResolver : IExpandResolver<ZaakEigenschapRe
         IReadOnlySet<string> requestedPaths
     )
     {
-        return await _eigenschapCache.GetOrCacheAndGetAsync(
-            $"key_{entity.Eigenschap}",
-            async () => (await _catalogiServiceAgent.GetEigenschapByUrlAsync(entity.Eigenschap)).Response
+        return await _eigenschapCache.GetOrCacheAndGetAsync($"key_{entity.Eigenschap}", async () =>
+            (await _catalogiServiceAgent.GetEigenschapByUrlAsync(entity.Eigenschap)).Response
         );
     }
 }

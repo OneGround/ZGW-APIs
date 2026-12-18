@@ -49,14 +49,11 @@ public abstract class ChildTypenResolverTestsBase<TParent, TEntity, TResponseDto
     private IExpandResolver<TParent> CreateResolver(Dictionary<Guid, QueryResult<TEntity>> results, IMapper mapper = null)
     {
         var mediatorMock = new Mock<IMediator>();
-        SetupQuery(
-            mediatorMock,
-            id =>
-            {
-                _queried.Add(id);
-                return results[id];
-            }
-        );
+        SetupQuery(mediatorMock, id =>
+        {
+            _queried.Add(id);
+            return results[id];
+        });
 
         var services = new ServiceCollection();
         services.AddScoped(_ => mediatorMock.Object);

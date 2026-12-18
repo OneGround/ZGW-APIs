@@ -33,9 +33,8 @@ public class StatusStatusTypeResolver : IExpandResolver<StatusResponseDto>
         IReadOnlySet<string> requestedPaths
     )
     {
-        return await _statustypeCache.GetOrCacheAndGetAsync(
-            $"key_{entity.StatusType}",
-            async () => (await _catalogiServiceAgent.GetStatusTypeByUrlAsync(entity.StatusType)).Response
+        return await _statustypeCache.GetOrCacheAndGetAsync($"key_{entity.StatusType}", async () =>
+            (await _catalogiServiceAgent.GetStatusTypeByUrlAsync(entity.StatusType)).Response
         );
     }
 }

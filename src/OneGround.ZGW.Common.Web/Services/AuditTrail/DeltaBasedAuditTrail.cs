@@ -529,10 +529,9 @@ public class DeltaBasedAuditTrail : AuditTrailServiceBase
 
     protected async Task<int> GetNextVersionAsync(Guid hoofdObjectId, Guid resourceId, CancellationToken cancellationToken)
     {
-        var last =
-            await _context
-                .AuditTrailDeltas.Where(a => a.HoofdObjectId == hoofdObjectId && a.ResourceId == resourceId)
-                .MaxAsync(a => (int?)a.Versie, cancellationToken)
+        var last = await _context
+            .AuditTrailDeltas.Where(a => a.HoofdObjectId == hoofdObjectId && a.ResourceId == resourceId)
+            .MaxAsync(a => (int?)a.Versie, cancellationToken)
             ?? 0;
 
         return last + 1;

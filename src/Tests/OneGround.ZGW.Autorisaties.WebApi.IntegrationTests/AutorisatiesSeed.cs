@@ -86,12 +86,10 @@ internal static class AutorisatiesSeed
 
     public static void AssertNoConsumerLookup(AutorisatiesWebApplicationFactory factory, string clientId)
     {
-        Assert.DoesNotContain(
-            factory.OutboundHttp.Requests,
-            r =>
-                r.RequestUri!.AbsolutePath.EndsWith("/applicaties/consumer", StringComparison.OrdinalIgnoreCase)
-                && QueryHelpers.ParseQuery(r.RequestUri.Query).TryGetValue("clientId", out var values)
-                && string.Equals(values.ToString(), clientId, StringComparison.OrdinalIgnoreCase)
+        Assert.DoesNotContain(factory.OutboundHttp.Requests, r =>
+            r.RequestUri!.AbsolutePath.EndsWith("/applicaties/consumer", StringComparison.OrdinalIgnoreCase)
+            && QueryHelpers.ParseQuery(r.RequestUri.Query).TryGetValue("clientId", out var values)
+            && string.Equals(values.ToString(), clientId, StringComparison.OrdinalIgnoreCase)
         );
     }
 }

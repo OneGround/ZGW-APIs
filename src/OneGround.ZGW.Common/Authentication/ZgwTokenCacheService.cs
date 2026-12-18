@@ -24,19 +24,16 @@ public class ZgwTokenCacheService : IZgwTokenCacheService
     {
         var cacheKey = $"ZGW-token-{clientId}";
 
-        var tokenWithExpiration = await _memoryCache.GetOrCreateAsync(
-            cacheKey,
-            async entry =>
-            {
-                var tokenResponse = await _zgwTokenService.GetTokenAsync(clientId, clientSecret, cancellationToken);
-                var safeExpiresIn = Math.Max(tokenResponse.ExpiresIn - 60, 1);
-                var expiration = TimeSpan.FromSeconds(safeExpiresIn);
+        var tokenWithExpiration = await _memoryCache.GetOrCreateAsync(cacheKey, async entry =>
+        {
+            var tokenResponse = await _zgwTokenService.GetTokenAsync(clientId, clientSecret, cancellationToken);
+            var safeExpiresIn = Math.Max(tokenResponse.ExpiresIn - 60, 1);
+            var expiration = TimeSpan.FromSeconds(safeExpiresIn);
 
-                entry.AbsoluteExpirationRelativeToNow = expiration;
+            entry.AbsoluteExpirationRelativeToNow = expiration;
 
-                return (tokenResponse.AccessToken, expiration);
-            }
-        );
+            return (tokenResponse.AccessToken, expiration);
+        });
 
         return tokenWithExpiration;
     }

@@ -62,14 +62,11 @@ public class ReadScopeTests
         var nextCalled = false;
 
         var filter = (IAsyncActionFilter)new ReadScopeAttribute().CreateInstance(services);
-        await filter.OnActionExecutionAsync(
-            context,
-            () =>
-            {
-                nextCalled = true;
-                return Task.FromResult(new ActionExecutedContext(actionContext, new List<IFilterMetadata>(), controller: null));
-            }
-        );
+        await filter.OnActionExecutionAsync(context, () =>
+        {
+            nextCalled = true;
+            return Task.FromResult(new ActionExecutedContext(actionContext, new List<IFilterMetadata>(), controller: null));
+        });
 
         Assert.True(nextCalled);
         Assert.Equal("ZTC", resolvedComponent);

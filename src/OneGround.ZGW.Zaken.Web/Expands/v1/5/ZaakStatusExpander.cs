@@ -50,35 +50,29 @@ public class ZaakStatusExpander : IObjectExpander<string>
         if (string.IsNullOrEmpty(zaak)) // Note: This can be happen when this Expander is used within the context of a hoofdzaak (which is mostly of the time not the case)
             return new object(); // Note: VNG return {} instead of null so create a empty object
 
-        var statusDto = await _zaakstatusCache.GetOrCacheAndGetAsync(
-            $"key_zaakstatus_{zaak}",
-            async () =>
+        var statusDto = await _zaakstatusCache.GetOrCacheAndGetAsync($"key_zaakstatus_{zaak}", async () =>
+        {
+            var (response, _error) = await GetZaakStatusAsync(zaak);
+            if (_error != null)
             {
-                var (response, _error) = await GetZaakStatusAsync(zaak);
-                if (_error != null)
-                {
-                    error = _error;
-                    return null;
-                }
-                return response;
+                error = _error;
+                return null;
             }
-        );
+            return response;
+        });
 
         if (expandLookup.ContainsIgnoreCase("status.statustype") && statusDto?.StatusType != null)
         {
-            var statustypeResponse = await _statustypeCache.GetOrCacheAndGetAsync(
-                $"key_{statusDto.StatusType}",
-                async () =>
+            var statustypeResponse = await _statustypeCache.GetOrCacheAndGetAsync($"key_{statusDto.StatusType}", async () =>
+            {
+                var _statustypeResponse = await _catalogiServiceAgent.GetStatusTypeByUrlAsync(statusDto.StatusType);
+                if (!_statustypeResponse.Success)
                 {
-                    var _statustypeResponse = await _catalogiServiceAgent.GetStatusTypeByUrlAsync(statusDto.StatusType);
-                    if (!_statustypeResponse.Success)
-                    {
-                        error = ExpandError.Create(_statustypeResponse.Error);
-                        return null;
-                    }
-                    return _statustypeResponse.Response;
+                    error = ExpandError.Create(_statustypeResponse.Error);
+                    return null;
                 }
-            );
+                return _statustypeResponse.Response;
+            });
 
             var statusDtoExpanded = DtoExpander.Merge(statusDto, new { _expand = new { statustype = statustypeResponse ?? error ?? new object() } });
             return statusDtoExpanded;

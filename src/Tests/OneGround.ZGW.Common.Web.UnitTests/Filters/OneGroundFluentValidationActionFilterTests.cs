@@ -147,14 +147,11 @@ public class OneGroundFluentValidationActionFilterTests
     private static async Task<bool> Execute(OneGroundFluentValidationActionFilter filter, ActionExecutingContext context)
     {
         var nextCalled = false;
-        await filter.OnActionExecutionAsync(
-            context,
-            () =>
-            {
-                nextCalled = true;
-                return Task.FromResult<ActionExecutedContext>(null);
-            }
-        );
+        await filter.OnActionExecutionAsync(context, () =>
+        {
+            nextCalled = true;
+            return Task.FromResult<ActionExecutedContext>(null);
+        });
         return nextCalled;
     }
 

@@ -72,19 +72,16 @@ public class RollenExpander : IObjectExpander<string>
 
             if (expandLookup.ContainsIgnoreCase("rollen.roltype") && rolDto?.RolType != null)
             {
-                var roltypeResponse = await _roltypeCache.GetOrCacheAndGetAsync(
-                    $"key_{rolDto.RolType}",
-                    async () =>
+                var roltypeResponse = await _roltypeCache.GetOrCacheAndGetAsync($"key_{rolDto.RolType}", async () =>
+                {
+                    var _roltypeResponse = await _catalogiServiceAgent.GetRolTypeByUrlAsync(rolDto.RolType);
+                    if (!_roltypeResponse.Success)
                     {
-                        var _roltypeResponse = await _catalogiServiceAgent.GetRolTypeByUrlAsync(rolDto.RolType);
-                        if (!_roltypeResponse.Success)
-                        {
-                            error = ExpandError.Create(_roltypeResponse.Error);
-                            return null;
-                        }
-                        return _roltypeResponse.Response;
+                        error = ExpandError.Create(_roltypeResponse.Error);
+                        return null;
                     }
-                );
+                    return _roltypeResponse.Response;
+                });
 
                 var rolDtoExpanded = DtoExpander.Merge(rolDto, new { _expand = new { roltype = roltypeResponse ?? error ?? new object() } });
                 rollen.Add(rolDtoExpanded);
