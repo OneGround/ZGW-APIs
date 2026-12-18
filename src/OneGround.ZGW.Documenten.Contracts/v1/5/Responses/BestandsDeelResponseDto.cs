@@ -1,6 +1,6 @@
 using Newtonsoft.Json;
 
-namespace OneGround.ZGW.Documenten.Contracts.v1._1.Responses;
+namespace OneGround.ZGW.Documenten.Contracts.v1._5.Responses;
 
 public class BestandsDeelResponseDto
 {

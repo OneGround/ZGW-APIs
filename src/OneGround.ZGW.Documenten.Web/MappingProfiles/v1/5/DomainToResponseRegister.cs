@@ -179,6 +179,12 @@ public class DomainToResponseRegister : IRegister
             .Map(dest => dest.EmailAdres, src => src.EmailAdres)
             .Map(dest => dest.MijnOverheid, src => src.MijnOverheid)
             .Map(dest => dest.Telefoonnummer, src => src.Telefoonnummer);
+
+        // Used by the (version-independent) bestandsdelen endpoint, which serves v1.5 and v1.7.
+        config
+            .NewConfig<BestandsDeel, BestandsDeelResponseDto>()
+            .Map(dest => dest.Url, src => MapsterUrlResolver.ResolveUrl(src))
+            .Map(dest => dest.Lock, src => src.EnkelvoudigInformatieObjectVersie.InformatieObject.Lock);
     }
 
     // Ported verbatim from v1.5's MapLatestEnkelvoudigInformatieObjectVersieResponse.Process(...) (_uriService -> uriService parameter).
@@ -226,14 +232,11 @@ public class DomainToResponseRegister : IRegister
     }
 
     // Ported verbatim from v1.5's MapLatestEnkelvoudigInformatieObjectVersieResponse.MapBestandsDeel(...) (_uriService -> uriService parameter).
-    private static Documenten.Contracts.v1._1.Responses.BestandsDeelResponseDto MapBestandsDeel(
-        BestandsDeel bestandsdeel,
-        IEntityUriService uriService
-    )
+    private static BestandsDeelResponseDto MapBestandsDeel(BestandsDeel bestandsdeel, IEntityUriService uriService)
     {
         var uri = uriService.GetUri(bestandsdeel);
 
-        return new Documenten.Contracts.v1._1.Responses.BestandsDeelResponseDto
+        return new BestandsDeelResponseDto
         {
             Url = uri,
             Omvang = bestandsdeel.Omvang,

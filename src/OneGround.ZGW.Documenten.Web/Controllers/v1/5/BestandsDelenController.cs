@@ -12,18 +12,17 @@ using OneGround.ZGW.Common.Web.Authorization;
 using OneGround.ZGW.Common.Web.Controllers;
 using OneGround.ZGW.Common.Web.Services;
 using OneGround.ZGW.Common.Web.Versioning;
-using OneGround.ZGW.Documenten.Contracts.v1._1.Requests;
-using OneGround.ZGW.Documenten.Contracts.v1._1.Responses;
+using OneGround.ZGW.Documenten.Contracts.v1._5.Requests;
+using OneGround.ZGW.Documenten.Contracts.v1._5.Responses;
 using OneGround.ZGW.Documenten.Web.Authorization;
-using OneGround.ZGW.Documenten.Web.Contracts.v1._1;
+using OneGround.ZGW.Documenten.Web.Contracts.v1._5;
 using OneGround.ZGW.Documenten.Web.Handlers.v1._5;
 using Swashbuckle.AspNetCore.Annotations;
 
-namespace OneGround.ZGW.Documenten.Web.Controllers.v1._1;
+namespace OneGround.ZGW.Documenten.Web.Controllers.v1._5;
 
 [ApiController]
 [Authorize]
-[ZgwApiVersion(Api.LatestVersion_1_1)]
 [ZgwApiVersion(Api.LatestVersion_1_5)]
 [ZgwApiVersion(Api.LatestVersion_1_7)]
 public class BestandsDelenController : ZGWControllerBase

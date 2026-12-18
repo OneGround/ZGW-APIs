@@ -1,7 +1,7 @@
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 
-namespace OneGround.ZGW.Documenten.Contracts.v1._1.Requests;
+namespace OneGround.ZGW.Documenten.Contracts.v1._5.Requests;
 
 public class BestandsDeelUploadRequestDto
 {

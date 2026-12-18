@@ -664,7 +664,7 @@ public class EnkelvoudigInformatieObjectenController : ZGWControllerBase
             if (_applicationConfiguration.DocumentJobPrioritizationAtDownload)
             {
                 await _mediator.Send(
-                    new Handlers.v1._1.PrioritizationDocumentJobCommand
+                    new Handlers.v1._5.PrioritizationDocumentJobCommand
                     {
                         EnkelvoudigInformatieObjectId = enkelvoudigInformatieObjectVersie.EnkelvoudigInformatieObjectId,
                     },

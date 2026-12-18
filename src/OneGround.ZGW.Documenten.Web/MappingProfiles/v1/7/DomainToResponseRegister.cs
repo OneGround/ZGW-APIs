@@ -211,14 +211,14 @@ public class DomainToResponseRegister : IRegister
     }
 
     // Ported verbatim from v1.7's MapLatestEnkelvoudigInformatieObjectVersieResponse.MapBestandsDeel(...) (_uriService -> uriService parameter).
-    private static Documenten.Contracts.v1._1.Responses.BestandsDeelResponseDto MapBestandsDeel(
+    private static Documenten.Contracts.v1._5.Responses.BestandsDeelResponseDto MapBestandsDeel(
         BestandsDeel bestandsdeel,
         IEntityUriService uriService
     )
     {
         var uri = uriService.GetUri(bestandsdeel);
 
-        return new Documenten.Contracts.v1._1.Responses.BestandsDeelResponseDto
+        return new Documenten.Contracts.v1._5.Responses.BestandsDeelResponseDto
         {
             Url = uri,
             Omvang = bestandsdeel.Omvang,

@@ -39,4 +39,9 @@ public class ApiRoutes
 
         public const string Delete = Base + "/verzendingen/{id}";
     }
+
+    public static class BestandsDelen
+    {
+        public const string Upload = Base + "/bestandsdelen/{id}";
+    }
 }

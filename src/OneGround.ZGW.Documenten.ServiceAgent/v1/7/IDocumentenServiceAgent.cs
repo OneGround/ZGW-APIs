@@ -23,7 +23,7 @@ public interface IDocumentenServiceAgent
         ServiceAgentResponse<(EnkelvoudigInformatieObjectResponseDto enkelvoudigInformatieObject, object expandedEnkelvoudigInformatieObject)>
     > GetEnkelvoudigInformatieObjectByUrlAsync(string enkelvoudigInformatieObjectUrl, string expand);
     Task<ServiceAgentResponse<EnkelvoudigInformatieObjectResponseDto>> GetEnkelvoudigInformatieObjectAsync(Guid enkelvoudigInformatieObjectId);
-    Task<ServiceAgentResponse<Contracts.v1._1.Responses.BestandsDeelResponseDto>> AddBestandsdeelAsync(
+    Task<ServiceAgentResponse<Contracts.v1._5.Responses.BestandsDeelResponseDto>> AddBestandsdeelAsync(
         string bestandsdeelUrl,
         MultipartFormDataContent multipartFormDataContent
     );

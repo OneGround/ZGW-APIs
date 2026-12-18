@@ -45,46 +45,6 @@ public class GebruiksRechtenController : ZGWControllerBase
         : base(logger, mediator, mapper, errorResponseBuilder) { }
 
     /// <summary>
-    /// Alle GEBRUIKSRECHTen opvragen.
-    /// Deze lijst kan gefilterd wordt met query-string parameters.
-    /// </summary>
-    /// <response code="401">Unauthorized</response>
-    /// <response code="403">Forbidden</response>
-    /// <response code="429">Too Many Requests</response>
-    /// <response code="500">Internal Server Error</response>
-    [HttpGet(ApiRoutes.GebruiksRechten.GetAll, Name = Operations.GebruiksRechten.List)]
-    [Scope(AuthorizationScopes.Documenten.Read)]
-    [SwaggerResponse(StatusCodes.Status200OK, Type = typeof(List<GebruiksRechtResponseDto>))]
-    [SwaggerResponse(StatusCodes.Status400BadRequest, Type = typeof(ErrorResponse))]
-    [ZgwApiVersion(Api.LatestVersion_1_1)]
-    [ServiceFilter(typeof(ValidateQueryParametersFilter<GetAllGebruiksRechtenQueryParameters>))]
-    public async Task<IActionResult> GetAllAsync(
-        [FromQuery] GetAllGebruiksRechtenQueryParameters queryParameters,
-        CancellationToken cancellationToken
-    )
-    {
-        _logger.LogDebug("{ControllerMethod} called with {@FromQuery}", nameof(GetAllAsync), queryParameters);
-
-        var filter = _mapper.Map<GetAllGebruiksRechtenFilter>(queryParameters);
-
-        var result = await _mediator.Send(new GetAllGebruiksRechtenQuery { GetAllGebruiksRechtenFilter = filter }, cancellationToken);
-
-        var gebruiksRechtenResponse = _mapper.Map<List<GebruiksRechtResponseDto>>(result.Result);
-
-        await _mediator.Send(
-            new LogAuditTrailGetObjectListCommand
-            {
-                RetrieveCatagory = RetrieveCatagory.All,
-                TotalCount = result.Result.Count,
-                AuditTrailOptions = new AuditTrailOptions { Bron = ServiceRoleName.DRC, Resource = "gebruiksrecht" },
-            },
-            cancellationToken
-        );
-
-        return Ok(gebruiksRechtenResponse);
-    }
-
-    /// <summary>
     /// Voeg GEBRUIKSRECHTen toe voor een INFORMATIEOBJECT.
     /// </summary>
     /// <remarks>
@@ -98,7 +58,6 @@ public class GebruiksRechtenController : ZGWControllerBase
     [Scope(AuthorizationScopes.Documenten.Create)]
     [SwaggerResponse(StatusCodes.Status400BadRequest, Type = typeof(ErrorResponse))]
     [SwaggerResponse(StatusCodes.Status201Created, Type = typeof(GebruiksRechtResponseDto))]
-    [ZgwApiVersion(Api.LatestVersion_1_1)]
     [ZgwApiVersion(Api.LatestVersion_1_5)]
     [ZgwApiVersion(Api.LatestVersion_1_7)]
     public async Task<IActionResult> AddAsync([FromBody] GebruiksRechtRequestDto gebruiksRechtRequest, CancellationToken cancellationToken)
@@ -141,7 +100,6 @@ public class GebruiksRechtenController : ZGWControllerBase
     [SwaggerResponse(StatusCodes.Status400BadRequest, Type = typeof(ErrorResponse))]
     [SwaggerResponse(StatusCodes.Status409Conflict, Type = typeof(ErrorResponse))]
     [SwaggerResponse(StatusCodes.Status200OK, Type = typeof(GebruiksRechtResponseDto))]
-    [ZgwApiVersion(Api.LatestVersion_1_1)]
     [ZgwApiVersion(Api.LatestVersion_1_5)]
     [ZgwApiVersion(Api.LatestVersion_1_7)]
     public async Task<IActionResult> UpdateAsync(
@@ -199,7 +157,6 @@ public class GebruiksRechtenController : ZGWControllerBase
     [SwaggerResponse(StatusCodes.Status400BadRequest, Type = typeof(ErrorResponse))]
     [SwaggerResponse(StatusCodes.Status409Conflict, Type = typeof(ErrorResponse))]
     [SwaggerResponse(StatusCodes.Status200OK, Type = typeof(GebruiksRechtResponseDto))]
-    [ZgwApiVersion(Api.LatestVersion_1_1)]
     [ZgwApiVersion(Api.LatestVersion_1_5)]
     [ZgwApiVersion(Api.LatestVersion_1_7)]
     public async Task<IActionResult> PartialUpdateAsync([FromBody] JObject partialGebruiksRechtRequest, Guid id, CancellationToken cancellationToken)
@@ -252,7 +209,6 @@ public class GebruiksRechtenController : ZGWControllerBase
     [HttpDelete(ApiRoutes.GebruiksRechten.Delete, Name = Operations.GebruiksRechten.Delete)]
     [Scope(AuthorizationScopes.Documenten.Delete)]
     [SwaggerResponse(StatusCodes.Status400BadRequest, Type = typeof(ErrorResponse))]
-    [ZgwApiVersion(Api.LatestVersion_1_1)]
     [ZgwApiVersion(Api.LatestVersion_1_5)]
     [ZgwApiVersion(Api.LatestVersion_1_7)]
     public async Task<IActionResult> DeleteAsync(Guid id, CancellationToken cancellationToken)

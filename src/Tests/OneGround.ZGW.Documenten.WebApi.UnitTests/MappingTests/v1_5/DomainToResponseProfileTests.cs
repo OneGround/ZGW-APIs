@@ -608,4 +608,32 @@ public class DomainToResponseProfileTests : IDisposable
 
         Assert.Equal("https://example.test/informatieobjecttypen/fallback", result.InformatieObjectType);
     }
+
+    [Fact]
+    public void BestandsDeel_Maps_To_BestandsDeelResponseDto()
+    {
+        var informatieObject = new EnkelvoudigInformatieObject { Id = Guid.NewGuid(), Lock = "lock-bd" };
+        var version = new EnkelvoudigInformatieObjectVersie
+        {
+            Id = Guid.NewGuid(),
+            Versie = 1,
+            InformatieObject = informatieObject,
+        };
+        var value = new BestandsDeel
+        {
+            Id = Guid.NewGuid(),
+            Volgnummer = 3,
+            Omvang = 777,
+            Voltooid = true,
+            EnkelvoudigInformatieObjectVersie = version,
+        };
+
+        var result = _mapper.Map<BestandsDeelResponseDto>(value);
+
+        Assert.Equal(DrcMapperTestHost.Resolved(value), result.Url);
+        Assert.Equal(value.Volgnummer, result.Volgnummer);
+        Assert.Equal(value.Omvang, result.Omvang);
+        Assert.Equal(value.Voltooid, result.Voltooid);
+        Assert.Equal(informatieObject.Lock, result.Lock);
+    }
 }

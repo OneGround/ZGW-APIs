@@ -25,8 +25,8 @@ using Swashbuckle.AspNetCore.Annotations;
 namespace OneGround.ZGW.Documenten.Web.Controllers.v1;
 
 // Note: The versioned resource endpoints (GetAll/Get/Create/Update/Download/Lock/Unlock) live in the
-// per-version controllers (v1/1, v1/5, v1/7). This base controller only hosts the endpoints that never
-// changed across versions and are therefore shared by all currently supported versions: Delete (1.1/1.5,
+// per-version controllers (v1/5, v1/7). This base controller only hosts the endpoints that never
+// changed across versions and are therefore shared by all currently supported versions: Delete (1.5,
 // 1.7 has its own) and the audit-trail reads (all versions).
 [ApiController]
 [Authorize]
@@ -61,7 +61,6 @@ public class EnkelvoudigInformatieObjectenController : ZGWControllerBase
     [Scope(AuthorizationScopes.Documenten.Delete)]
     [SwaggerResponse(StatusCodes.Status400BadRequest, Type = typeof(ErrorResponse))]
     [SwaggerResponse(StatusCodes.Status409Conflict, Type = typeof(ErrorResponse))]
-    [ZgwApiVersion(Api.LatestVersion_1_1)]
     [ZgwApiVersion(Api.LatestVersion_1_5)]
     public async Task<IActionResult> DeleteAsync(Guid id, CancellationToken cancellationToken)
     {
@@ -105,7 +104,6 @@ public class EnkelvoudigInformatieObjectenController : ZGWControllerBase
     /// <response code="500">Internal Server Error</response>
     [HttpGet(ApiRoutes.EnkelvoudigInformatieObjectAudittrail.GetAll, Name = Operations.EnkelvoudigInformatieObjectAudittrail.List)]
     [Scope(AuthorizationScopes.AuditTrails.Read)]
-    [ZgwApiVersion(Api.LatestVersion_1_1)]
     [ZgwApiVersion(Api.LatestVersion_1_5)]
     [ZgwApiVersion(Api.LatestVersion_1_7)]
     [SwaggerResponse(StatusCodes.Status200OK, Type = typeof(List<AuditTrailRegelDto>))]
@@ -150,7 +148,6 @@ public class EnkelvoudigInformatieObjectenController : ZGWControllerBase
     /// <response code="500">Internal Server Error</response>
     [HttpGet(ApiRoutes.EnkelvoudigInformatieObjectAudittrail.Get, Name = Operations.EnkelvoudigInformatieObjectAudittrail.Read)]
     [Scope(AuthorizationScopes.AuditTrails.Read)]
-    [ZgwApiVersion(Api.LatestVersion_1_1)]
     [ZgwApiVersion(Api.LatestVersion_1_5)]
     [ZgwApiVersion(Api.LatestVersion_1_7)]
     [SwaggerResponse(StatusCodes.Status200OK, Type = typeof(AuditTrailRegelDto))]

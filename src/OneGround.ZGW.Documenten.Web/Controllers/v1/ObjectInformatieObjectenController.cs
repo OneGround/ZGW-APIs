@@ -40,47 +40,6 @@ public class ObjectInformatieObjectenController : ZGWControllerBase
     )
         : base(logger, mediator, mapper, errorResponseBuilder) { }
 
-    /// <summary>
-    /// Alle OBJECT-INFORMATIEOBJECT relaties opvragen.
-    /// Deze lijst kan gefilterd wordt met query-string parameters.
-    /// </summary>
-    /// <response code="401">Unauthorized</response>
-    /// <response code="403">Forbidden</response>
-    /// <response code="429">Too Many Requests</response>
-    /// <response code="500">Internal Server Error</response>
-    [HttpGet(ApiRoutes.ObjectInformatieObjecten.GetAll, Name = Operations.ObjectInformatieObjecten.List)]
-    [Scope(AuthorizationScopes.Documenten.Read)]
-    [SwaggerResponse(StatusCodes.Status200OK, Type = typeof(List<ObjectInformatieObjectResponseDto>))]
-    [SwaggerResponse(StatusCodes.Status400BadRequest, Type = typeof(ErrorResponse))]
-    [ZgwApiVersion(Api.LatestVersion_1_1)]
-    [ServiceFilter(typeof(ValidateQueryParametersFilter<GetAllObjectInformatieObjectenQueryParameters>))]
-    public async Task<IActionResult> GetAllAsync(
-        [FromQuery] GetAllObjectInformatieObjectenQueryParameters queryParameters,
-        CancellationToken cancellationToken
-    )
-    {
-        _logger.LogDebug("{ControllerMethod} called with {@FromQuery}", nameof(GetAllAsync), queryParameters);
-
-        var filter = _mapper.Map<GetAllObjectInformatieObjectenFilter>(queryParameters);
-
-        var result = await _mediator.Send(
-            new GetAllObjectInformatieObjectenQuery { GetAllObjectInformatieObjectenFilter = filter },
-            cancellationToken
-        );
-
-        var objectInformatieObjectenResponse = _mapper.Map<List<ObjectInformatieObjectResponseDto>>(result.Result);
-
-        // TODO: Still deciding if this makes sense (because can generate lot of audittrail logs)
-        //await _mediator.Send(new LogAuditTrailGetObjectListCommand
-        //{
-        //    RetrieveCatagory = RetrieveCatagory.All,
-        //    TotalCount = result.Result.Count,
-        //    AuditTrailOptions = new AuditTrailOptions { Bron = "DRC", Resource = "objectinformatieobject" }
-        //});
-
-        return Ok(objectInformatieObjectenResponse);
-    }
-
     //
     // HTTP POST http://documenten.user.local:5007/api/v1/objectinformatieobjecten
 
@@ -99,7 +58,6 @@ public class ObjectInformatieObjectenController : ZGWControllerBase
     [Scope(AuthorizationScopes.Documenten.Create)]
     [SwaggerResponse(StatusCodes.Status400BadRequest, Type = typeof(ErrorResponse))]
     [SwaggerResponse(StatusCodes.Status201Created, Type = typeof(ObjectInformatieObjectResponseDto))]
-    [ZgwApiVersion(Api.LatestVersion_1_1)]
     [ZgwApiVersion(Api.LatestVersion_1_5)]
     [ZgwApiVersion(Api.LatestVersion_1_7)]
     public async Task<IActionResult> AddAsync(
@@ -154,7 +112,6 @@ public class ObjectInformatieObjectenController : ZGWControllerBase
     [HttpDelete(ApiRoutes.ObjectInformatieObjecten.Delete, Name = Operations.ObjectInformatieObjecten.Delete)]
     [Scope(AuthorizationScopes.Documenten.Delete)]
     [SwaggerResponse(StatusCodes.Status400BadRequest, Type = typeof(ErrorResponse))]
-    [ZgwApiVersion(Api.LatestVersion_1_1)]
     [ZgwApiVersion(Api.LatestVersion_1_5)]
     [ZgwApiVersion(Api.LatestVersion_1_7)]
     public async Task<IActionResult> DeleteAsync(Guid id, CancellationToken cancellationToken)

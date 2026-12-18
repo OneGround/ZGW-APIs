@@ -10,7 +10,7 @@ using OneGround.ZGW.Common.Handlers;
 using OneGround.ZGW.Common.Web.Services;
 using OneGround.ZGW.Documenten.DataModel;
 using OneGround.ZGW.Documenten.Services;
-using OneGround.ZGW.Documenten.Web.Handlers.v1._1;
+using OneGround.ZGW.Documenten.Web.Handlers.v1._7;
 using Xunit;
 using CreateV1_5Command = OneGround.ZGW.Documenten.Web.Handlers.v1._5.CreateEnkelvoudigInformatieObjectCommand;
 using CreateV1_5Handler = OneGround.ZGW.Documenten.Web.Handlers.v1._5.CreateEnkelvoudigInformatieObjectCommandHandler;
@@ -419,39 +419,6 @@ public class CreateEnkelvoudigInformatieObjectVersionsTests : EnkelvoudigInforma
             Times.Never
         );
         _mockNotificatieService.Verify(m => m.NotifyAsync(It.IsAny<Notification>(), default), Times.Never);
-    }
-
-    [Fact]
-    public async Task CreateV1_1_SetsLatestVertrouwelijkheidAanduiding_ToVersieValue()
-    {
-        await SetupMocksAsync();
-
-        var handler = CreateHandler();
-
-        var command = new CreateEnkelvoudigInformatieObjectCommand
-        {
-            EnkelvoudigInformatieObjectVersie = new EnkelvoudigInformatieObjectVersie
-            {
-                Inhoud = null,
-                Bestandsomvang = 0,
-                Bestandsnaam = "vha_test_v1_1.txt",
-                Bronorganisatie = "999990482",
-                Formaat = "raw",
-                Taal = "eng",
-                Vertrouwelijkheidaanduiding = VertrouwelijkheidAanduiding.intern,
-                InformatieObjectType = "http://catalogi.user.local:5011/api/v1/informatieobjecttypen/7ce6dd03-a386-4771-834c-1f4c4deb0f8f",
-                InformatieObject = new EnkelvoudigInformatieObject
-                {
-                    LatestInformatieObjectType = "http://catalogi.user.local:5011/api/v1/informatieobjecttypen/7ce6dd03-a386-4771-834c-1f4c4deb0f8f",
-                },
-            },
-        };
-
-        var result = await handler.Handle(command, CancellationToken.None);
-
-        Assert.Equal(CommandStatus.OK, result.Status);
-        var savedEio = _mockDbContext.EnkelvoudigInformatieObjecten.Single(e => e.Id == result.Result.InformatieObject.Id);
-        Assert.Equal(VertrouwelijkheidAanduiding.intern, savedEio.LatestVertrouwelijkheidAanduiding);
     }
 
     [Fact]

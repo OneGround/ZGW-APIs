@@ -17,11 +17,11 @@ using OneGround.ZGW.Common.Handlers;
 using OneGround.ZGW.Common.ServiceAgent;
 using OneGround.ZGW.Common.Web.Authorization;
 using OneGround.ZGW.Common.Web.Services;
-using OneGround.ZGW.Documenten.Contracts.v1._1.Requests;
+using OneGround.ZGW.Documenten.Contracts.v1._7.Requests;
 using OneGround.ZGW.Documenten.DataModel;
 using OneGround.ZGW.Documenten.Services;
 using OneGround.ZGW.Documenten.Web.Concurrency;
-using OneGround.ZGW.Documenten.Web.Handlers.v1._1;
+using OneGround.ZGW.Documenten.Web.Handlers.v1._7;
 using OneGround.ZGW.Documenten.WebApi.UnitTests.MappingTests;
 using Polly;
 using Xunit;
@@ -1020,34 +1020,6 @@ public class UpdateEnkelvoudigInformatieObjectVersionsTests
         return currentEnkelvoudigInformatieObject;
     }
 
-    [Fact]
-    public async Task UpdateV1_1_SetsLatestVertrouwelijkheidAanduiding_ToVersieValue()
-    {
-        await SetupMocksAsync();
-
-        var handler = CreateHandler();
-
-        var current = await SetupCurrentEnkelvoudigInformatieObject("vha_test_base.txt", currentInhoud: null, currentBestandsomvang: 0);
-
-        var merged = MergeWithCurrentEnkelvoudigInformatieObject(
-            current,
-            partialEnkelvoudigInformatieObjectRequest: JsonConvert.DeserializeObject("{ 'vertrouwelijkheidaanduiding': 'intern' }")
-        );
-        merged.Vertrouwelijkheidaanduiding = VertrouwelijkheidAanduiding.intern;
-
-        var command = new UpdateEnkelvoudigInformatieObjectCommand
-        {
-            EnkelvoudigInformatieObjectVersie = merged,
-            ExistingEnkelvoudigInformatieObjectId = current.Id,
-        };
-
-        var result = await handler.Handle(command, CancellationToken.None);
-
-        Assert.Equal(CommandStatus.OK, result.Status);
-        var savedEio = _mockDbContext.EnkelvoudigInformatieObjecten.Single(e => e.Id == result.Result.InformatieObject.Id);
-        Assert.Equal(VertrouwelijkheidAanduiding.intern, savedEio.LatestVertrouwelijkheidAanduiding);
-    }
-
     private const string OtherInformatieObjectType =
         "http://catalogi.user.local:5011/api/v1/informatieobjecttypen/eedf605b-f0e5-4076-9cb5-52cde1e4c2ce";
 
@@ -1201,20 +1173,6 @@ public class UpdateEnkelvoudigInformatieObjectVersionsTests
     }
 
     [Fact]
-    public Task UpdateV1_1_WithSameInformatieObjectType_Is_Forbidden_When_Vertrouwelijkheidaanduiding_Exceeds_Maximum() =>
-        AssertRaisedVertrouwelijkheidaanduidingAboveMaximumIsForbiddenAsync<
-            UpdateEnkelvoudigInformatieObjectCommandHandler,
-            UpdateEnkelvoudigInformatieObjectCommand
-        >(
-            (versie, id) =>
-                new UpdateEnkelvoudigInformatieObjectCommand
-                {
-                    EnkelvoudigInformatieObjectVersie = versie,
-                    ExistingEnkelvoudigInformatieObjectId = id,
-                }
-        );
-
-    [Fact]
     public Task UpdateV1_5_WithSameInformatieObjectType_Is_Forbidden_When_Vertrouwelijkheidaanduiding_Exceeds_Maximum() =>
         AssertRaisedVertrouwelijkheidaanduidingAboveMaximumIsForbiddenAsync<UpdateV1_5Handler, UpdateV1_5Command>(
             (versie, id) => new UpdateV1_5Command { EnkelvoudigInformatieObjectVersie = versie, ExistingEnkelvoudigInformatieObjectId = id }
@@ -1224,20 +1182,6 @@ public class UpdateEnkelvoudigInformatieObjectVersionsTests
     public Task UpdateV1_7_WithSameInformatieObjectType_Is_Forbidden_When_Vertrouwelijkheidaanduiding_Exceeds_Maximum() =>
         AssertRaisedVertrouwelijkheidaanduidingAboveMaximumIsForbiddenAsync<UpdateV1_7Handler, UpdateV1_7Command>(
             (versie, id) => new UpdateV1_7Command { EnkelvoudigInformatieObjectVersie = versie, ExistingEnkelvoudigInformatieObjectId = id }
-        );
-
-    [Fact]
-    public Task UpdateV1_1_WithSameInformatieObjectType_Succeeds_When_Vertrouwelijkheidaanduiding_Within_Maximum() =>
-        AssertRaisedVertrouwelijkheidaanduidingWithinMaximumSucceedsAsync<
-            UpdateEnkelvoudigInformatieObjectCommandHandler,
-            UpdateEnkelvoudigInformatieObjectCommand
-        >(
-            (versie, id) =>
-                new UpdateEnkelvoudigInformatieObjectCommand
-                {
-                    EnkelvoudigInformatieObjectVersie = versie,
-                    ExistingEnkelvoudigInformatieObjectId = id,
-                }
         );
 
     [Fact]
@@ -1494,7 +1438,7 @@ public class UpdateEnkelvoudigInformatieObjectVersionsTests
 
     private UpdateV1_5Handler BuildV1_5UpdateHandler() => BuildUpdateHandler<UpdateV1_5Handler>();
 
-    // The v1.1, v1.5 and v1.7 update handlers have the same constructor
+    // The v1.5 and v1.7 update handlers have the same constructor
     private THandler BuildUpdateHandler<THandler>()
         where THandler : class
     {

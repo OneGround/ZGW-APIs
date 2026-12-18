@@ -8,6 +8,7 @@ using OneGround.ZGW.Documenten.Contracts.v1.Requests;
 using OneGround.ZGW.Documenten.DataModel;
 using OneGround.ZGW.Documenten.Web.Models.v1;
 using Xunit;
+using GetAllGebruiksRechtenQueryParameters = OneGround.ZGW.Documenten.Contracts.v1._7.Queries.GetAllGebruiksRechtenQueryParameters;
 
 namespace OneGround.ZGW.Documenten.WebApi.UnitTests.MappingTests;
 
@@ -23,23 +24,6 @@ public class RequestToDomainProfileTests : IDisposable
     }
 
     public void Dispose() => _host.Dispose();
-
-    [Fact]
-    public void GetAllEnkelvoudigInformatieObjectenQueryParameters_Maps_To_GetAllEnkelvoudiginformatieobjectenFilter()
-    {
-        // Setup
-        _fixture.Customize<GetAllEnkelvoudigInformatieObjectenQueryParameters>(c =>
-            c.With(p => p.Identificatie, "DOC-2020-0000001").With(p => p.Bronorganisatie, "999990561")
-        );
-        var value = _fixture.Create<GetAllEnkelvoudigInformatieObjectenQueryParameters>();
-
-        // Act
-        var result = _mapper.Map<GetAllEnkelvoudigInformatieObjectenFilter>(value);
-
-        // Assert
-        Assert.Equal(value.Identificatie, result.Identificatie);
-        Assert.Equal(value.Bronorganisatie, result.Bronorganisatie);
-    }
 
     [Fact]
     public void GetGetAllObjectInformatieObjectenQueryParameters_Maps_To_GetAllObjectInformatieObjectenFilter()

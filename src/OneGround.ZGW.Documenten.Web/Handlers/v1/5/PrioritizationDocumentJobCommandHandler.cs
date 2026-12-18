@@ -9,7 +9,7 @@ using OneGround.ZGW.Common.Handlers;
 using OneGround.ZGW.Common.Messaging;
 using OneGround.ZGW.Common.Web.Authorization;
 
-namespace OneGround.ZGW.Documenten.Web.Handlers.v1._1;
+namespace OneGround.ZGW.Documenten.Web.Handlers.v1._5;
 
 class PrioritizationDocumentJobCommandHandler : IRequestHandler<PrioritizationDocumentJobCommand, CommandResult>
 {

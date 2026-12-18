@@ -142,12 +142,12 @@ public class DocumentenServiceAgent : ZGWServiceAgent<DocumentenServiceAgent>, I
         return GetAsync<EnkelvoudigInformatieObjectResponseDto>(url);
     }
 
-    public async Task<ServiceAgentResponse<Contracts.v1._1.Responses.BestandsDeelResponseDto>> AddBestandsdeelAsync(
+    public async Task<ServiceAgentResponse<Contracts.v1._5.Responses.BestandsDeelResponseDto>> AddBestandsdeelAsync(
         string bestandsdeelUrl,
         MultipartFormDataContent multipartFormDataContent
     )
     {
-        return await PutAsync<Contracts.v1._1.Responses.BestandsDeelResponseDto>(new Uri(bestandsdeelUrl), multipartFormDataContent);
+        return await PutAsync<Contracts.v1._5.Responses.BestandsDeelResponseDto>(new Uri(bestandsdeelUrl), multipartFormDataContent);
     }
 
     public async Task<ServiceAgentResponse> UnlockAsync(string enkelvoudigInformatieObjectUrl)

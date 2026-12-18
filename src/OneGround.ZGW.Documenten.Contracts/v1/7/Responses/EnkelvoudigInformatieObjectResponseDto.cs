@@ -18,5 +18,5 @@ public class EnkelvoudigInformatieObjectResponseDto : EnkelvoudigInformatieObjec
     public bool Locked { get; set; }
 
     [JsonProperty("bestandsdelen", Order = 73)]
-    public List<_1.Responses.BestandsDeelResponseDto> BestandsDelen { get; set; } = [];
+    public List<_5.Responses.BestandsDeelResponseDto> BestandsDelen { get; set; } = [];
 }

@@ -47,7 +47,7 @@ class CachedDocumentServiceAgent : ICachedDocumentenServiceAgent
         return _agent.GetEnkelvoudigInformatieObjectAsync(enkelvoudigInformatieObjectId);
     }
 
-    public Task<ServiceAgentResponse<Contracts.v1._1.Responses.BestandsDeelResponseDto>> AddBestandsdeelAsync(
+    public Task<ServiceAgentResponse<Contracts.v1._5.Responses.BestandsDeelResponseDto>> AddBestandsdeelAsync(
         string bestandsdeelUrl,
         MultipartFormDataContent multipartFormDataContent
     )
