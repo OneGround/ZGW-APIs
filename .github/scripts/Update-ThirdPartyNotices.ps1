@@ -36,7 +36,7 @@ if ($MyInvocation.InvocationName -eq '.') {
 
 $ErrorActionPreference = 'Stop'
 
-$nugetLicenseVersion = '4.0.18'
+$nugetLicenseVersion = '4.0.21'
 $allowedLicenses = 'MIT;Apache-2.0;BSD-3-Clause;PostgreSQL;LGPL-3.0-or-later;LGPL-3.0-only'
 $rootDir = Resolve-Path "$PSScriptRoot/../../"
 $solution = Join-Path $rootDir 'src/ZGW.all.sln'
