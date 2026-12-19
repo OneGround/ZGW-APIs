@@ -17,8 +17,8 @@
     <PackageVersion Include="Hangfire.Console.Extensions" Version="2.1.2" />
     <PackageVersion Include="Hangfire.Core" Version="1.8.25" />
     <PackageVersion Include="Hangfire.PostgreSql" Version="1.21.1" />
-    <PackageVersion Include="Mapster" Version="10.0.14" />
-    <PackageVersion Include="Mapster.DependencyInjection" Version="10.0.14" />
+    <PackageVersion Include="Mapster" Version="10.0.15" />
+    <PackageVersion Include="Mapster.DependencyInjection" Version="10.0.15" />
     <PackageVersion Include="MassTransit" Version="[8.5.11]" />
     <PackageVersion Include="MassTransit.Hangfire" Version="[8.5.11]" />
     <PackageVersion Include="MassTransit.RabbitMQ" Version="[8.5.11]" />
