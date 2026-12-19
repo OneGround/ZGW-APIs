@@ -16,7 +16,7 @@ runs:
 
     - name: Install nuget-license
       shell: bash
-      run: dotnet tool install --global nuget-license --version 4.0.18
+      run: dotnet tool install --global nuget-license --version 4.0.21
 
     - name: Regenerate notices
       shell: pwsh
