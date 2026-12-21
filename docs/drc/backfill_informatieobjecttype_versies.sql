@@ -13,8 +13,14 @@
 --   * Run it AFTER the EF migration has been applied. Until the backfill has run, the API falls back to the type of the document for
 --     versions without a type, and when the type of a document changes it first gives the versions without a type the previous type,
 --     so history is kept. The backfill is needed to make the column on the versions complete (and so to remove that fallback).
---   * Needs PostgreSQL 11 or newer (the DO block commits while it runs). Run it on a connection WITHOUT an open transaction
---     (psql autocommit, or pgAdmin/DBeaver in auto-commit mode), as a role that may update the table.
+--   * Needs PostgreSQL 11 or newer (the DO block commits while it runs), and a role that may update the table.
+--   * IMPORTANT: the DO block must NOT run inside a transaction, otherwise it stops at once with
+--       ERROR:  invalid transaction termination   (SQL state 2D000, "at COMMIT")
+--     That happens when the client wraps what it sends in a transaction: a client in manual-commit mode, an explicit BEGIN,
+--     or a client that sends the whole editor text as ONE query string (then the statements share an implicit transaction).
+--     What works: psql -f <this file>  (or psql with this file piped in), or, in a GUI client, auto-commit mode and execute the
+--     statements one by one: first the SET statements, then ONLY the DO block (select it and run the selection).
+--     Nothing has been changed when you get this error; just run it again the right way.
 --   * It is safe to run again, also after an interruption: versions that already have a type are never overwritten.
 --   * Versions whose document has no type stay NULL (see the check below).
 --   * The audit columns (modificationtime, modifiedby) of the versions are NOT changed: this is a technical backfill, not a user edit.
