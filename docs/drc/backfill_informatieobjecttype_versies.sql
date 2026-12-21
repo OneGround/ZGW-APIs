@@ -22,7 +22,11 @@
 --     The script does a single pass over the table. Run it (and the check below) once more afterwards to pick up versions that
 --     were inserted while it ran.
 --   * Progress is reported as NOTICE messages, including the WAL written so far (for the whole cluster, so including other traffic)
---     and the WAL per filled version. Use a trial run first (backfill.max_rows) to see what the full run will cost.
+--     and the WAL per filled version. Use a trial run first (backfill.max_rows) to see what the full run will cost: compare the
+--     bytes per filled version with about 8 kB (one page image per row; the script is meant to stay far below that) and check
+--     pg_stat_user_tables.n_tup_hot_upd for the table. The audit trail of other work is not affected.
+--   * It keeps waiting while a replication slot that is in use, or a standby, is behind by more than backfill.max_slot_lag_mb.
+--     Stop it (Ctrl+C) and resume with backfill.start_block when the consumer does not catch up.
 --
 -- Settings (set them in the same session, before the DO block)
 --   backfill.start_block       Block number to start at (default 0). The progress messages print the block to resume at.
@@ -36,7 +40,9 @@
 --     * The ids are random UUIDs. Processing in id order touches a different page for almost every row, and after a checkpoint
 --       the first change to a page writes the whole 8 kB page to the WAL. Processing in physical order touches every page once.
 --     * Committing per row lets PostgreSQL reuse the space of the previous row version on the same page (a HOT update), which
---       avoids new entries in every index and avoids doubling the table. Committing per batch does not allow that.
+--       avoids new entries in every index and avoids doubling the table. Committing per batch does not allow that. How much this
+--       saves depends on free space in the pages and on old row versions being cleaned up in time (fillfactor, a vacuum horizon that
+--       is held back by long transactions or by hot_standby_feedback), so do a trial run first (see below).
 --     * Every commit is short, so no locks are held for long and no long transaction holds back vacuum.
 --   A block range is read with a list of tuple ids (ctid = ANY(array)), which is a Tid Scan on all supported PostgreSQL versions.
 --
@@ -73,6 +79,7 @@ DECLARE
     v_left_alone       bigint := 0;
     v_row_count        bigint;
     v_lag_mb           numeric;
+    v_lag_source       text;
     v_wal_bytes        numeric;
     v_stopped          boolean := false;
     r                  record;
@@ -88,19 +95,24 @@ BEGIN
         LOOP
             EXIT WHEN v_max_slot_lag_mb = 0;
 
-            SELECT max(x.lag_bytes) / 1048576.0
-            INTO v_lag_mb
+            SELECT x.lag_bytes / 1048576.0, x.source
+            INTO v_lag_mb, v_lag_source
             FROM (
-                SELECT pg_wal_lsn_diff(pg_current_wal_lsn(), restart_lsn) AS lag_bytes FROM pg_replication_slots WHERE restart_lsn IS NOT NULL
+                -- Slots that are not in use are left out: they can not catch up, so waiting for them does not help
+                SELECT pg_wal_lsn_diff(pg_current_wal_lsn(), restart_lsn) AS lag_bytes, 'slot ' || slot_name AS source
+                FROM pg_replication_slots WHERE restart_lsn IS NOT NULL AND active
                 UNION ALL
-                SELECT pg_wal_lsn_diff(pg_current_wal_lsn(), replay_lsn) FROM pg_stat_replication WHERE replay_lsn IS NOT NULL
-            ) x;
+                SELECT pg_wal_lsn_diff(pg_current_wal_lsn(), replay_lsn), 'standby ' || coalesce(application_name, '')
+                FROM pg_stat_replication WHERE replay_lsn IS NOT NULL
+            ) x
+            ORDER BY x.lag_bytes DESC
+            LIMIT 1;
 
             EXIT WHEN coalesce(v_lag_mb, 0) <= v_max_slot_lag_mb;
 
             COMMIT; -- do not hold a snapshot while waiting
-            RAISE NOTICE 'Paused at block %: WAL retained for replication is % MB (limit % MB). Waiting % seconds...',
-                v_block, round(v_lag_mb), v_max_slot_lag_mb, c_pause_seconds;
+            RAISE NOTICE 'Paused at block %: % retains % MB of WAL (limit % MB). Waiting % seconds...',
+                v_block, v_lag_source, round(v_lag_mb), v_max_slot_lag_mb, c_pause_seconds;
             PERFORM pg_sleep(c_pause_seconds);
         END LOOP;
 
