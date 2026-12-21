@@ -22,7 +22,7 @@ public static class ServiceAgentExtensions
         where TClient : class
         where TImplementation : class, TClient
     {
-        // Note: Needed to make the registration unique (for example we have two IDocumentServiceAgent implementations: one for v1 and one for v1.1)
+        // Note: Needed to make the registration unique (for example we have two IDocumentServiceAgent implementations: one for v1.5 and one for v1.7)
         var agentImplementationName = typeof(TImplementation).FullName;
 
         services.AddScoped<BatchIdHandler>();

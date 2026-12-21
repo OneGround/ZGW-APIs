@@ -43,7 +43,7 @@ public class EnkelvoudigInformatieObjectMergerFactory : IEnkelvoudigInformatieOb
 }
 
 // Note: We could not use the GenericObjectMerger due to the fact that the return type of TryMergeWithPartial is different (EnkelvoudigInformatieObjectVersie while parameter passed is of type EnkelvoudigInformatieObject).
-//  With this class we can merge all versions (1.0, 1.1, 1.5, etc.) of EnkelvoudigInformatieObjectRequest DTO's while the GenericObjectMerger can be used for other DTO's like VerzendingRequestDto and GebruiksRechtRequestDto
+//  With this class we can merge all versions (1.5, 1.7, etc.) of EnkelvoudigInformatieObjectRequest DTO's while the GenericObjectMerger can be used for other DTO's like VerzendingRequestDto and GebruiksRechtRequestDto
 public class EnkelvoudigInformatieObjectMerger<TEnkelvoudigInformatieObjectRequestDto> : IEnkelvoudigInformatieObjectMerger
     where TEnkelvoudigInformatieObjectRequestDto : class
 {

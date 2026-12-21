@@ -119,7 +119,7 @@ public class DomainToResponseProfileTests : IDisposable
         Assert.Equal(value.IndicatieGebruiksrecht, result.IndicatieGebruiksrecht);
         Assert.Equal(value.Locked, result.Locked);
 
-        // v1.5-specific fields, absent from the v1.1 sibling -- copied straight from the latest version.
+        // v1.5-specific fields, absent from the base version -- copied straight from the latest version.
         Assert.Equal(latestVersion.Verschijningsvorm, result.Verschijningsvorm);
         Assert.Equal(latestVersion.Trefwoorden, result.Trefwoorden);
         Assert.Equal(latestVersion.InhoudIsVervallen, result.InhoudIsVervallen);
@@ -254,7 +254,7 @@ public class DomainToResponseProfileTests : IDisposable
         Assert.Equal(value.LatestInformatieObjectType, result.InformatieObjectType);
         Assert.Equal(value.IndicatieGebruiksrecht, result.IndicatieGebruiksrecht);
 
-        // v1.5-specific fields, absent from the v1.1 sibling -- copied straight from the latest version.
+        // v1.5-specific fields, absent from the base version -- copied straight from the latest version.
         Assert.Equal(latestVersion.Verschijningsvorm, result.Verschijningsvorm);
         Assert.Equal(latestVersion.Trefwoorden, result.Trefwoorden);
         Assert.Equal(latestVersion.InhoudIsVervallen, result.InhoudIsVervallen);
@@ -275,7 +275,7 @@ public class DomainToResponseProfileTests : IDisposable
         string scenario
     )
     {
-        // Covers all real branches of the ported MapDownloadLink conditional (identical to v1.1's), applied to the Create-response config.
+        // Covers all real branches of the ported MapDownloadLink conditional (identical to v1.7's), applied to the Create-response config.
         var informatieObject = new EnkelvoudigInformatieObject
         {
             Id = Guid.NewGuid(),

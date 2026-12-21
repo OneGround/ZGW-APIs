@@ -9,7 +9,7 @@ using OneGround.ZGW.Documenten.Web.Models.v1._7;
 
 namespace OneGround.ZGW.Documenten.Web.MappingProfiles.v1._7;
 
-// Note: This Register adds extended mappings (above the ones defined in v1.0, v1.1 and v1.5)
+// Note: This Register adds extended mappings (above the ones defined in v1.0 and v1.5)
 public class RequestToDomainRegister : IRegister
 {
     public void Register(TypeAdapterConfig config)

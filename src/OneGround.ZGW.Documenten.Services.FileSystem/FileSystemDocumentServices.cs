@@ -91,7 +91,7 @@ public class FileSystemDocumentService : IDocumentService
         }
     }
 
-    // Note: This function is used by the 1.1 (PoC) implementation so we keep this what it is (Large document here works with file parts)
+    // Note: This function was originally written for the v1.1 (PoC) implementation so we keep this what it is (Large document here works with file parts)
     public async Task<Document> AddDocumentAsync(
         Stream content,
         string documentName,

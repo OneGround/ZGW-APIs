@@ -69,7 +69,7 @@ public class RequestToDomainProfileTests : IDisposable
     }
 
     /// <summary>
-    /// The comprehensive counterpart to v1.1's/v1.5's identically-named fact: every scalar and nested
+    /// The comprehensive counterpart to v1.5's identically-named fact: every scalar and nested
     /// member the create map carries onto EnkelvoudigInformatieObjectVersie in one request, including
     /// the two members added to this DTO since 1.5 -- IsGereedVoorPublicatie and TonenAanInitiator --
     /// which carry through on Mapster's name/type convention alone (no explicit .Map in the register).
