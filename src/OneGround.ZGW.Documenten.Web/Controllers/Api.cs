@@ -7,6 +7,7 @@ public static class Api
 {
     public const string LatestVersion_1_5 = "1.5.0";
     public const string LatestVersion_1_7 = "1.7.0";
+    public const string LatestVersion_1_8 = "1.8.0";
 }
 
 public class ApiMetaData : IApiMetaData
@@ -17,6 +18,7 @@ public class ApiMetaData : IApiMetaData
         {
             yield return "1.5.0";
             yield return "1.7.0";
+            yield return "1.8.0";
         }
     }
 }

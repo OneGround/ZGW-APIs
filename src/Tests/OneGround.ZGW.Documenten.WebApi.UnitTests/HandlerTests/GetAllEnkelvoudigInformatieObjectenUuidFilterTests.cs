@@ -32,4 +32,14 @@ public class GetAllEnkelvoudigInformatieObjectenUuidFilterTests
 
         Assert.Equal([Matching], new[] { Matching, Other }.AsQueryable().Where(predicate).ToList());
     }
+
+    [Fact]
+    public void V1_8_Uuid__in_returns_only_the_matching_object()
+    {
+        var filter = new Web.Models.v1._8.GetAllEnkelvoudigInformatieObjectenFilter { Uuid__in = [Matching.Id.ToString()] };
+
+        var predicate = Web.Handlers.v1._8.GetAllEnkelvoudigInformatieObjectenQueryHandler.GetEnkelvoudigInformatieObjectFilterPredicate(filter);
+
+        Assert.Equal([Matching], new[] { Matching, Other }.AsQueryable().Where(predicate).ToList());
+    }
 }

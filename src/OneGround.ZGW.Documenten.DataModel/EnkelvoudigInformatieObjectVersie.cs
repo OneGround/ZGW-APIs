@@ -131,7 +131,7 @@ public class EnkelvoudigInformatieObjectVersie : OwnedEntity, IAuditableEntity, 
     public List<string> Trefwoorden { get; set; } = [];
 
     [Column("inhoud_is_vervallen")]
-    public bool InhoudIsVervallen { get; set; }
+    public bool? InhoudIsVervallen { get; set; }
 
     [Column("is_gereed_voor_publicatie")]
     public bool? IsGereedVoorPublicatie { get; set; }

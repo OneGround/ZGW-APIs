@@ -202,7 +202,7 @@ public class DomainToResponseRegister : IRegister
 
         dest.Verschijningsvorm = latestVersion.Verschijningsvorm;
         dest.Trefwoorden = latestVersion.Trefwoorden?.ToList(); // Note: a copy, one entity is mapped to many dtos (see InformatieObjectResolver)
-        dest.InhoudIsVervallen = latestVersion.InhoudIsVervallen;
+        dest.InhoudIsVervallen = latestVersion.InhoudIsVervallen ?? false; // Note: unknown (null, set via v1.8) is presented as false in this version
 
         dest.BestandsDelen = latestVersion
             .BestandsDelen.OrderBy(d => d.Volgnummer)
@@ -272,7 +272,7 @@ public class DomainToResponseRegister : IRegister
 
         dest.Verschijningsvorm = latestVersion.Verschijningsvorm;
         dest.Trefwoorden = latestVersion.Trefwoorden?.ToList(); // Note: a copy, one entity is mapped to many dtos (see InformatieObjectResolver)
-        dest.InhoudIsVervallen = latestVersion.InhoudIsVervallen;
+        dest.InhoudIsVervallen = latestVersion.InhoudIsVervallen ?? false; // Note: unknown (null, set via v1.8) is presented as false in this version
 
         // Lock is deliberately not set here -- the request's own value must be validated, not the one already stored.
     }

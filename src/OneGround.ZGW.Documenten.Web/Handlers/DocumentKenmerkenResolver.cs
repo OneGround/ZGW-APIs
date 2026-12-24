@@ -43,7 +43,7 @@ public class DocumentKenmerkenResolver : BaseKenmerkenResolver, IDocumentKenmerk
             { Constants.DrcCatalogus, GetCatalogusUrlFromResource(informatieobject.LatestInformatieObjectType, informatieobject.CatalogusId) },
             { Constants.DrcDomein, await GetDomeinFromInformatieObjectAsync(informatieobject) },
             { Constants.DrcStatus, latestEnkelvoudigInformatieObjectVersie.Status.ToString() },
-            { Constants.DrcInhoudIsVervallen, latestEnkelvoudigInformatieObjectVersie.InhoudIsVervallen.ToString() },
+            { Constants.DrcInhoudIsVervallen, latestEnkelvoudigInformatieObjectVersie.InhoudIsVervallen?.ToString() },
         };
     }
 

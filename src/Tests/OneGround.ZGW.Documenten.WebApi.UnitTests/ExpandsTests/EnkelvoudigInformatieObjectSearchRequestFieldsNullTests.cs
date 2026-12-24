@@ -2,8 +2,8 @@ using FluentValidation.TestHelper;
 using Microsoft.Extensions.Configuration;
 using Newtonsoft.Json;
 using Newtonsoft.Json.Linq;
-using OneGround.ZGW.Documenten.Contracts.v1._7.Requests;
-using OneGround.ZGW.Documenten.Web.Validators.v1._7;
+using OneGround.ZGW.Documenten.Contracts.v1._8.Requests;
+using OneGround.ZGW.Documenten.Web.Validators.v1._8;
 using Xunit;
 
 namespace OneGround.ZGW.Documenten.WebApi.UnitTests.ExpandsTests;

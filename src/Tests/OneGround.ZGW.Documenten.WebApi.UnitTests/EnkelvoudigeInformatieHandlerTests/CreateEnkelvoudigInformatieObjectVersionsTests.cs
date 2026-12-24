@@ -16,6 +16,8 @@ using CreateV1_5Command = OneGround.ZGW.Documenten.Web.Handlers.v1._5.CreateEnke
 using CreateV1_5Handler = OneGround.ZGW.Documenten.Web.Handlers.v1._5.CreateEnkelvoudigInformatieObjectCommandHandler;
 using CreateV1_7Command = OneGround.ZGW.Documenten.Web.Handlers.v1._7.CreateEnkelvoudigInformatieObjectCommand;
 using CreateV1_7Handler = OneGround.ZGW.Documenten.Web.Handlers.v1._7.CreateEnkelvoudigInformatieObjectCommandHandler;
+using CreateV1_8Command = OneGround.ZGW.Documenten.Web.Handlers.v1._8.CreateEnkelvoudigInformatieObjectCommand;
+using CreateV1_8Handler = OneGround.ZGW.Documenten.Web.Handlers.v1._8.CreateEnkelvoudigInformatieObjectCommandHandler;
 
 namespace OneGround.ZGW.Documenten.WebApi.UnitTests.EnkelvoudigeInformatieHandlerTests;
 
@@ -533,6 +535,157 @@ public class CreateEnkelvoudigInformatieObjectVersionsTests : EnkelvoudigInforma
     }
 
     [Fact]
+    public async Task CreateV1_8_SetsLatestVertrouwelijkheidAanduiding_ToVersieValue()
+    {
+        await SetupMocksAsync();
+
+        var handler = BuildV1_8CreateHandler();
+
+        var command = new CreateV1_8Command
+        {
+            EnkelvoudigInformatieObjectVersie = new EnkelvoudigInformatieObjectVersie
+            {
+                Inhoud = null,
+                Bestandsomvang = 0,
+                Bestandsnaam = "vha_test_v1_8.txt",
+                Bronorganisatie = "999990482",
+                Formaat = "raw",
+                Taal = "eng",
+                Vertrouwelijkheidaanduiding = VertrouwelijkheidAanduiding.intern,
+                InformatieObjectType = "http://catalogi.user.local:5011/api/v1/informatieobjecttypen/7ce6dd03-a386-4771-834c-1f4c4deb0f8f",
+                InformatieObject = new EnkelvoudigInformatieObject
+                {
+                    LatestInformatieObjectType = "http://catalogi.user.local:5011/api/v1/informatieobjecttypen/7ce6dd03-a386-4771-834c-1f4c4deb0f8f",
+                },
+            },
+        };
+
+        var result = await handler.Handle(command, CancellationToken.None);
+
+        Assert.Equal(CommandStatus.OK, result.Status);
+        var savedEio = _mockDbContext.EnkelvoudigInformatieObjecten.Single(e => e.Id == result.Result.InformatieObject.Id);
+        Assert.Equal(VertrouwelijkheidAanduiding.intern, savedEio.LatestVertrouwelijkheidAanduiding);
+    }
+
+    [Fact]
+    public async Task CreateV1_8_SetsLatestInformatieObjectType_ToVersieValue()
+    {
+        await SetupMocksAsync();
+
+        var handler = BuildV1_8CreateHandler();
+
+        var command = new CreateV1_8Command
+        {
+            EnkelvoudigInformatieObjectVersie = new EnkelvoudigInformatieObjectVersie
+            {
+                Inhoud = null,
+                Bestandsomvang = 0,
+                Bestandsnaam = "type_test_v1_8.txt",
+                Bronorganisatie = "999990482",
+                Formaat = "raw",
+                Taal = "eng",
+                Vertrouwelijkheidaanduiding = VertrouwelijkheidAanduiding.intern,
+                InformatieObjectType = "http://catalogi.user.local:5011/api/v1/informatieobjecttypen/7ce6dd03-a386-4771-834c-1f4c4deb0f8f",
+                // The (temporary) parent the request mapping creates; the handler fills its latest type from the version
+                InformatieObject = new EnkelvoudigInformatieObject(),
+            },
+        };
+
+        var result = await handler.Handle(command, CancellationToken.None);
+
+        Assert.Equal(CommandStatus.OK, result.Status);
+        var savedEio = _mockDbContext.EnkelvoudigInformatieObjecten.Single(e => e.Id == result.Result.InformatieObject.Id);
+        Assert.Equal(result.Result.InformatieObjectType, savedEio.LatestInformatieObjectType);
+        Assert.False(string.IsNullOrEmpty(savedEio.LatestInformatieObjectType));
+    }
+
+    [Fact]
+    public async Task CreateV1_8_Persists_New_V1_8_Fields()
+    {
+        // Confirms the v1.8 create handler persists (does not strip) the members v1.8 added on top of the
+        // shared base. The DTO -> domain mapping of these fields is covered in v1_8/RequestToDomainProfileTests;
+        // this handler test receives an already-mapped domain Versie, matching the sibling CreateV1_x tests.
+        await SetupMocksAsync();
+
+        var handler = BuildV1_8CreateHandler();
+
+        var command = new CreateV1_8Command
+        {
+            EnkelvoudigInformatieObjectVersie = new EnkelvoudigInformatieObjectVersie
+            {
+                Inhoud = null,
+                Bestandsomvang = 0,
+                Bestandsnaam = "new_fields_v1_8.txt",
+                Bronorganisatie = "999990482",
+                Formaat = "raw",
+                Taal = "eng",
+                Vertrouwelijkheidaanduiding = VertrouwelijkheidAanduiding.openbaar,
+                Verschijningsvorm = "digitaal",
+                Trefwoorden = ["vergunning", "aanvraag"],
+                InhoudIsVervallen = true,
+                IsGereedVoorPublicatie = true,
+                TonenAanInitiator = true,
+                InformatieObjectType = "http://catalogi.user.local:5011/api/v1/informatieobjecttypen/7ce6dd03-a386-4771-834c-1f4c4deb0f8f",
+                InformatieObject = new EnkelvoudigInformatieObject
+                {
+                    LatestInformatieObjectType = "http://catalogi.user.local:5011/api/v1/informatieobjecttypen/7ce6dd03-a386-4771-834c-1f4c4deb0f8f",
+                },
+            },
+        };
+
+        var result = await handler.Handle(command, CancellationToken.None);
+
+        Assert.Equal(CommandStatus.OK, result.Status);
+
+        var saved = _mockDbContext.EnkelvoudigInformatieObjectVersies.Single(d => d.Bestandsnaam == "new_fields_v1_8.txt");
+        Assert.Equal("digitaal", saved.Verschijningsvorm);
+        Assert.Equal(["vergunning", "aanvraag"], saved.Trefwoorden);
+        Assert.True(saved.InhoudIsVervallen);
+        Assert.True(saved.IsGereedVoorPublicatie);
+        Assert.True(saved.TonenAanInitiator);
+    }
+
+    [Theory]
+    [InlineData(null)]
+    [InlineData(true)]
+    [InlineData(false)]
+    public async Task CreateV1_8_Persists_InhoudIsVervallen_AsGiven_IncludingUnknown(bool? inhoudIsVervallen)
+    {
+        // v1.8 makes inhoudIsVervallen nullable: null means "not yet known" and must be stored as such (not coerced to false).
+        await SetupMocksAsync();
+
+        var handler = BuildV1_8CreateHandler();
+
+        var command = new CreateV1_8Command
+        {
+            EnkelvoudigInformatieObjectVersie = new EnkelvoudigInformatieObjectVersie
+            {
+                Inhoud = null,
+                Bestandsomvang = 0,
+                Bestandsnaam = $"vervallen_v1_8_{inhoudIsVervallen?.ToString() ?? "null"}.txt",
+                Bronorganisatie = "999990482",
+                Formaat = "raw",
+                Taal = "eng",
+                Vertrouwelijkheidaanduiding = VertrouwelijkheidAanduiding.openbaar,
+                InhoudIsVervallen = inhoudIsVervallen,
+                InformatieObjectType = "http://catalogi.user.local:5011/api/v1/informatieobjecttypen/7ce6dd03-a386-4771-834c-1f4c4deb0f8f",
+                InformatieObject = new EnkelvoudigInformatieObject
+                {
+                    LatestInformatieObjectType = "http://catalogi.user.local:5011/api/v1/informatieobjecttypen/7ce6dd03-a386-4771-834c-1f4c4deb0f8f",
+                },
+            },
+        };
+
+        var result = await handler.Handle(command, CancellationToken.None);
+
+        Assert.Equal(CommandStatus.OK, result.Status);
+        var saved = _mockDbContext.EnkelvoudigInformatieObjectVersies.Single(d =>
+            d.Bestandsnaam == command.EnkelvoudigInformatieObjectVersie.Bestandsnaam
+        );
+        Assert.Equal(inhoudIsVervallen, saved.InhoudIsVervallen);
+    }
+
+    [Fact]
     public async Task CreateV1_5_SetsLatestVertrouwelijkheidAanduiding_ToVersieValue()
     {
         await SetupMocksAsync();
@@ -623,6 +776,28 @@ public class CreateEnkelvoudigInformatieObjectVersionsTests : EnkelvoudigInforma
 
         return new CreateV1_7Handler(
             logger: mockV1_7Logger.Object,
+            configuration: _configuration,
+            context: _mockDbContext,
+            uriService: _mockUriService.Object,
+            nummerGenerator: _mockNummerGenerator.Object,
+            documentServicesResolver: _mockDocumentServicesResolver.Object,
+            enkelvoudigInformatieObjectBusinessRuleService: _mockEnkvoudigInfObjBusinessRuleService.Object,
+            catalogiServiceAgent: _mockCatalogiServiceAgent.Object,
+            auditTrailFactory: _mockAuditTrailFactory.Object,
+            authorizationContextAccessor: _mockAuthorizationContextAccessor.Object,
+            lockGenerator: _mockLockGenerator.Object,
+            formOptions: _mockFormOptions.Object,
+            notificatieService: _mockNotificatieService.Object,
+            documentKenmerkenResolver: _mockDocumentKenmerkenResolver.Object
+        );
+    }
+
+    private CreateV1_8Handler BuildV1_8CreateHandler()
+    {
+        var mockV1_8Logger = new Mock<ILogger<CreateV1_8Handler>>();
+
+        return new CreateV1_8Handler(
+            logger: mockV1_8Logger.Object,
             configuration: _configuration,
             context: _mockDbContext,
             uriService: _mockUriService.Object,

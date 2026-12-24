@@ -11,6 +11,8 @@ public static class QueryAndSearchParameterValidationsExtensions
         services.AddScoped<ValidateQueryParametersFilter<Documenten.Contracts.v1._7.Queries.GetEnkelvoudigInformatieObjectQueryParameters>>();
         services.AddScoped<ValidateQueryParametersFilter<Documenten.Contracts.v1._5.Queries.GetAllEnkelvoudigInformatieObjectenQueryParameters>>();
         services.AddScoped<ValidateQueryParametersFilter<Documenten.Contracts.v1._7.Queries.GetAllEnkelvoudigInformatieObjectenQueryParameters>>();
+        services.AddScoped<ValidateQueryParametersFilter<Documenten.Contracts.v1._8.Queries.GetEnkelvoudigInformatieObjectQueryParameters>>();
+        services.AddScoped<ValidateQueryParametersFilter<Documenten.Contracts.v1._8.Queries.GetAllEnkelvoudigInformatieObjectenQueryParameters>>();
         services.AddScoped<ValidateQueryParametersFilter<Documenten.Contracts.v1._5.Queries.DownloadEnkelvoudigInformatieObjectQueryParameters>>();
 
         services.AddScoped<ValidateQueryParametersFilter<Documenten.Contracts.v1._5.Queries.GetAllGebruiksRechtenQueryParameters>>();
@@ -28,5 +30,6 @@ public static class QueryAndSearchParameterValidationsExtensions
         // Register the body parameter validation filters globally for all supported versions (HTTP POST /_zoek)
         services.AddScoped<ValidateBodyParametersFilter<Documenten.Contracts.v1._5.Requests.EnkelvoudigInformatieObjectSearchRequestDto>>();
         services.AddScoped<ValidateBodyParametersFilter<Documenten.Contracts.v1._7.Requests.EnkelvoudigInformatieObjectSearchRequestDto>>();
+        services.AddScoped<ValidateBodyParametersFilter<Documenten.Contracts.v1._8.Requests.EnkelvoudigInformatieObjectSearchRequestDto>>();
     }
 }

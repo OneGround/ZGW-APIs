@@ -28,4 +28,14 @@ public class SearchRequestUuidFilterWireNameTests
         Assert.Equal([Uuid], json["uuid__in"]?.ToObject<string[]>());
         Assert.False(json.ContainsKey("uuid_In"));
     }
+
+    [Fact]
+    public void V1_8_SearchRequest_reads_uuid__in_from_the_body()
+    {
+        var dto = JsonConvert.DeserializeObject<Contracts.v1._8.Requests.EnkelvoudigInformatieObjectSearchRequestDto>(Body);
+
+        var json = JObject.Parse(JsonConvert.SerializeObject(dto));
+        Assert.Equal([Uuid], json["uuid__in"]?.ToObject<string[]>());
+        Assert.False(json.ContainsKey("uuid_In"));
+    }
 }

@@ -20,6 +20,7 @@ using Xunit;
 using static OneGround.ZGW.Documenten.WebApi.UnitTests.HandlerTests.Authorization.DrcAuthorizationTestSupport;
 using V1_5 = OneGround.ZGW.Documenten.Web.Handlers.v1._5;
 using V1_7 = OneGround.ZGW.Documenten.Web.Handlers.v1._7;
+using V1_8 = OneGround.ZGW.Documenten.Web.Handlers.v1._8;
 using VertrouwelijkheidAanduiding = OneGround.ZGW.Common.DataModel.VertrouwelijkheidAanduiding;
 
 namespace OneGround.ZGW.Documenten.WebApi.UnitTests.HandlerTests.Authorization;
@@ -39,6 +40,7 @@ public class LockEnkelvoudigInformatieObjectAuthorizationTests : IDisposable
     [Theory]
     [InlineData("v1.5")]
     [InlineData("v1.7")]
+    [InlineData("v1.8")]
     public async Task Locking_a_document_of_a_type_the_client_is_not_authorized_for_is_forbidden_and_leaves_it_unlocked(string version)
     {
         var document = await SeedDocumentAsync(_context, TypeA);
@@ -54,6 +56,7 @@ public class LockEnkelvoudigInformatieObjectAuthorizationTests : IDisposable
     [Theory]
     [InlineData("v1.5")]
     [InlineData("v1.7")]
+    [InlineData("v1.8")]
     public async Task Locking_a_document_above_the_clients_maximum_vertrouwelijkheidaanduiding_is_forbidden(string version)
     {
         var document = await SeedDocumentAsync(_context, TypeA, VertrouwelijkheidAanduiding.geheim);
@@ -67,6 +70,7 @@ public class LockEnkelvoudigInformatieObjectAuthorizationTests : IDisposable
     [Theory]
     [InlineData("v1.5")]
     [InlineData("v1.7")]
+    [InlineData("v1.8")]
     public async Task Locking_a_document_of_an_authorized_type_locks_it(string version)
     {
         var document = await SeedDocumentAsync(_context, TypeA);
@@ -81,6 +85,7 @@ public class LockEnkelvoudigInformatieObjectAuthorizationTests : IDisposable
     [Theory]
     [InlineData("v1.5")]
     [InlineData("v1.7")]
+    [InlineData("v1.8")]
     public async Task Unlocking_with_the_lock_id_on_a_type_the_client_is_not_authorized_for_is_forbidden(string version)
     {
         var document = await SeedLockedDocumentAsync(TypeA);
@@ -95,6 +100,7 @@ public class LockEnkelvoudigInformatieObjectAuthorizationTests : IDisposable
     [Theory]
     [InlineData("v1.5")]
     [InlineData("v1.7")]
+    [InlineData("v1.8")]
     public async Task Forced_unlock_right_on_another_type_does_not_force_unlock_this_document(string version)
     {
         var document = await SeedLockedDocumentAsync(TypeA);
@@ -114,6 +120,7 @@ public class LockEnkelvoudigInformatieObjectAuthorizationTests : IDisposable
     [Theory]
     [InlineData("v1.5")]
     [InlineData("v1.7")]
+    [InlineData("v1.8")]
     public async Task Forced_unlock_right_on_the_documents_type_unlocks_it(string version)
     {
         var document = await SeedLockedDocumentAsync(TypeA);
@@ -189,6 +196,26 @@ public class LockEnkelvoudigInformatieObjectAuthorizationTests : IDisposable
                 pipeline
             ).Handle(
                 new V1_7.LockEnkelvoudigInformatieObjectCommand
+                {
+                    Id = id,
+                    Set = set,
+                    Lock = lockId,
+                },
+                CancellationToken.None
+            ),
+            "v1.8" => new V1_8.LockEnkelvoudigInformatieObjectCommandHandler(
+                NullLogger<V1_8.LockEnkelvoudigInformatieObjectCommandHandler>.Instance,
+                configuration,
+                _context,
+                Mock.Of<IEntityUriService>(),
+                _auditTrailFactory.Object,
+                client,
+                Mock.Of<INotificatieService>(),
+                resolver.Object,
+                KenmerkenResolver().Object,
+                pipeline
+            ).Handle(
+                new V1_8.LockEnkelvoudigInformatieObjectCommand
                 {
                     Id = id,
                     Set = set,

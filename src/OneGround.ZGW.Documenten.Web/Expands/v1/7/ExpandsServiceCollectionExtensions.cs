@@ -6,7 +6,6 @@ using OneGround.ZGW.Common.Caching;
 using OneGround.ZGW.Common.Contracts;
 using OneGround.ZGW.Common.Handlers;
 using OneGround.ZGW.Common.Web.Expands;
-using OneGround.ZGW.Common.Web.Expands.Fields;
 using OneGround.ZGW.Common.Web.Services.UriServices;
 using OneGround.ZGW.Documenten.Contracts.v1._7.Responses;
 using OneGround.ZGW.Documenten.DataModel;
@@ -15,17 +14,6 @@ namespace OneGround.ZGW.Documenten.Web.Expands.v1._7;
 
 public static partial class ExpandsServiceCollectionExtensions
 {
-    public static void AddDocumentenAPIFieldsValidators(this IServiceCollection services)
-    {
-        services.AddScoped(sp =>
-        {
-            var expandablePaths = sp.GetServices<IExpandResolver<EnkelvoudigInformatieObjectGetResponseDto>>()
-                .SelectMany(r => r.AdditionalPaths.Select(a => a.Path).Prepend(r.Path));
-
-            return new FieldsValidator<EnkelvoudigInformatieObjectGetResponseDto>(EnkelvoudigInformatieObjectFieldsSchema.Build(), expandablePaths);
-        });
-    }
-
     public static void AddDocumentenAPIExpands(this IServiceCollection services)
     {
         //

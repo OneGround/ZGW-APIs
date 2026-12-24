@@ -53,6 +53,7 @@ public class GebruiksRechtenController : ZGWControllerBase
     [SwaggerResponse(StatusCodes.Status201Created, Type = typeof(GebruiksRechtResponseDto))]
     [ZgwApiVersion(Api.LatestVersion_1_5)]
     [ZgwApiVersion(Api.LatestVersion_1_7)]
+    [ZgwApiVersion(Api.LatestVersion_1_8)]
     public async Task<IActionResult> AddAsync([FromBody] GebruiksRechtRequestDto gebruiksRechtRequest, CancellationToken cancellationToken)
     {
         _logger.LogDebug("{ControllerMethod} called with {@FromBody}", nameof(AddAsync), gebruiksRechtRequest);
@@ -95,6 +96,7 @@ public class GebruiksRechtenController : ZGWControllerBase
     [SwaggerResponse(StatusCodes.Status200OK, Type = typeof(GebruiksRechtResponseDto))]
     [ZgwApiVersion(Api.LatestVersion_1_5)]
     [ZgwApiVersion(Api.LatestVersion_1_7)]
+    [ZgwApiVersion(Api.LatestVersion_1_8)]
     public async Task<IActionResult> UpdateAsync(
         [FromBody] GebruiksRechtRequestDto gebruiksRechtRequest,
         Guid id,
@@ -152,6 +154,7 @@ public class GebruiksRechtenController : ZGWControllerBase
     [SwaggerResponse(StatusCodes.Status200OK, Type = typeof(GebruiksRechtResponseDto))]
     [ZgwApiVersion(Api.LatestVersion_1_5)]
     [ZgwApiVersion(Api.LatestVersion_1_7)]
+    [ZgwApiVersion(Api.LatestVersion_1_8)]
     public async Task<IActionResult> PartialUpdateAsync([FromBody] JObject partialGebruiksRechtRequest, Guid id, CancellationToken cancellationToken)
     {
         _logger.LogDebug("{ControllerMethod} called with {Uuid}", nameof(PartialUpdateAsync), id);
@@ -204,6 +207,7 @@ public class GebruiksRechtenController : ZGWControllerBase
     [SwaggerResponse(StatusCodes.Status400BadRequest, Type = typeof(ErrorResponse))]
     [ZgwApiVersion(Api.LatestVersion_1_5)]
     [ZgwApiVersion(Api.LatestVersion_1_7)]
+    [ZgwApiVersion(Api.LatestVersion_1_8)]
     public async Task<IActionResult> DeleteAsync(Guid id, CancellationToken cancellationToken)
     {
         _logger.LogDebug("{ControllerMethod} called with {Uuid}", nameof(DeleteAsync), id);

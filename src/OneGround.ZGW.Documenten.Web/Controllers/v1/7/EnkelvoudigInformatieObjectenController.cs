@@ -18,7 +18,6 @@ using OneGround.ZGW.Common.ServiceAgent.Expands;
 using OneGround.ZGW.Common.Web.Authorization;
 using OneGround.ZGW.Common.Web.Controllers;
 using OneGround.ZGW.Common.Web.Expands;
-using OneGround.ZGW.Common.Web.Expands.Fields;
 using OneGround.ZGW.Common.Web.Filters;
 using OneGround.ZGW.Common.Web.Handlers;
 using OneGround.ZGW.Common.Web.Middleware;
@@ -51,7 +50,6 @@ public class EnkelvoudigInformatieObjectenController : ZGWControllerBase
 {
     private readonly IPaginationHelper _paginationHelper;
     private readonly ExpandValidator<EnkelvoudigInformatieObjectGetResponseDto> _expandValidator;
-    private readonly FieldsValidator<EnkelvoudigInformatieObjectGetResponseDto> _fieldsValidator;
     private readonly ExpandEngine<EnkelvoudigInformatieObjectGetResponseDto> _expandEngine;
     private readonly ApplicationConfiguration _applicationConfiguration;
 
@@ -63,7 +61,6 @@ public class EnkelvoudigInformatieObjectenController : ZGWControllerBase
         IPaginationHelper paginationHelper,
         IErrorResponseBuilder errorResponseBuilder,
         ExpandValidator<EnkelvoudigInformatieObjectGetResponseDto> expandValidator,
-        FieldsValidator<EnkelvoudigInformatieObjectGetResponseDto> fieldsValidator,
         ExpandEngine<EnkelvoudigInformatieObjectGetResponseDto> expandEngine
     )
         : base(logger, mediator, mapper, errorResponseBuilder)
@@ -71,7 +68,6 @@ public class EnkelvoudigInformatieObjectenController : ZGWControllerBase
         _paginationHelper = paginationHelper;
         _applicationConfiguration = configuration.GetSection("Application").Get<ApplicationConfiguration>();
         _expandValidator = expandValidator;
-        _fieldsValidator = fieldsValidator;
         _expandEngine = expandEngine;
     }
 
@@ -310,56 +306,15 @@ public class EnkelvoudigInformatieObjectenController : ZGWControllerBase
     {
         _logger.LogDebug("{ControllerMethod} called with {@FromBody}, {Page}", nameof(SearchAsync), enkelvoudiginformatieobjectSearchRequest, page);
 
-        FieldSelection? fieldSelection = null;
-        List<string> expandPaths;
-
-        if (enkelvoudiginformatieobjectSearchRequest.Fields is not null)
+        var expandValidationResult = ValidateExpand(
+            _expandValidator,
+            enkelvoudiginformatieobjectSearchRequest.Expand,
+            _applicationConfiguration.ExpandSettings.Search,
+            out var expandPaths
+        );
+        if (expandValidationResult is not null)
         {
-            // Use the new expand- and field-selection (> v1.5)
-            var (selection, impliedExpands, fieldsError) = FieldsParser.ParseAndValidate(enkelvoudiginformatieobjectSearchRequest.Fields);
-            if (fieldsError is not null)
-            {
-                return _errorResponseBuilder.BadRequest(
-                    new[] { new ValidationError("fields", ErrorCode.Invalid, fieldsError) },
-                    title: "Ongeldige fields parameter."
-                );
-            }
-
-            var invalidFields = _fieldsValidator.Validate(selection);
-            if (invalidFields.Count > 0)
-            {
-                var fieldErrors = invalidFields
-                    .Select(path => new ValidationError("fields", ErrorCode.Invalid, $"Ongeldige veldnaam in 'fields': {path}."))
-                    .ToArray();
-
-                return _errorResponseBuilder.BadRequest(fieldErrors, title: "Ongeldige fields parameter");
-            }
-
-            if (!IsExpandEnabled(_applicationConfiguration.ExpandSettings.Search, impliedExpands))
-            {
-                return _errorResponseBuilder.BadRequest(
-                    new[] { new ValidationError("fields", ErrorCode.DisabledExpand, "Expand is uitgeschakeld op deze operatie.") },
-                    title: "Invalid input"
-                );
-            }
-
-            fieldSelection = selection;
-            expandPaths = impliedExpands;
-        }
-        else
-        {
-            // Use the old legacy expand (= v1.5)
-            var expandValidationResult = ValidateExpand(
-                _expandValidator,
-                enkelvoudiginformatieobjectSearchRequest.Expand,
-                _applicationConfiguration.ExpandSettings.Search,
-                out var paths
-            );
-            if (expandValidationResult is not null)
-            {
-                return expandValidationResult;
-            }
-            expandPaths = paths;
+            return expandValidationResult;
         }
 
         var pagination = _mapper.Map<PaginationFilter>(new PaginationQuery(page, _applicationConfiguration.EnkelvoudigInformatieObjectenPageSize));
@@ -394,15 +349,7 @@ public class EnkelvoudigInformatieObjectenController : ZGWControllerBase
             }
         }
 
-        List<object> responseResults;
-        if (enkelvoudiginformatieobjectSearchRequest.Fields is not null)
-        {
-            responseResults = FieldProjector.ProjectList(enkelvoudigInformatieObjectenResponse, fieldSelection).Cast<object>().ToList();
-        }
-        else
-        {
-            responseResults = enkelvoudigInformatieObjectenResponse.Cast<object>().ToList();
-        }
+        var responseResults = enkelvoudigInformatieObjectenResponse.Cast<object>().ToList();
 
         var paginationResponse = _paginationHelper.CreatePaginatedResponse(pagination, responseResults, result.Result.Count);
 

@@ -56,6 +56,7 @@ public class ObjectInformatieObjectenController : ZGWControllerBase
     [SwaggerResponse(StatusCodes.Status201Created, Type = typeof(ObjectInformatieObjectResponseDto))]
     [ZgwApiVersion(Api.LatestVersion_1_5)]
     [ZgwApiVersion(Api.LatestVersion_1_7)]
+    [ZgwApiVersion(Api.LatestVersion_1_8)]
     public async Task<IActionResult> AddAsync(
         [FromBody] ObjectInformatieObjectRequestDto objectInformatieObjectRequest,
         CancellationToken cancellationToken
@@ -110,6 +111,7 @@ public class ObjectInformatieObjectenController : ZGWControllerBase
     [SwaggerResponse(StatusCodes.Status400BadRequest, Type = typeof(ErrorResponse))]
     [ZgwApiVersion(Api.LatestVersion_1_5)]
     [ZgwApiVersion(Api.LatestVersion_1_7)]
+    [ZgwApiVersion(Api.LatestVersion_1_8)]
     public async Task<IActionResult> DeleteAsync(Guid id, CancellationToken cancellationToken)
     {
         _logger.LogDebug("{ControllerMethod} called with {Uuid}", nameof(DeleteAsync), id);

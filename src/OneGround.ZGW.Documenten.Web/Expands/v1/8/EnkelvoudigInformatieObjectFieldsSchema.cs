@@ -1,8 +1,8 @@
 using OneGround.ZGW.Catalogi.Contracts.v1._4.Responses;
 using OneGround.ZGW.Common.Web.Expands.Fields;
-using OneGround.ZGW.Documenten.Contracts.v1._7.Responses;
+using OneGround.ZGW.Documenten.Contracts.v1._8.Responses;
 
-namespace OneGround.ZGW.Documenten.Web.Expands.v1._7;
+namespace OneGround.ZGW.Documenten.Web.Expands.v1._8;
 
 public static partial class ExpandsServiceCollectionExtensions
 {

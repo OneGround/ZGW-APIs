@@ -19,7 +19,7 @@ namespace OneGround.ZGW.Documenten.DataModel.Migrations
 #pragma warning disable 612, 618
             modelBuilder
                 .HasAnnotation("Npgsql:CollationDefinition:ci_collation", "@colStrength=secondary,@colStrength=secondary,icu,False")
-                .HasAnnotation("ProductVersion", "10.0.14")
+                .HasAnnotation("ProductVersion", "10.0.16")
                 .HasAnnotation("Relational:MaxIdentifierLength", 63);
 
             NpgsqlModelBuilderExtensions.HasPostgresExtension(modelBuilder, "pgcrypto");
@@ -549,7 +549,7 @@ namespace OneGround.ZGW.Documenten.DataModel.Migrations
                         .HasColumnType("text")
                         .HasColumnName("inhoud");
 
-                    b.Property<bool>("InhoudIsVervallen")
+                    b.Property<bool?>("InhoudIsVervallen")
                         .HasColumnType("boolean")
                         .HasColumnName("inhoud_is_vervallen");
 

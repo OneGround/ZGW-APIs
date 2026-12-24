@@ -76,6 +76,7 @@ public class EnkelvoudigInformatieObjectCountCacheTests
     [Theory]
     [InlineData(Api.LatestVersion_1_5, TestRsins.G)]
     [InlineData(Api.LatestVersion_1_7, TestRsins.H)]
+    [InlineData(Api.LatestVersion_1_8, TestRsins.J)]
     public async Task Restricted_client_does_not_change_the_count_of_a_privileged_client_in_other_versions(string version, string rsin)
     {
         await SeedAsync(rsin);

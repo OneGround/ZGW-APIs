@@ -25,6 +25,7 @@ namespace OneGround.ZGW.Documenten.Web.Controllers.v1._5;
 [Authorize]
 [ZgwApiVersion(Api.LatestVersion_1_5)]
 [ZgwApiVersion(Api.LatestVersion_1_7)]
+[ZgwApiVersion(Api.LatestVersion_1_8)]
 public class BestandsDelenController : ZGWControllerBase
 {
     public BestandsDelenController(
