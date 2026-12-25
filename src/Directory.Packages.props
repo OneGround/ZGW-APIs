@@ -17,8 +17,8 @@
     <PackageVersion Include="Hangfire.Console.Extensions" Version="2.1.2" />
     <PackageVersion Include="Hangfire.Core" Version="1.8.25" />
     <PackageVersion Include="Hangfire.PostgreSql" Version="1.21.1" />
-    <PackageVersion Include="Mapster" Version="10.0.14" />
-    <PackageVersion Include="Mapster.DependencyInjection" Version="10.0.14" />
+    <PackageVersion Include="Mapster" Version="10.0.16" />
+    <PackageVersion Include="Mapster.DependencyInjection" Version="10.0.16" />
     <PackageVersion Include="MassTransit" Version="[8.5.11]" />
     <PackageVersion Include="MassTransit.Hangfire" Version="[8.5.11]" />
     <PackageVersion Include="MassTransit.RabbitMQ" Version="[8.5.11]" />
@@ -67,7 +67,7 @@
     <PackageVersion Include="Serilog.Sinks.Console" Version="6.1.2" />
     <PackageVersion Include="Serilog.Sinks.Debug" Version="3.0.1" />
     <PackageVersion Include="Serilog.Sinks.File" Version="7.0.0" />
-    <PackageVersion Include="StackExchange.Redis" Version="2.13.23" />
+    <PackageVersion Include="StackExchange.Redis" Version="2.13.26" />
     <PackageVersion Include="Swashbuckle.AspNetCore" Version="10.3.1" />
     <PackageVersion Include="Swashbuckle.AspNetCore.Annotations" Version="10.3.1" />
     <PackageVersion Include="Swashbuckle.AspNetCore.Filters" Version="10.0.1" />
